@@ -3,6 +3,7 @@ checkpoints/
 runs/
 data/
 vendor/
+paper_reference/
 
 # Python / test caches
 __pycache__/
