@@ -1,0 +1,282 @@
+{
+  "gam_da3_clipped_delta6_robotcam": {
+    "run_root": "/data/yjliu/robot/NWMM/runs/eval_gam_da3_oracle_clipped_delta6_robotcam_mixed5_e4_r2/CloseSingleDoor/world_mobi_v3wm_realtime/bc_xfmr",
+    "success": 0.0,
+    "total": 5,
+    "mean_pre_to_oracle_xy": 1.0912,
+    "mean_pre_to_oracle_theta": 1.3172,
+    "mean_nav_residual_xy": 0.9847,
+    "rows": [
+      {
+        "scene": "layout1_style1_seed1",
+        "success": 0.0,
+        "predicted_pose": [
+          0.6477000117301941,
+          -3.1700000762939453,
+          1.3632999658584595
+        ],
+        "pre_policy_pose": [
+          9.999999747378752e-05,
+          -2.1135001182556152,
+          2.78439998626709
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.5707999467849731
+        ],
+        "pred_to_oracle_xy": 2.0997,
+        "pred_to_oracle_theta": 0.2075,
+        "pre_to_oracle_xy": 1.3381,
+        "pre_to_oracle_theta": 1.2136,
+        "nav_residual_xy": 1.2392,
+        "nav_residual_theta": 1.4211,
+        "refine_steps": 5
+      },
+      {
+        "scene": "layout4_style4_seed1",
+        "success": 0.0,
+        "predicted_pose": [
+          1.4375,
+          -4.61299991607666,
+          1.2800999879837036
+        ],
+        "pre_policy_pose": [
+          0.8282999992370605,
+          -3.502000093460083,
+          2.792099952697754
+        ],
+        "oracle_pose": [
+          2.3399999141693115,
+          -2.384000062942505,
+          -0.0
+        ],
+        "pred_to_oracle_xy": 2.4048,
+        "pred_to_oracle_theta": 1.2801,
+        "pre_to_oracle_xy": 1.8801,
+        "pre_to_oracle_theta": 2.7921,
+        "nav_residual_xy": 1.2671,
+        "nav_residual_theta": 1.512,
+        "refine_steps": 5
+      },
+      {
+        "scene": "layout7_style7_seed1",
+        "success": 0.0,
+        "predicted_pose": [
+          1.3108999729156494,
+          -3.5943000316619873,
+          1.8246999979019165
+        ],
+        "pre_policy_pose": [
+          0.9376999735832214,
+          -2.961899995803833,
+          -2.920599937438965
+        ],
+        "oracle_pose": [
+          0.800000011920929,
+          -2.1975998878479004,
+          3.1415998935699463
+        ],
+        "pred_to_oracle_xy": 1.4872,
+        "pred_to_oracle_theta": 1.3169,
+        "pre_to_oracle_xy": 0.7766,
+        "pre_to_oracle_theta": 0.221,
+        "nav_residual_xy": 0.7343,
+        "nav_residual_theta": 1.5379,
+        "refine_steps": 5
+      },
+      {
+        "scene": "layout8_style8_seed1",
+        "success": 0.0,
+        "predicted_pose": [
+          1.9458999633789062,
+          -2.876300096511841,
+          0.7736999988555908
+        ],
+        "pre_policy_pose": [
+          2.0401999950408936,
+          -1.711400032043457,
+          2.0453999042510986
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.5707999467849731
+        ],
+        "pred_to_oracle_xy": 2.285,
+        "pred_to_oracle_theta": 0.7971,
+        "pre_to_oracle_xy": 1.2529,
+        "pre_to_oracle_theta": 0.4746,
+        "nav_residual_xy": 1.1688,
+        "nav_residual_theta": 1.2717,
+        "refine_steps": 5
+      },
+      {
+        "scene": "layout9_style9_seed1",
+        "success": 0.0,
+        "predicted_pose": [
+          1.4107999801635742,
+          -2.1394999027252197,
+          -1.3111000061035156
+        ],
+        "pre_policy_pose": [
+          1.8559000492095947,
+          -2.396699905395508,
+          0.3138999938964844
+        ],
+        "oracle_pose": [
+          1.6750999689102173,
+          -2.500200033187866,
+          4.712299823760986
+        ],
+        "pred_to_oracle_xy": 0.4471,
+        "pred_to_oracle_theta": 0.2598,
+        "pre_to_oracle_xy": 0.2084,
+        "pre_to_oracle_theta": 1.8848,
+        "nav_residual_xy": 0.5141,
+        "nav_residual_theta": 1.625,
+        "refine_steps": 5
+      }
+    ]
+  },
+  "gam_da3_full_delta1_robotcam": {
+    "run_root": "/data/yjliu/robot/NWMM/runs/eval_gam_da3_oracle_full_delta1_robotcam_mixed5_e4_r2/CloseSingleDoor/world_mobi_v3wm_realtime/bc_xfmr",
+    "success": 0.0,
+    "total": 5,
+    "mean_pre_to_oracle_xy": 0.7632,
+    "mean_pre_to_oracle_theta": 0.7676,
+    "mean_nav_residual_xy": 0.1458,
+    "rows": [
+      {
+        "scene": "layout1_style1_seed1",
+        "success": 0.0,
+        "predicted_pose": [
+          1.0098999738693237,
+          -2.014400005340576,
+          1.791599988937378
+        ],
+        "pre_policy_pose": [
+          1.0098999738693237,
+          -2.0139000415802,
+          1.7913000583648682
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.5707999467849731
+        ],
+        "pred_to_oracle_xy": 0.948,
+        "pred_to_oracle_theta": 0.2208,
+        "pre_to_oracle_xy": 0.9475,
+        "pre_to_oracle_theta": 0.2205,
+        "nav_residual_xy": 0.0005,
+        "nav_residual_theta": 0.0003,
+        "refine_steps": 0
+      },
+      {
+        "scene": "layout4_style4_seed1",
+        "success": 0.0,
+        "predicted_pose": [
+          1.7969000339508057,
+          -3.440200090408325,
+          1.7640999555587769
+        ],
+        "pre_policy_pose": [
+          1.7970000505447388,
+          -3.440000057220459,
+          1.7635999917984009
+        ],
+        "oracle_pose": [
+          2.3399999141693115,
+          -2.384000062942505,
+          -0.0
+        ],
+        "pred_to_oracle_xy": 1.1876,
+        "pred_to_oracle_theta": 1.7642,
+        "pre_to_oracle_xy": 1.1874,
+        "pre_to_oracle_theta": 1.7636,
+        "nav_residual_xy": 0.0002,
+        "nav_residual_theta": 0.0006,
+        "refine_steps": 0
+      },
+      {
+        "scene": "layout7_style7_seed1",
+        "success": 0.0,
+        "predicted_pose": [
+          1.0542000532150269,
+          -2.4449000358581543,
+          2.299999952316284
+        ],
+        "pre_policy_pose": [
+          1.0542999505996704,
+          -2.4446001052856445,
+          2.300600051879883
+        ],
+        "oracle_pose": [
+          0.800000011920929,
+          -2.1975998878479004,
+          3.1415998935699463
+        ],
+        "pred_to_oracle_xy": 0.3547,
+        "pred_to_oracle_theta": 0.8416,
+        "pre_to_oracle_xy": 0.3545,
+        "pre_to_oracle_theta": 0.841,
+        "nav_residual_xy": 0.0003,
+        "nav_residual_theta": 0.0006,
+        "refine_steps": 0
+      },
+      {
+        "scene": "layout8_style8_seed1",
+        "success": 0.0,
+        "predicted_pose": [
+          2.792799949645996,
+          -2.0947999954223633,
+          1.2563999891281128
+        ],
+        "pre_policy_pose": [
+          2.7932000160217285,
+          -2.0947999954223633,
+          1.256700038909912
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.5707999467849731
+        ],
+        "pred_to_oracle_xy": 1.2992,
+        "pred_to_oracle_theta": 0.3144,
+        "pre_to_oracle_xy": 1.2992,
+        "pre_to_oracle_theta": 0.3141,
+        "nav_residual_xy": 0.0004,
+        "nav_residual_theta": 0.0004,
+        "refine_steps": 0
+      },
+      {
+        "scene": "layout9_style9_seed1",
+        "success": 0.0,
+        "predicted_pose": [
+          1.65339994430542,
+          -3.2235000133514404,
+          -0.8701000213623047
+        ],
+        "pre_policy_pose": [
+          1.6480000019073486,
+          -2.4958999156951904,
+          -0.8722000122070312
+        ],
+        "oracle_pose": [
+          1.6750999689102173,
+          -2.500200033187866,
+          4.712299823760986
+        ],
+        "pred_to_oracle_xy": 0.7237,
+        "pred_to_oracle_theta": 0.7008,
+        "pre_to_oracle_xy": 0.0274,
+        "pre_to_oracle_theta": 0.6987,
+        "nav_residual_xy": 0.7276,
+        "nav_residual_theta": 0.0021,
+        "refine_steps": 0
+      }
+    ]
+  }
+}

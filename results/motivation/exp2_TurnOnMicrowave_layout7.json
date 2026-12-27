@@ -1,0 +1,845 @@
+{
+  "task_name": "TurnOnMicrowave",
+  "layouts": [
+    7
+  ],
+  "n_episodes": 6,
+  "elapsed_sec": 40.5923535823822,
+  "aggregate": {
+    "single_view": {
+      "target_cov_mean": 0.33668341708542715,
+      "target_cov_std": 0.005682862927512754,
+      "obs_cov_mean": 0.33915032942849854,
+      "obs_cov_std": 0.006959847678883702,
+      "mean_parallax_deg": 21.12390931535338,
+      "p90_parallax_deg": 30.26220003547967,
+      "multi_view_vox_frac": 0.7350957471441931,
+      "base_travel_m_mean": 0.0,
+      "blocked_steps_mean": 0.0
+    },
+    "straight_line": {
+      "target_cov_mean": 0.41217994735582675,
+      "target_cov_std": 0.014673576778743229,
+      "obs_cov_mean": 0.4299142546596353,
+      "obs_cov_std": 0.03218784986435298,
+      "mean_parallax_deg": 27.424180534458586,
+      "p90_parallax_deg": 42.79015595613421,
+      "multi_view_vox_frac": 0.7552807353930233,
+      "base_travel_m_mean": 0.37333333333333335,
+      "blocked_steps_mean": 0.3333333333333333
+    },
+    "side_shift": {
+      "target_cov_mean": 0.38310600622158414,
+      "target_cov_std": 0.02272263350129172,
+      "obs_cov_mean": 0.43204111482361146,
+      "obs_cov_std": 0.05391674323727448,
+      "mean_parallax_deg": 25.15327125562841,
+      "p90_parallax_deg": 38.754476897889894,
+      "multi_view_vox_frac": 0.7442997911252389,
+      "base_travel_m_mean": 0.28854138147029684,
+      "blocked_steps_mean": 1.8333333333333333
+    },
+    "orbit": {
+      "target_cov_mean": 0.37748265135199804,
+      "target_cov_std": 0.018025273457114157,
+      "obs_cov_mean": 0.4038820229996109,
+      "obs_cov_std": 0.03586479592095847,
+      "mean_parallax_deg": 28.4073001809389,
+      "p90_parallax_deg": 43.04794194274646,
+      "multi_view_vox_frac": 0.7953104639726343,
+      "base_travel_m_mean": 0.25934679241987363,
+      "blocked_steps_mean": 2.1666666666666665
+    },
+    "wrist_peek": {
+      "target_cov_mean": 0.34039243838238814,
+      "target_cov_std": 0.007987648590799002,
+      "obs_cov_mean": 0.46601720274277736,
+      "obs_cov_std": 0.01690765437450277,
+      "mean_parallax_deg": 21.505111362502884,
+      "p90_parallax_deg": 30.274071490275066,
+      "multi_view_vox_frac": 0.7474552454110092,
+      "base_travel_m_mean": 0.0,
+      "blocked_steps_mean": 0.0
+    },
+    "active_hybrid": {
+      "target_cov_mean": 0.37843981813831057,
+      "target_cov_std": 0.018936199899712538,
+      "obs_cov_mean": 0.41137635360895297,
+      "obs_cov_std": 0.03895636965030174,
+      "mean_parallax_deg": 28.63495205648744,
+      "p90_parallax_deg": 43.07053922785636,
+      "multi_view_vox_frac": 0.7974995889120257,
+      "base_travel_m_mean": 0.25934679241987363,
+      "blocked_steps_mean": 2.1666666666666665
+    },
+    "deficit_driven_active": {
+      "target_cov_mean": 0.4422110552763819,
+      "target_cov_std": 0.02169123464427585,
+      "obs_cov_mean": 0.5181755967956202,
+      "obs_cov_std": 0.01837075079762503,
+      "mean_parallax_deg": 26.46203268877133,
+      "p90_parallax_deg": 41.82379016244332,
+      "multi_view_vox_frac": 0.7363259282446831,
+      "base_travel_m_mean": 0.7188320648841214,
+      "blocked_steps_mean": 0.0
+    }
+  },
+  "episodes": [
+    {
+      "layout_id": 7,
+      "ep_idx": 0,
+      "arrival": {
+        "fwd": -0.35,
+        "side": -0.4,
+        "dyaw_deg": 25.0,
+        "init_cov": 0.3374012921751615
+      },
+      "strategies": {
+        "single_view": {
+          "target_cov": 0.3374012921751615,
+          "obs_cov": 0.344390322450787,
+          "mean_parallax_deg": 20.487298636401135,
+          "p90_parallax_deg": 28.750680152172432,
+          "multi_view_vox_frac": 0.7425531914893617,
+          "base_travel_m": 0.0,
+          "valid_steps": 1,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.3374012921751615
+          ]
+        },
+        "straight_line": {
+          "target_cov": 0.42426417803302224,
+          "obs_cov": 0.456100801094964,
+          "mean_parallax_deg": 28.592735518230985,
+          "p90_parallax_deg": 43.79325450639346,
+          "multi_view_vox_frac": 0.8037225042301185,
+          "base_travel_m": 0.42000000000000004,
+          "valid_steps": 4,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.3374012921751615,
+            0.36324479540559945,
+            0.39913854989231873,
+            0.42426417803302224
+          ]
+        },
+        "side_shift": {
+          "target_cov": 0.3962670495333812,
+          "obs_cov": 0.4694255464755847,
+          "mean_parallax_deg": 26.25143052395645,
+          "p90_parallax_deg": 42.30636780255955,
+          "multi_view_vox_frac": 0.7355072463768116,
+          "base_travel_m": 0.46994313672666665,
+          "valid_steps": 3,
+          "blocked_steps": 1,
+          "step_covs": [
+            0.3374012921751615,
+            0.3725771715721464,
+            0.3962670495333812,
+            0.3962670495333812
+          ]
+        },
+        "orbit": {
+          "target_cov": 0.38765254845656855,
+          "obs_cov": 0.41540195644297734,
+          "mean_parallax_deg": 27.653801931541924,
+          "p90_parallax_deg": 41.68226446225823,
+          "multi_view_vox_frac": 0.8203703703703704,
+          "base_travel_m": 0.3089087654250552,
+          "valid_steps": 2,
+          "blocked_steps": 2,
+          "step_covs": [
+            0.3374012921751615,
+            0.38765254845656855,
+            0.38765254845656855,
+            0.38765254845656855
+          ]
+        },
+        "wrist_peek": {
+          "target_cov": 0.33955491744436467,
+          "obs_cov": 0.4813413308642969,
+          "mean_parallax_deg": 20.723560375037714,
+          "p90_parallax_deg": 28.75876450429697,
+          "multi_view_vox_frac": 0.7505285412262156,
+          "base_travel_m": 0.0,
+          "valid_steps": 4,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.3374012921751615,
+            0.33955491744436467,
+            0.33955491744436467,
+            0.33955491744436467
+          ]
+        },
+        "active_hybrid": {
+          "target_cov": 0.38478104809763103,
+          "obs_cov": 0.4228493216859225,
+          "mean_parallax_deg": 28.41618291660264,
+          "p90_parallax_deg": 41.72147788311022,
+          "multi_view_vox_frac": 0.8283582089552238,
+          "base_travel_m": 0.3089087654250552,
+          "valid_steps": 2,
+          "blocked_steps": 2,
+          "step_covs": [
+            0.3374012921751615,
+            0.38478104809763103,
+            0.38478104809763103,
+            0.38478104809763103
+          ]
+        },
+        "deficit_driven_active": {
+          "target_cov": 0.47307968413496054,
+          "obs_cov": 0.4987319351072823,
+          "mean_parallax_deg": 25.89272495526021,
+          "p90_parallax_deg": 44.11196690412304,
+          "multi_view_vox_frac": 0.7040971168437026,
+          "base_travel_m": 0.8546462909831862,
+          "valid_steps": 4,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.3374012921751615,
+            0.39267767408470927,
+            0.4213926776740847,
+            0.47307968413496054
+          ],
+          "chosen_primitives": [
+            "orbit",
+            "side_shift",
+            "orbit"
+          ]
+        }
+      }
+    },
+    {
+      "layout_id": 7,
+      "ep_idx": 1,
+      "arrival": {
+        "fwd": -0.45,
+        "side": -0.3,
+        "dyaw_deg": 30.0,
+        "init_cov": 0.3388370423546303
+      },
+      "strategies": {
+        "single_view": {
+          "target_cov": 0.3388370423546303,
+          "obs_cov": 0.344390322450787,
+          "mean_parallax_deg": 21.477829561809752,
+          "p90_parallax_deg": 30.630789480127806,
+          "multi_view_vox_frac": 0.7457627118644068,
+          "base_travel_m": 0.0,
+          "valid_steps": 1,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.3388370423546303
+          ]
+        },
+        "straight_line": {
+          "target_cov": 0.43072505384063176,
+          "obs_cov": 0.44462783301799447,
+          "mean_parallax_deg": 29.440712523320325,
+          "p90_parallax_deg": 44.51290174934923,
+          "multi_view_vox_frac": 0.7983333333333333,
+          "base_travel_m": 0.4200000000000001,
+          "valid_steps": 4,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.3388370423546303,
+            0.37760229720028715,
+            0.4091888011486001,
+            0.43072505384063176
+          ]
+        },
+        "side_shift": {
+          "target_cov": 0.3854989231873654,
+          "obs_cov": 0.43577150678314075,
+          "mean_parallax_deg": 25.798064074190407,
+          "p90_parallax_deg": 39.08237964498154,
+          "multi_view_vox_frac": 0.770949720670391,
+          "base_travel_m": 0.2625201130694643,
+          "valid_steps": 2,
+          "blocked_steps": 2,
+          "step_covs": [
+            0.3388370423546303,
+            0.3854989231873654,
+            0.3854989231873654,
+            0.3854989231873654
+          ]
+        },
+        "orbit": {
+          "target_cov": 0.38621679827709976,
+          "obs_cov": 0.4251036592729761,
+          "mean_parallax_deg": 31.2210107988615,
+          "p90_parallax_deg": 48.39089808036767,
+          "multi_view_vox_frac": 0.8066914498141264,
+          "base_travel_m": 0.3106672259530499,
+          "valid_steps": 2,
+          "blocked_steps": 2,
+          "step_covs": [
+            0.3388370423546303,
+            0.38621679827709976,
+            0.38621679827709976,
+            0.38621679827709976
+          ]
+        },
+        "wrist_peek": {
+          "target_cov": 0.3431442928930366,
+          "obs_cov": 0.4763495833501067,
+          "mean_parallax_deg": 21.71800552292281,
+          "p90_parallax_deg": 30.627117149555215,
+          "multi_view_vox_frac": 0.7531380753138075,
+          "base_travel_m": 0.0,
+          "valid_steps": 4,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.3388370423546303,
+            0.3431442928930366,
+            0.3431442928930366,
+            0.3431442928930366
+          ]
+        },
+        "active_hybrid": {
+          "target_cov": 0.3840631730078966,
+          "obs_cov": 0.437462259973431,
+          "mean_parallax_deg": 31.387378199381946,
+          "p90_parallax_deg": 48.40702478630973,
+          "multi_view_vox_frac": 0.811214953271028,
+          "base_travel_m": 0.3106672259530499,
+          "valid_steps": 2,
+          "blocked_steps": 2,
+          "step_covs": [
+            0.3388370423546303,
+            0.3840631730078966,
+            0.3840631730078966,
+            0.3840631730078966
+          ]
+        },
+        "deficit_driven_active": {
+          "target_cov": 0.43000717875089733,
+          "obs_cov": 0.5383438669940823,
+          "mean_parallax_deg": 26.759563236605832,
+          "p90_parallax_deg": 39.17857981791937,
+          "multi_view_vox_frac": 0.7929883138564274,
+          "base_travel_m": 0.8272987310156135,
+          "valid_steps": 4,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.3388370423546303,
+            0.3854989231873654,
+            0.4106245513280689,
+            0.43000717875089733
+          ],
+          "chosen_primitives": [
+            "side_shift",
+            "orbit",
+            "side_shift"
+          ]
+        }
+      }
+    },
+    {
+      "layout_id": 7,
+      "ep_idx": 2,
+      "arrival": {
+        "fwd": -0.3,
+        "side": -0.5,
+        "dyaw_deg": 30.0,
+        "init_cov": 0.33596554199569273
+      },
+      "strategies": {
+        "single_view": {
+          "target_cov": 0.33596554199569273,
+          "obs_cov": 0.3458395394710358,
+          "mean_parallax_deg": 19.5579909298802,
+          "p90_parallax_deg": 26.430975975262417,
+          "multi_view_vox_frac": 0.7564102564102564,
+          "base_travel_m": 0.0,
+          "valid_steps": 1,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.33596554199569273
+          ]
+        },
+        "straight_line": {
+          "target_cov": 0.41277817659727206,
+          "obs_cov": 0.4571072018034701,
+          "mean_parallax_deg": 24.151877115060266,
+          "p90_parallax_deg": 39.56495268569108,
+          "multi_view_vox_frac": 0.7269565217391304,
+          "base_travel_m": 0.42000000000000015,
+          "valid_steps": 4,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.33596554199569273,
+            0.3639626704953338,
+            0.3854989231873654,
+            0.41277817659727206
+          ]
+        },
+        "side_shift": {
+          "target_cov": 0.41564967695620963,
+          "obs_cov": 0.4956322209250835,
+          "mean_parallax_deg": 24.56190334230986,
+          "p90_parallax_deg": 38.74463020396445,
+          "multi_view_vox_frac": 0.7202072538860104,
+          "base_travel_m": 0.4763746819916145,
+          "valid_steps": 3,
+          "blocked_steps": 1,
+          "step_covs": [
+            0.33596554199569273,
+            0.36898779612347454,
+            0.41564967695620963,
+            0.41564967695620963
+          ]
+        },
+        "orbit": {
+          "target_cov": 0.3768844221105528,
+          "obs_cov": 0.42466084296123346,
+          "mean_parallax_deg": 25.427358212122662,
+          "p90_parallax_deg": 37.016728958366386,
+          "multi_view_vox_frac": 0.8171428571428572,
+          "base_travel_m": 0.31415862269278877,
+          "valid_steps": 2,
+          "blocked_steps": 2,
+          "step_covs": [
+            0.33596554199569273,
+            0.3768844221105528,
+            0.3768844221105528,
+            0.3768844221105528
+          ]
+        },
+        "wrist_peek": {
+          "target_cov": 0.3388370423546303,
+          "obs_cov": 0.483998228734753,
+          "mean_parallax_deg": 19.685653071271677,
+          "p90_parallax_deg": 26.461245601633284,
+          "multi_view_vox_frac": 0.760593220338983,
+          "base_travel_m": 0.0,
+          "valid_steps": 4,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.33596554199569273,
+            0.3388370423546303,
+            0.3388370423546303,
+            0.3388370423546303
+          ]
+        },
+        "active_hybrid": {
+          "target_cov": 0.3826274228284279,
+          "obs_cov": 0.42776055714343225,
+          "mean_parallax_deg": 25.67206571738752,
+          "p90_parallax_deg": 37.018132423854375,
+          "multi_view_vox_frac": 0.8123827392120075,
+          "base_travel_m": 0.31415862269278877,
+          "valid_steps": 2,
+          "blocked_steps": 2,
+          "step_covs": [
+            0.33596554199569273,
+            0.3826274228284279,
+            0.3826274228284279,
+            0.3826274228284279
+          ]
+        },
+        "deficit_driven_active": {
+          "target_cov": 0.4134960516870065,
+          "obs_cov": 0.4918481542611006,
+          "mean_parallax_deg": 17.421025193651026,
+          "p90_parallax_deg": 26.793330421149513,
+          "multi_view_vox_frac": 0.6666666666666666,
+          "base_travel_m": 0.48961655511634616,
+          "valid_steps": 4,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.33596554199569273,
+            0.3905240488155061,
+            0.3905240488155061,
+            0.4134960516870065
+          ],
+          "chosen_primitives": [
+            "side_shift",
+            "wrist_peek",
+            "side_shift"
+          ]
+        }
+      }
+    },
+    {
+      "layout_id": 7,
+      "ep_idx": 3,
+      "arrival": {
+        "fwd": -0.25,
+        "side": -0.35,
+        "dyaw_deg": 35.0,
+        "init_cov": 0.3388370423546303
+      },
+      "strategies": {
+        "single_view": {
+          "target_cov": 0.3388370423546303,
+          "obs_cov": 0.339438830964937,
+          "mean_parallax_deg": 18.630943009629366,
+          "p90_parallax_deg": 29.214592249432236,
+          "multi_view_vox_frac": 0.6546610169491526,
+          "base_travel_m": 0.0,
+          "valid_steps": 1,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.3388370423546303
+          ]
+        },
+        "straight_line": {
+          "target_cov": 0.4020100502512563,
+          "obs_cov": 0.42566724366973957,
+          "mean_parallax_deg": 22.623100190177446,
+          "p90_parallax_deg": 41.23888516388435,
+          "multi_view_vox_frac": 0.6410714285714286,
+          "base_travel_m": 0.42000000000000015,
+          "valid_steps": 4,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.3388370423546303,
+            0.3682699210337401,
+            0.38765254845656855,
+            0.4020100502512563
+          ]
+        },
+        "side_shift": {
+          "target_cov": 0.3905240488155061,
+          "obs_cov": 0.4520349422325993,
+          "mean_parallax_deg": 24.924423196125865,
+          "p90_parallax_deg": 38.340163598439496,
+          "multi_view_vox_frac": 0.71875,
+          "base_travel_m": 0.2689945353258128,
+          "valid_steps": 2,
+          "blocked_steps": 2,
+          "step_covs": [
+            0.3388370423546303,
+            0.3905240488155061,
+            0.3905240488155061,
+            0.3905240488155061
+          ]
+        },
+        "orbit": {
+          "target_cov": 0.4012921751615219,
+          "obs_cov": 0.429209774163681,
+          "mean_parallax_deg": 31.07174558166931,
+          "p90_parallax_deg": 46.94996213403103,
+          "multi_view_vox_frac": 0.7942754919499105,
+          "base_travel_m": 0.31956461294999455,
+          "valid_steps": 2,
+          "blocked_steps": 2,
+          "step_covs": [
+            0.3388370423546303,
+            0.4012921751615219,
+            0.4012921751615219,
+            0.4012921751615219
+          ]
+        },
+        "wrist_peek": {
+          "target_cov": 0.3402727925340991,
+          "obs_cov": 0.457590274143553,
+          "mean_parallax_deg": 18.925275420560386,
+          "p90_parallax_deg": 29.223923490935817,
+          "multi_view_vox_frac": 0.6645569620253164,
+          "base_travel_m": 0.0,
+          "valid_steps": 4,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.3388370423546303,
+            0.3402727925340991,
+            0.3402727925340991,
+            0.3402727925340991
+          ]
+        },
+        "active_hybrid": {
+          "target_cov": 0.4063173007896626,
+          "obs_cov": 0.43822712451189566,
+          "mean_parallax_deg": 31.577594325677083,
+          "p90_parallax_deg": 47.02880225240841,
+          "multi_view_vox_frac": 0.7879858657243817,
+          "base_travel_m": 0.31956461294999455,
+          "valid_steps": 2,
+          "blocked_steps": 2,
+          "step_covs": [
+            0.3388370423546303,
+            0.4063173007896626,
+            0.4063173007896626,
+            0.4063173007896626
+          ]
+        },
+        "deficit_driven_active": {
+          "target_cov": 0.4321608040201005,
+          "obs_cov": 0.5384243790507629,
+          "mean_parallax_deg": 29.300878424135337,
+          "p90_parallax_deg": 45.056716425229034,
+          "multi_view_vox_frac": 0.7641196013289037,
+          "base_travel_m": 0.6134097097906839,
+          "valid_steps": 4,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.3388370423546303,
+            0.4106245513280689,
+            0.41708542713567837,
+            0.4321608040201005
+          ],
+          "chosen_primitives": [
+            "orbit",
+            "wrist_peek",
+            "orbit"
+          ]
+        }
+      }
+    },
+    {
+      "layout_id": 7,
+      "ep_idx": 4,
+      "arrival": {
+        "fwd": -0.5,
+        "side": -0.25,
+        "dyaw_deg": 25.0,
+        "init_cov": 0.32519741564967697
+      },
+      "strategies": {
+        "single_view": {
+          "target_cov": 0.32519741564967697,
+          "obs_cov": 0.3348093877058089,
+          "mean_parallax_deg": 22.479804637312295,
+          "p90_parallax_deg": 31.99607572924207,
+          "multi_view_vox_frac": 0.7637969094922737,
+          "base_travel_m": 0.0,
+          "valid_steps": 1,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.32519741564967697
+          ]
+        },
+        "straight_line": {
+          "target_cov": 0.41708542713567837,
+          "obs_cov": 0.4334769131677469,
+          "mean_parallax_deg": 33.153776841773684,
+          "p90_parallax_deg": 48.44726944561147,
+          "multi_view_vox_frac": 0.810671256454389,
+          "base_travel_m": 0.42000000000000026,
+          "valid_steps": 4,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.32519741564967697,
+            0.36683417085427134,
+            0.39267767408470927,
+            0.41708542713567837
+          ]
+        },
+        "side_shift": {
+          "target_cov": 0.36683417085427134,
+          "obs_cov": 0.4133488989976249,
+          "mean_parallax_deg": 25.274217280100352,
+          "p90_parallax_deg": 39.50323351075323,
+          "multi_view_vox_frac": 0.7729941291585127,
+          "base_travel_m": 0.25341582170822274,
+          "valid_steps": 2,
+          "blocked_steps": 2,
+          "step_covs": [
+            0.32519741564967697,
+            0.36683417085427134,
+            0.36683417085427134,
+            0.36683417085427134
+          ]
+        },
+        "orbit": {
+          "target_cov": 0.36898779612347454,
+          "obs_cov": 0.4028823316291615,
+          "mean_parallax_deg": 30.960295444350464,
+          "p90_parallax_deg": 49.69771139481437,
+          "multi_view_vox_frac": 0.7859922178988327,
+          "base_travel_m": 0.3027815274983533,
+          "valid_steps": 2,
+          "blocked_steps": 2,
+          "step_covs": [
+            0.32519741564967697,
+            0.36898779612347454,
+            0.36898779612347454,
+            0.36898779612347454
+          ]
+        },
+        "wrist_peek": {
+          "target_cov": 0.32663316582914576,
+          "obs_cov": 0.4618171571192786,
+          "mean_parallax_deg": 23.230119969841933,
+          "p90_parallax_deg": 31.995244357579164,
+          "multi_view_vox_frac": 0.7912087912087912,
+          "base_travel_m": 0.0,
+          "valid_steps": 4,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.32519741564967697,
+            0.32663316582914576,
+            0.32663316582914576,
+            0.32663316582914576
+          ]
+        },
+        "active_hybrid": {
+          "target_cov": 0.36898779612347454,
+          "obs_cov": 0.4159252848114005,
+          "mean_parallax_deg": 30.646902062787923,
+          "p90_parallax_deg": 49.69771139481437,
+          "multi_view_vox_frac": 0.7976653696498055,
+          "base_travel_m": 0.3027815274983533,
+          "valid_steps": 2,
+          "blocked_steps": 2,
+          "step_covs": [
+            0.32519741564967697,
+            0.36898779612347454,
+            0.36898779612347454,
+            0.36898779612347454
+          ]
+        },
+        "deficit_driven_active": {
+          "target_cov": 0.43503230437903806,
+          "obs_cov": 0.5286824201924238,
+          "mean_parallax_deg": 28.18907502658215,
+          "p90_parallax_deg": 43.8955653735019,
+          "multi_view_vox_frac": 0.7607260726072608,
+          "base_travel_m": 0.826226231769351,
+          "valid_steps": 4,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.32519741564967697,
+            0.3905240488155061,
+            0.4120603015075377,
+            0.43503230437903806
+          ],
+          "chosen_primitives": [
+            "approach_align",
+            "orbit",
+            "orbit"
+          ]
+        }
+      }
+    },
+    {
+      "layout_id": 7,
+      "ep_idx": 5,
+      "arrival": {
+        "fwd": -0.4,
+        "side": -0.15,
+        "dyaw_deg": 35.0,
+        "init_cov": 0.34386216798277097
+      },
+      "strategies": {
+        "single_view": {
+          "target_cov": 0.34386216798277097,
+          "obs_cov": 0.3260335735276358,
+          "mean_parallax_deg": 24.109589117087523,
+          "p90_parallax_deg": 34.55008662664106,
+          "multi_view_vox_frac": 0.7473903966597077,
+          "base_travel_m": 0.0,
+          "valid_steps": 1,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.34386216798277097
+          ]
+        },
+        "straight_line": {
+          "target_cov": 0.38621679827709976,
+          "obs_cov": 0.3625055352038968,
+          "mean_parallax_deg": 26.582881018188793,
+          "p90_parallax_deg": 39.18367218587567,
+          "multi_view_vox_frac": 0.7509293680297398,
+          "base_travel_m": 0.1399999999999999,
+          "valid_steps": 2,
+          "blocked_steps": 2,
+          "step_covs": [
+            0.34386216798277097,
+            0.38621679827709976,
+            0.38621679827709976,
+            0.38621679827709976
+          ]
+        },
+        "side_shift": {
+          "target_cov": 0.34386216798277097,
+          "obs_cov": 0.3260335735276358,
+          "mean_parallax_deg": 24.109589117087523,
+          "p90_parallax_deg": 34.55008662664106,
+          "multi_view_vox_frac": 0.7473903966597077,
+          "base_travel_m": 0.0,
+          "valid_steps": 1,
+          "blocked_steps": 3,
+          "step_covs": [
+            0.34386216798277097,
+            0.34386216798277097,
+            0.34386216798277097,
+            0.34386216798277097
+          ]
+        },
+        "orbit": {
+          "target_cov": 0.34386216798277097,
+          "obs_cov": 0.3260335735276358,
+          "mean_parallax_deg": 24.109589117087523,
+          "p90_parallax_deg": 34.55008662664106,
+          "multi_view_vox_frac": 0.7473903966597077,
+          "base_travel_m": 0.0,
+          "valid_steps": 1,
+          "blocked_steps": 3,
+          "step_covs": [
+            0.34386216798277097,
+            0.34386216798277097,
+            0.34386216798277097,
+            0.34386216798277097
+          ]
+        },
+        "wrist_peek": {
+          "target_cov": 0.3539124192390524,
+          "obs_cov": 0.43500664224467617,
+          "mean_parallax_deg": 24.748053815382768,
+          "p90_parallax_deg": 34.57813383764997,
+          "multi_view_vox_frac": 0.7647058823529411,
+          "base_travel_m": 0.0,
+          "valid_steps": 4,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.34386216798277097,
+            0.3539124192390524,
+            0.3539124192390524,
+            0.3539124192390524
+          ]
+        },
+        "active_hybrid": {
+          "target_cov": 0.34386216798277097,
+          "obs_cov": 0.3260335735276358,
+          "mean_parallax_deg": 24.109589117087523,
+          "p90_parallax_deg": 34.55008662664106,
+          "multi_view_vox_frac": 0.7473903966597077,
+          "base_travel_m": 0.0,
+          "valid_steps": 1,
+          "blocked_steps": 3,
+          "step_covs": [
+            0.34386216798277097,
+            0.34386216798277097,
+            0.34386216798277097,
+            0.34386216798277097
+          ]
+        },
+        "deficit_driven_active": {
+          "target_cov": 0.4694903086862886,
+          "obs_cov": 0.513022825168069,
+          "mean_parallax_deg": 31.208929296393446,
+          "p90_parallax_deg": 51.906582032737084,
+          "multi_view_vox_frac": 0.7293577981651376,
+          "base_travel_m": 0.7017948706295476,
+          "valid_steps": 4,
+          "blocked_steps": 0,
+          "step_covs": [
+            0.34386216798277097,
+            0.3969849246231156,
+            0.4213926776740847,
+            0.4694903086862886
+          ],
+          "chosen_primitives": [
+            "approach_align",
+            "orbit",
+            "side_shift"
+          ]
+        }
+      }
+    }
+  ]
+}

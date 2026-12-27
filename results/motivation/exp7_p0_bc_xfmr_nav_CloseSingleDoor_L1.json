@@ -1,0 +1,89 @@
+{
+  "task": "CloseSingleDoor",
+  "policy": "bc_xfmr_nav",
+  "layout_id": 1,
+  "elapsed_sec": 93.6020770072937,
+  "p0_sr": 0.0,
+  "mean_final_err_cm": 6.995093791412856,
+  "mean_plan_ms": 21.73803032686313,
+  "trials": [
+    {
+      "task": "CloseSingleDoor",
+      "policy": "bc_xfmr_nav",
+      "layout_id": 1,
+      "regime": "small",
+      "arrival_idx": 0,
+      "init_err_cm": 21.213203435596427,
+      "final_err_cm": 25.0,
+      "plan_ms": 23.210908053442836,
+      "n_eval": 45,
+      "p0_success": 0,
+      "steps": 250
+    },
+    {
+      "task": "CloseSingleDoor",
+      "policy": "bc_xfmr_nav",
+      "layout_id": 1,
+      "regime": "small",
+      "arrival_idx": 1,
+      "init_err_cm": 22.360679774997898,
+      "final_err_cm": 16.97056274847714,
+      "plan_ms": 21.65533695369959,
+      "n_eval": 48,
+      "p0_success": 0,
+      "steps": 250
+    },
+    {
+      "task": "CloseSingleDoor",
+      "policy": "bc_xfmr_nav",
+      "layout_id": 1,
+      "regime": "medium",
+      "arrival_idx": 0,
+      "init_err_cm": 39.05124837953327,
+      "final_err_cm": 0.0,
+      "plan_ms": 21.03633084334433,
+      "n_eval": 63,
+      "p0_success": 0,
+      "steps": 250
+    },
+    {
+      "task": "CloseSingleDoor",
+      "policy": "bc_xfmr_nav",
+      "layout_id": 1,
+      "regime": "medium",
+      "arrival_idx": 1,
+      "init_err_cm": 40.311288741492746,
+      "final_err_cm": 0.0,
+      "plan_ms": 19.72207403741777,
+      "n_eval": 57,
+      "p0_success": 0,
+      "steps": 250
+    },
+    {
+      "task": "CloseSingleDoor",
+      "policy": "bc_xfmr_nav",
+      "layout_id": 1,
+      "regime": "large",
+      "arrival_idx": 0,
+      "init_err_cm": 57.008771254956905,
+      "final_err_cm": 0.0,
+      "plan_ms": 21.848900010809302,
+      "n_eval": 63,
+      "p0_success": 0,
+      "steps": 250
+    },
+    {
+      "task": "CloseSingleDoor",
+      "policy": "bc_xfmr_nav",
+      "layout_id": 1,
+      "regime": "large",
+      "arrival_idx": 1,
+      "init_err_cm": 55.90169943749474,
+      "final_err_cm": 0.0,
+      "plan_ms": 22.954632062464952,
+      "n_eval": 69,
+      "p0_success": 0,
+      "steps": 250
+    }
+  ]
+}

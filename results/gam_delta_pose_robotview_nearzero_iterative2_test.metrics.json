@@ -1,0 +1,52 @@
+{
+  "task_name": "pick up the black bowl from table center and place it on the plate",
+  "split": "test",
+  "cameras": [
+    "robot0_robotview"
+  ],
+  "steps": {
+    "0": {
+      "refine_steps": 0,
+      "num_samples": 100,
+      "xy_mean_m": 0.35548662872985004,
+      "xy_median_m": 0.384280189871788,
+      "yaw_mean_deg": 45.35666829962955,
+      "yaw_median_deg": 51.25420739973383,
+      "within_5cm_10deg": 0.0,
+      "within_10cm_20deg": 0.01
+    },
+    "1": {
+      "refine_steps": 1,
+      "num_samples": 100,
+      "xy_mean_m": 0.05281102015636861,
+      "xy_median_m": 0.045241618528962135,
+      "yaw_mean_deg": 2.9344966707630373,
+      "yaw_median_deg": 2.1299554325241603,
+      "within_5cm_10deg": 0.58,
+      "within_10cm_20deg": 0.88
+    },
+    "2": {
+      "refine_steps": 2,
+      "num_samples": 100,
+      "xy_mean_m": 0.008571029075828846,
+      "xy_median_m": 0.0067841054406017065,
+      "yaw_mean_deg": 0.8918017070957457,
+      "yaw_median_deg": 0.7969355867430981,
+      "within_5cm_10deg": 0.99,
+      "within_10cm_20deg": 1.0
+    }
+  },
+  "conditional_step_2": {
+    "policy": "apply step 2 only when predicted translation norm reaches threshold",
+    "translation_threshold_m": 0.15,
+    "second_step_applied": 3,
+    "num_samples": 100,
+    "xy_mean_m": 0.048320060139521955,
+    "xy_median_m": 0.04153518192470074,
+    "yaw_mean_deg": 2.646655509043139,
+    "yaw_median_deg": 2.0373190709151583,
+    "within_5cm_10deg": 0.6,
+    "within_10cm_20deg": 0.91
+  },
+  "collision_free_all_steps": 0.99
+}

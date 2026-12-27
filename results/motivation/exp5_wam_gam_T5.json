@@ -1,0 +1,306 @@
+{
+  "task_id": 5,
+  "task_name": "pick up the black bowl on the ramekin and place it on the plate",
+  "elapsed_sec": 164.28918766975403,
+  "direct_sr": 0.3333333333333333,
+  "s15_sr": 1.0,
+  "episodes": [
+    {
+      "task_id": 5,
+      "task_name": "pick up the black bowl on the ramekin and place it on the plate",
+      "regime": "small",
+      "trial": 0,
+      "init_idx": 0,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.8269210457801819,
+        -0.10373561829328537,
+        0.1744113564491272
+      ],
+      "s15_pose": [
+        -0.6655235886573792,
+        -0.040012430399656296,
+        0.03286638483405113
+      ],
+      "xy_err_init_cm": 19.652915000915527,
+      "yaw_err_init_deg": 9.9930346236868,
+      "xy_err_final_cm": 4.039188474416733,
+      "yaw_err_final_deg": 1.8831051388439068,
+      "n_refine_steps": 3,
+      "refine_ms": 1951.3674851041287,
+      "stop_reason": "gate",
+      "direct_success": 0,
+      "direct_steps": 220,
+      "s15_success": 1,
+      "s15_steps": 101
+    },
+    {
+      "task_id": 5,
+      "task_name": "pick up the black bowl on the ramekin and place it on the plate",
+      "regime": "small",
+      "trial": 1,
+      "init_idx": 1,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.7177695631980896,
+        -0.12437433749437332,
+        -0.03860970959067345
+      ],
+      "s15_pose": [
+        -0.6725538372993469,
+        -0.037138503044843674,
+        0.011409096419811249
+      ],
+      "xy_err_init_cm": 13.713604211807251,
+      "yaw_err_init_deg": 2.212173407771366,
+      "xy_err_final_cm": 3.9202887564897537,
+      "yaw_err_final_deg": 0.6536930729130022,
+      "n_refine_steps": 1,
+      "refine_ms": 135.91927685774863,
+      "stop_reason": "gate",
+      "direct_success": 1,
+      "direct_steps": 102,
+      "s15_success": 1,
+      "s15_steps": 93
+    },
+    {
+      "task_id": 5,
+      "task_name": "pick up the black bowl on the ramekin and place it on the plate",
+      "regime": "small",
+      "trial": 2,
+      "init_idx": 2,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.67377108335495,
+        -0.13090309500694275,
+        0.02976083569228649
+      ],
+      "s15_pose": [
+        -0.6599427461624146,
+        -0.06000334769487381,
+        0.006902947090566158
+      ],
+      "xy_err_init_cm": 13.16254585981369,
+      "yaw_err_init_deg": 1.7051702799503174,
+      "xy_err_final_cm": 6.00033737719059,
+      "yaw_err_final_deg": 0.39550973449155175,
+      "n_refine_steps": 3,
+      "refine_ms": 369.59278397262096,
+      "stop_reason": "collision_blocked",
+      "direct_success": 1,
+      "direct_steps": 101,
+      "s15_success": 1,
+      "s15_steps": 92
+    },
+    {
+      "task_id": 5,
+      "task_name": "pick up the black bowl on the ramekin and place it on the plate",
+      "regime": "medium",
+      "trial": 0,
+      "init_idx": 0,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.9140681028366089,
+        0.1646762490272522,
+        -0.10576766729354858
+      ],
+      "s15_pose": [
+        -0.6599934101104736,
+        -0.029955603182315826,
+        0.044098347425460815
+      ],
+      "xy_err_init_cm": 30.276864767074585,
+      "yaw_err_init_deg": 6.060040944864208,
+      "xy_err_final_cm": 2.9955603182315826,
+      "yaw_err_final_deg": 2.5266491909805042,
+      "n_refine_steps": 2,
+      "refine_ms": 219.7909529786557,
+      "stop_reason": "gate",
+      "direct_success": 0,
+      "direct_steps": 220,
+      "s15_success": 1,
+      "s15_steps": 94
+    },
+    {
+      "task_id": 5,
+      "task_name": "pick up the black bowl on the ramekin and place it on the plate",
+      "regime": "medium",
+      "trial": 1,
+      "init_idx": 1,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.6916921734809875,
+        0.3082733750343323,
+        -0.6709045171737671
+      ],
+      "s15_pose": [
+        -0.6603381633758545,
+        0.09806432574987411,
+        -0.17918558418750763
+      ],
+      "xy_err_init_cm": 30.989816784858704,
+      "yaw_err_init_deg": 38.43999729031911,
+      "xy_err_final_cm": 9.806490689516068,
+      "yaw_err_final_deg": 10.266577723530288,
+      "n_refine_steps": 3,
+      "refine_ms": 359.6218419261277,
+      "stop_reason": "collision_blocked",
+      "direct_success": 1,
+      "direct_steps": 90,
+      "s15_success": 1,
+      "s15_steps": 94
+    },
+    {
+      "task_id": 5,
+      "task_name": "pick up the black bowl on the ramekin and place it on the plate",
+      "regime": "medium",
+      "trial": 2,
+      "init_idx": 2,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.8086856603622437,
+        -0.2948734760284424,
+        0.6501293778419495
+      ],
+      "s15_pose": [
+        -0.6624268889427185,
+        -0.028729073703289032,
+        0.007239148020744324
+      ],
+      "xy_err_init_cm": 33.02389681339264,
+      "yaw_err_init_deg": 37.249669487809726,
+      "xy_err_final_cm": 2.8831394389271736,
+      "yaw_err_final_deg": 0.4147726288591331,
+      "n_refine_steps": 3,
+      "refine_ms": 263.5912250261754,
+      "stop_reason": "gate",
+      "direct_success": 0,
+      "direct_steps": 220,
+      "s15_success": 1,
+      "s15_steps": 90
+    },
+    {
+      "task_id": 5,
+      "task_name": "pick up the black bowl on the ramekin and place it on the plate",
+      "regime": "large",
+      "trial": 0,
+      "init_idx": 0,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -1.026781439781189,
+        -0.33615753054618835,
+        0.6005033850669861
+      ],
+      "s15_pose": [
+        -0.660193920135498,
+        -0.03148660436272621,
+        0.01313503086566925
+      ],
+      "xy_err_init_cm": 49.752435088157654,
+      "yaw_err_init_deg": 34.40630954765761,
+      "xy_err_final_cm": 3.1487200409173965,
+      "yaw_err_final_deg": 0.7525818323769162,
+      "n_refine_steps": 2,
+      "refine_ms": 172.82821121625602,
+      "stop_reason": "gate",
+      "direct_success": 0,
+      "direct_steps": 220,
+      "s15_success": 1,
+      "s15_steps": 95
+    },
+    {
+      "task_id": 5,
+      "task_name": "pick up the black bowl on the ramekin and place it on the plate",
+      "regime": "large",
+      "trial": 1,
+      "init_idx": 1,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.779207170009613,
+        -0.33110347390174866,
+        -0.2172953337430954
+      ],
+      "s15_pose": [
+        -0.6634879112243652,
+        -0.029293710365891457,
+        0.041398875415325165
+      ],
+      "xy_err_init_cm": 35.19088625907898,
+      "yaw_err_init_deg": 12.450105531366031,
+      "xy_err_final_cm": 2.9500624164938927,
+      "yaw_err_final_deg": 2.371980837886035,
+      "n_refine_steps": 2,
+      "refine_ms": 174.237061990425,
+      "stop_reason": "gate",
+      "direct_success": 0,
+      "direct_steps": 220,
+      "s15_success": 1,
+      "s15_steps": 96
+    },
+    {
+      "task_id": 5,
+      "task_name": "pick up the black bowl on the ramekin and place it on the plate",
+      "regime": "large",
+      "trial": 2,
+      "init_idx": 2,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.9865105748176575,
+        -0.12494999915361404,
+        -0.6589335799217224
+      ],
+      "s15_pose": [
+        -0.6662735939025879,
+        0.014437170699238777,
+        -0.10549135506153107
+      ],
+      "xy_err_init_cm": 34.96021330356598,
+      "yaw_err_init_deg": 37.754113108961015,
+      "xy_err_final_cm": 1.5741333365440369,
+      "yaw_err_final_deg": 6.044209420141765,
+      "n_refine_steps": 2,
+      "refine_ms": 184.0462009422481,
+      "stop_reason": "gate",
+      "direct_success": 0,
+      "direct_steps": 220,
+      "s15_success": 1,
+      "s15_steps": 91
+    }
+  ]
+}

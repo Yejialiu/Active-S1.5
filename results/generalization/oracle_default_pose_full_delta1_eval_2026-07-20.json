@@ -1,0 +1,132 @@
+{
+  "run_root": "/data/yjliu/robot/NWMM/runs/eval_vjepa2_oracle_default_pose_full_delta1_mixed5_e8_r4/CloseSingleDoor/world_mobi_v3wm_realtime/bc_xfmr",
+  "success": 1.0,
+  "total": 5,
+  "rows": [
+    {
+      "scene": "layout1_style1_seed1",
+      "success": 1.0,
+      "predicted_pose": [
+        0.4763999879360199,
+        -1.0125999450683594,
+        1.6741000413894653
+      ],
+      "pre_policy_pose": [
+        0.4763000011444092,
+        -1.0134999752044678,
+        1.6748000383377075
+      ],
+      "oracle_pose": [
+        0.8500000238418579,
+        -1.0800000429153442,
+        1.5707999467849731
+      ],
+      "pred_to_oracle_xy": 0.3797,
+      "pred_to_oracle_theta": 0.1033,
+      "pre_to_oracle_xy": 0.3796,
+      "pre_to_oracle_theta": 0.104,
+      "nav_residual_xy": 0.0009,
+      "nav_residual_theta": 0.0007
+    },
+    {
+      "scene": "layout4_style4_seed1",
+      "success": 0.0,
+      "predicted_pose": [
+        2.351099967956543,
+        -2.2730000019073486,
+        -0.22290000319480896
+      ],
+      "pre_policy_pose": [
+        2.3494999408721924,
+        -2.9802000522613525,
+        -0.22609999775886536
+      ],
+      "oracle_pose": [
+        2.3399999141693115,
+        -2.384000062942505,
+        -0.0
+      ],
+      "pred_to_oracle_xy": 0.1116,
+      "pred_to_oracle_theta": 0.2229,
+      "pre_to_oracle_xy": 0.5963,
+      "pre_to_oracle_theta": 0.2261,
+      "nav_residual_xy": 0.7073,
+      "nav_residual_theta": 0.0032
+    },
+    {
+      "scene": "layout7_style7_seed1",
+      "success": 0.0,
+      "predicted_pose": [
+        0.6995000243186951,
+        -2.278599977493286,
+        2.6791999340057373
+      ],
+      "pre_policy_pose": [
+        0.8061000108718872,
+        -3.5606000423431396,
+        2.680000066757202
+      ],
+      "oracle_pose": [
+        0.800000011920929,
+        -2.1975998878479004,
+        3.1415998935699463
+      ],
+      "pred_to_oracle_xy": 0.1291,
+      "pred_to_oracle_theta": 0.4624,
+      "pre_to_oracle_xy": 1.363,
+      "pre_to_oracle_theta": 0.4616,
+      "nav_residual_xy": 1.2864,
+      "nav_residual_theta": 0.0008
+    },
+    {
+      "scene": "layout8_style8_seed1",
+      "success": 0.0,
+      "predicted_pose": [
+        2.724299907684326,
+        -0.09489999711513519,
+        1.9843000173568726
+      ],
+      "pre_policy_pose": [
+        2.724100112915039,
+        -0.8080000281333923,
+        1.982699990272522
+      ],
+      "oracle_pose": [
+        2.9000000953674316,
+        -0.800000011920929,
+        1.5707999467849731
+      ],
+      "pred_to_oracle_xy": 0.7267,
+      "pred_to_oracle_theta": 0.4135,
+      "pre_to_oracle_xy": 0.1761,
+      "pre_to_oracle_theta": 0.4119,
+      "nav_residual_xy": 0.7131,
+      "nav_residual_theta": 0.0016
+    },
+    {
+      "scene": "layout9_style9_seed1",
+      "success": 0.0,
+      "predicted_pose": [
+        1.1416000127792358,
+        -2.3306000232696533,
+        -1.5886000394821167
+      ],
+      "pre_policy_pose": [
+        1.1414999961853027,
+        -2.330899953842163,
+        -1.5884000062942505
+      ],
+      "oracle_pose": [
+        1.6750999689102173,
+        -2.500200033187866,
+        4.712299823760986
+      ],
+      "pred_to_oracle_xy": 0.5597,
+      "pred_to_oracle_theta": 0.0177,
+      "pre_to_oracle_xy": 0.5598,
+      "pre_to_oracle_theta": 0.0175,
+      "nav_residual_xy": 0.0003,
+      "nav_residual_theta": 0.0002
+    }
+  ]
+}

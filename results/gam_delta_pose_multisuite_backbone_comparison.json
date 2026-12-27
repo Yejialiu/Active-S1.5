@@ -1,0 +1,45 @@
+{
+  "protocol": "4 LIBERO suites x 10 tasks x 5 test poses; even tasks seen, odd tasks held out",
+  "num_samples_per_model": 200,
+  "strict_threshold": "5cm/10deg",
+  "relaxed_threshold": "10cm/20deg",
+  "models": {
+    "spatial_only_backbone": {
+      "strict": 0.535,
+      "relaxed": 0.685,
+      "seen_task_strict": 0.55,
+      "heldout_task_strict": 0.52,
+      "by_suite_strict": {
+        "libero_spatial": 0.78,
+        "libero_object": 0.38,
+        "libero_goal": 0.88,
+        "libero_10": 0.10
+      }
+    },
+    "general_pretrained_backbone": {
+      "strict": 0.465,
+      "relaxed": 0.615,
+      "seen_task_strict": 0.46,
+      "heldout_task_strict": 0.47,
+      "by_suite_strict": {
+        "libero_spatial": 0.60,
+        "libero_object": 0.32,
+        "libero_goal": 0.76,
+        "libero_10": 0.18
+      }
+    }
+  },
+  "general_minus_spatial_only": {
+    "strict": -0.07,
+    "relaxed": -0.07,
+    "seen_task_strict": -0.09,
+    "heldout_task_strict": -0.05,
+    "by_suite_strict": {
+      "libero_spatial": -0.18,
+      "libero_object": -0.06,
+      "libero_goal": -0.12,
+      "libero_10": 0.08
+    }
+  },
+  "conclusion": "The general pretrained GAM backbone is not an overall improvement under the current frozen-feature protocol. It improves libero_10 only."
+}

@@ -1,0 +1,51 @@
+{
+  "definition": "Manipulation policy at the task-defined canonical/default base pose; no navigation or learned pose selection.",
+  "layouts": [
+    1,
+    4,
+    7,
+    8,
+    9
+  ],
+  "existence_threshold": 0.01,
+  "stable_threshold": 0.5,
+  "existence_pass": true,
+  "stable_pass": false,
+  "rows": [
+    {
+      "layout_id": 1,
+      "status": "stable",
+      "success_rate": 0.9,
+      "num_log_files": 10,
+      "log_dir": "runs/policy_feasibility_default_pose_10ep/CloseSingleDoor/vanilla_policy_dev0.00/bc_xfmr/layout1_style1_seed1"
+    },
+    {
+      "layout_id": 4,
+      "status": "stable",
+      "success_rate": 1.0,
+      "num_log_files": 10,
+      "log_dir": "runs/policy_feasibility_default_pose_10ep/CloseSingleDoor/vanilla_policy_dev0.00/bc_xfmr/layout4_style4_seed1"
+    },
+    {
+      "layout_id": 7,
+      "status": "stable",
+      "success_rate": 0.9,
+      "num_log_files": 10,
+      "log_dir": "runs/policy_feasibility_default_pose_10ep/CloseSingleDoor/vanilla_policy_dev0.00/bc_xfmr/layout7_style7_seed1"
+    },
+    {
+      "layout_id": 8,
+      "status": "exists_but_unstable",
+      "success_rate": 0.29999999999999993,
+      "num_log_files": 10,
+      "log_dir": "runs/policy_feasibility_default_pose_10ep/CloseSingleDoor/vanilla_policy_dev0.00/bc_xfmr/layout8_style8_seed1"
+    },
+    {
+      "layout_id": 9,
+      "status": "stable",
+      "success_rate": 0.7,
+      "num_log_files": 10,
+      "log_dir": "runs/policy_feasibility_default_pose_10ep/CloseSingleDoor/vanilla_policy_dev0.00/bc_xfmr/layout9_style9_seed1"
+    }
+  ]
+}

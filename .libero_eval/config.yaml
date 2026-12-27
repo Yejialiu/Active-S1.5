@@ -1,0 +1,5 @@
+benchmark_root: /data/yjliu/robot/NWMM/vendor/Geometric-Action-Model/LIBERO/libero/libero
+bddl_files: /data/yjliu/robot/NWMM/vendor/Geometric-Action-Model/LIBERO/libero/libero/bddl_files
+init_states: /data/yjliu/robot/NWMM/vendor/Geometric-Action-Model/LIBERO/libero/libero/init_files
+datasets: /data/yjliu/robot/NWMM/vendor/Geometric-Action-Model/LIBERO/libero/datasets
+assets: /data/yjliu/robot/NWMM/vendor/Geometric-Action-Model/LIBERO/libero/libero/assets

@@ -1,0 +1,79 @@
+{
+  "task_name": "close the top drawer of the cabinet",
+  "split": "test",
+  "selector": "wm_sensing",
+  "num_samples": 5,
+  "gate_threshold": 0.5,
+  "max_refines": 2,
+  "mean_refines": 2.0,
+  "refine_count_histogram": {
+    "2": 5
+  },
+  "initial_xy_mean_m": 0.33451217114925386,
+  "xy_mean_m": 0.04546021930873394,
+  "xy_median_m": 0.0386812798678875,
+  "initial_yaw_mean_deg": 49.879277086318744,
+  "yaw_mean_deg": 5.3725730560809986,
+  "yaw_median_deg": 6.42939879215828,
+  "xy_improved_fraction": 1.0,
+  "yaw_improved_fraction": 1.0,
+  "initial_within_5cm_10deg": 0.0,
+  "within_5cm_10deg": 0.6,
+  "within_10cm_20deg": 1.0,
+  "collision_free_all_steps": 1.0,
+  "initial_pose_collision_free": 1.0,
+  "accepted_refine_endpoints_collision_free": 1.0,
+  "rejected_collision_candidates": 7,
+  "collision_blocked": 0,
+  "stopped_by_gate": 1,
+  "stopped_by_sensing_plateau": 0,
+  "selected_candidate_score_mean": -0.9934366345405579,
+  "selected_candidate_score_median": -1.0526769161224365,
+  "selected_candidate_continue_probability_mean": 0.8962180018424988,
+  "selected_candidate_predicted_residual_norm_mean": 0.0653277337551117,
+  "by_generalization_split": {
+    "heldout_task": {
+      "num_samples": 5,
+      "initial_xy_mean_m": 0.33451217114925386,
+      "xy_mean_m": 0.04546021930873394,
+      "initial_yaw_mean_deg": 49.879277086318744,
+      "yaw_mean_deg": 5.3725730560809986,
+      "xy_improved_fraction": 1.0,
+      "yaw_improved_fraction": 1.0,
+      "initial_within_5cm_10deg": 0.0,
+      "within_5cm_10deg": 0.6,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 2.0
+    }
+  },
+  "by_suite": {
+    "libero_90": {
+      "num_samples": 5,
+      "initial_xy_mean_m": 0.33451217114925386,
+      "xy_mean_m": 0.04546021930873394,
+      "initial_yaw_mean_deg": 49.879277086318744,
+      "yaw_mean_deg": 5.3725730560809986,
+      "xy_improved_fraction": 1.0,
+      "yaw_improved_fraction": 1.0,
+      "initial_within_5cm_10deg": 0.0,
+      "within_5cm_10deg": 0.6,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 2.0
+    }
+  },
+  "by_task": {
+    "libero_90/task_0": {
+      "num_samples": 5,
+      "initial_xy_mean_m": 0.33451217114925386,
+      "xy_mean_m": 0.04546021930873394,
+      "initial_yaw_mean_deg": 49.879277086318744,
+      "yaw_mean_deg": 5.3725730560809986,
+      "xy_improved_fraction": 1.0,
+      "yaw_improved_fraction": 1.0,
+      "initial_within_5cm_10deg": 0.0,
+      "within_5cm_10deg": 0.6,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 2.0
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "num_candidates": 15,
+  "mse": 0.0004269454220775515,
+  "mae": 0.016667131334543228,
+  "pearson": 0.6323580855565085,
+  "top1_agreement": 1.0,
+  "num_candidate_sets": 5
+}

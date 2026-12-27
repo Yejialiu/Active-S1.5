@@ -1,0 +1,26 @@
+{
+  "task_name": "pick up the black bowl from table center and place it on the plate",
+  "split": "test",
+  "num_samples": 200,
+  "gate_threshold": 0.5,
+  "max_refines": 6,
+  "mean_refines": 2.5,
+  "refine_count_histogram": {
+    "0": 4,
+    "1": 10,
+    "2": 86,
+    "3": 83,
+    "4": 16,
+    "5": 1
+  },
+  "xy_mean_m": 0.044223503900284414,
+  "xy_median_m": 0.019283050671219826,
+  "yaw_mean_deg": 4.758561976320699,
+  "yaw_median_deg": 1.8867885317972473,
+  "within_5cm_10deg": 0.935,
+  "within_10cm_20deg": 0.955,
+  "collision_free_all_steps": 0.995,
+  "rejected_collision_candidates": 101,
+  "collision_blocked": 9,
+  "stopped_by_gate": 191
+}

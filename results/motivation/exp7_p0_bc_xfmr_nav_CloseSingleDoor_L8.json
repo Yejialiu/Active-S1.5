@@ -1,0 +1,76 @@
+{
+  "task": "CloseSingleDoor",
+  "policy": "bc_xfmr_nav",
+  "layout_id": 8,
+  "elapsed_sec": 91.23746132850647,
+  "p0_sr": 0.0,
+  "mean_final_err_cm": 3.0,
+  "mean_plan_ms": 21.29886420443654,
+  "trials": [
+    {
+      "task": "CloseSingleDoor",
+      "policy": "bc_xfmr_nav",
+      "layout_id": 8,
+      "regime": "small",
+      "arrival_idx": 0,
+      "init_err_cm": 21.213203435596427,
+      "final_err_cm": 5.0,
+      "plan_ms": 21.95725589990616,
+      "n_eval": 75,
+      "p0_success": 0,
+      "steps": 250
+    },
+    {
+      "task": "CloseSingleDoor",
+      "policy": "bc_xfmr_nav",
+      "layout_id": 8,
+      "regime": "small",
+      "arrival_idx": 1,
+      "init_err_cm": 22.360679774997898,
+      "final_err_cm": 5.0,
+      "plan_ms": 22.834597853943706,
+      "n_eval": 75,
+      "p0_success": 0,
+      "steps": 250
+    },
+    {
+      "task": "CloseSingleDoor",
+      "policy": "bc_xfmr_nav",
+      "layout_id": 8,
+      "regime": "medium",
+      "arrival_idx": 0,
+      "init_err_cm": 39.05124837953327,
+      "final_err_cm": 0.0,
+      "plan_ms": 20.279935095459223,
+      "n_eval": 75,
+      "p0_success": 0,
+      "steps": 250
+    },
+    {
+      "task": "CloseSingleDoor",
+      "policy": "bc_xfmr_nav",
+      "layout_id": 8,
+      "regime": "large",
+      "arrival_idx": 0,
+      "init_err_cm": 57.008771254956905,
+      "final_err_cm": 5.0,
+      "plan_ms": 21.0620469879359,
+      "n_eval": 75,
+      "p0_success": 0,
+      "steps": 250
+    },
+    {
+      "task": "CloseSingleDoor",
+      "policy": "bc_xfmr_nav",
+      "layout_id": 8,
+      "regime": "large",
+      "arrival_idx": 1,
+      "init_err_cm": 55.90169943749474,
+      "final_err_cm": 0.0,
+      "plan_ms": 20.360485184937716,
+      "n_eval": 75,
+      "p0_success": 0,
+      "steps": 250
+    }
+  ]
+}

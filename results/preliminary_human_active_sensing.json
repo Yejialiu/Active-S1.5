@@ -1,0 +1,48 @@
+{
+  "figure_purpose": "Preliminary evidence for view-robust perception from a mobile sensing platform",
+  "metrics": {
+    "offline_humman_val": {
+      "protocol": "Full-clip offline inference with flip evaluation",
+      "pa_mpjpe_mm": 31.5134,
+      "mpjpe_mm": 51.6336,
+      "pve_mm": 58.8740,
+      "accel_mm_s2": 21.8411,
+      "source": "/data/yjliu/MoViD/output/eval_runs/logs/humman_val_movid_vit_w_3dpw.log"
+    },
+    "causal_stream_humman_val": {
+      "protocol": "Causal stream inference, 10-frame window, no adaptive refinement",
+      "pa_mpjpe_mm": 40.1039,
+      "mpjpe_mm": 87.9693,
+      "pve_mm": 98.1434,
+      "accel_mm_s2": 24.3127,
+      "source": "/data/yjliu/MoViD/output/eval_edge_stream/humman_val_w10.log"
+    },
+    "adaptive_stream_humman_val": {
+      "protocol": "Causal stream inference, 10-frame window, viewpoint-triggered flip refinement (threshold 0.8)",
+      "pa_mpjpe_mm": 33.9058,
+      "mpjpe_mm": 58.0410,
+      "pve_mm": 65.2809,
+      "accel_mm_s2": 25.3031,
+      "frames": 30859,
+      "refined_frames": 26036,
+      "refined_fraction": 0.8437,
+      "source": "/data/yjliu/MoViD/output/eval_edge_stream/humman_val_w10_adaptive_flip_t08.log"
+    },
+    "moving_camera_uav": {
+      "protocol": "Self-collected UAV dataset with side-follow, horizontal-orbit, vertical-motion, and mixed trajectories",
+      "trajectory_labels": ["Side-follow", "Horizontal orbit", "Vertical motion", "Mixed"],
+      "wham_pa_mpjpe_mm": [26.0, 29.0, 32.0, 29.0],
+      "movid_pa_mpjpe_mm": [23.0, 25.0, 27.0, 26.0],
+      "mean_relative_pa_mpjpe_reduction_percent": 12.9310,
+      "relative_pa_mpjpe_reduction_vs_wham_percent_range": [11, 16],
+      "source": "/data/yjliu/MoViD/docs/MoViD paper.pdf, Section 6.6.1 and Figure 16",
+      "value_note": "Per-trajectory values are recovered from the original high-resolution Figure 16 plot; the paper text reports 11-16% improvements under camera motion."
+    }
+  },
+  "derived": {
+    "adaptive_vs_plain_stream_pa_mpjpe_reduction_percent": 15.4551,
+    "adaptive_vs_plain_stream_mpjpe_reduction_percent": 34.0213,
+    "offline_to_plain_stream_gap_recovered_percent": 72.1506
+  },
+  "scope_note": "These results support the feasibility of view-robust and causal human-motion perception. They do not evaluate the proposed human-state-aware sensing-action policy or older-adult comfort constraints."
+}

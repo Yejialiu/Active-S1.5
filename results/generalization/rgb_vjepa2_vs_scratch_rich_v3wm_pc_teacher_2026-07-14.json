@@ -1,0 +1,80 @@
+{
+  "date": "2026-07-14",
+  "task": "CloseSingleDoor",
+  "scene_ids": [1, 4, 7, 8, 9],
+  "rich_log_source": "v3wm point-cloud teacher candidates",
+  "bo_status": "implemented but blocked by local gsplat CUDA extension compilation",
+  "teacher_checkpoint": "/data/yjliu/robot/NWMM/checkpoints/close_single_door_scene1/pose_jepa_world_model_diverse64_e60.pt",
+  "rich_log_root": "/data/yjliu/robot/NWMM/runs/rich_rgb_v3wm_teacher_pc_diverse64_5scene_1ep_medoid",
+  "target_frame": "robot_delta",
+  "training": {
+    "epochs": 1,
+    "repeat": 8,
+    "batch_size": 1,
+    "num_candidates": 64
+  },
+  "models": {
+    "scratch_rgb": {
+      "checkpoint": "/data/yjliu/robot/NWMM/checkpoints/close_single_door_scene1/scratch_rgb_robot_delta_rich_v3wm_pc_teacher_mixed5_e1_r8.pt",
+      "metrics": {
+        "loss": 1.6291240066289903,
+        "pose_loss": 1.4082047000527382,
+        "latent_loss": 4.22035696208477,
+        "diversity_loss": 0.12376818107441068
+      },
+      "successes": 0,
+      "episodes": 5,
+      "success_rate": 0.0
+    },
+    "vjepa2_ac_droid": {
+      "checkpoint": "/data/yjliu/robot/NWMM/checkpoints/close_single_door_scene1/vjepa2_ac_droid_rgb_robot_delta_rich_v3wm_pc_teacher_mixed5_e1_r8.pt",
+      "metrics": {
+        "loss": 1.7095843806862832,
+        "pose_loss": 1.5415510758757591,
+        "latent_loss": 3.1534712299704553,
+        "diversity_loss": 0.1294969798065722
+      },
+      "successes": 1,
+      "episodes": 5,
+      "success_rate": 0.2
+    }
+  },
+  "per_scene": [
+    {
+      "scene": "layout1_style1_seed1",
+      "scratch_success": 0.0,
+      "scratch_pose": [-0.795, 1.610, -1.929],
+      "vjepa2_success": 0.0,
+      "vjepa2_pose": [0.309, -2.435, 1.780]
+    },
+    {
+      "scene": "layout4_style4_seed1",
+      "scratch_success": 0.0,
+      "scratch_pose": [1.048, -2.380, 1.422],
+      "vjepa2_success": 0.0,
+      "vjepa2_pose": [1.033, -3.494, 2.024]
+    },
+    {
+      "scene": "layout7_style7_seed1",
+      "scratch_success": 0.0,
+      "scratch_pose": [-0.748, -1.551, -3.098],
+      "vjepa2_success": 0.0,
+      "vjepa2_pose": [0.596, -3.091, 2.329]
+    },
+    {
+      "scene": "layout8_style8_seed1",
+      "scratch_success": 0.0,
+      "scratch_pose": [2.547, -1.127, 0.834],
+      "vjepa2_success": 0.0,
+      "vjepa2_pose": [2.137, -1.857, 1.394]
+    },
+    {
+      "scene": "layout9_style9_seed1",
+      "scratch_success": 0.0,
+      "scratch_pose": [2.857, -3.863, -1.199],
+      "vjepa2_success": 1.0,
+      "vjepa2_pose": [2.168, -2.719, -0.754]
+    }
+  ],
+  "conclusion": "Fallback rich-candidate logs give V-JEPA2 a weak positive eval signal over scratch, 1/5 vs 0/5, but the teacher labels are collapsed and true BO rich logs remain blocked by gsplat/CUDA toolchain."
+}

@@ -1,0 +1,44 @@
+{
+  "rows": [
+    {
+      "layout_id": 1,
+      "style_id": 1,
+      "pose": [0.850000, -1.080000, 1.570796],
+      "source": "fixed_default_pose_teacher_5scene_10ep_seed1",
+      "oracle_success": "9/10",
+      "policy_status": "stable"
+    },
+    {
+      "layout_id": 4,
+      "style_id": 4,
+      "pose": [2.339991, -2.383997, -0.000004],
+      "source": "fixed_default_pose_teacher_5scene_10ep_seed1",
+      "oracle_success": "10/10",
+      "policy_status": "stable"
+    },
+    {
+      "layout_id": 7,
+      "style_id": 7,
+      "pose": [0.799992, -2.197608, 3.141596],
+      "source": "fixed_default_pose_teacher_5scene_10ep_seed1",
+      "oracle_success": "9/10 baseline; 2/10 fixed-mobipi rerun",
+      "policy_status": "demonstrated"
+    },
+    {
+      "layout_id": 8,
+      "style_id": 8,
+      "pose": [2.900000, -0.800000, 1.570796],
+      "source": "policy_feasibility_default_pose_10ep; canonical/default pose recovered from fixed_default_pose_teacher_5scene_10ep_seed1",
+      "oracle_success": "3/10 baseline feasibility audit",
+      "policy_status": "exists_but_unstable"
+    },
+    {
+      "layout_id": 9,
+      "style_id": 9,
+      "pose": [1.675083, -2.500155, 4.712296],
+      "source": "fixed_default_pose_teacher_5scene_10ep_seed1",
+      "oracle_success": "7/10 baseline; 5/10 fixed-mobipi rerun",
+      "policy_status": "stable"
+    }
+  ]
+}

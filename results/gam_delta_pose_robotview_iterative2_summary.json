@@ -1,0 +1,37 @@
+{
+  "checkpoint": "checkpoints/gam_delta_pose/libero_spatial_task2_robotview_grid4_1k.pt",
+  "camera": "robot0_robotview",
+  "protocol": "closed-loop simulator RGB rerender after each base-pose correction",
+  "validation_selected_gate": {
+    "signal": "second predicted robot-frame translation norm",
+    "threshold_m": 0.15
+  },
+  "test_100": {
+    "zero_refines": {
+      "xy_mean_m": 0.35548662872985004,
+      "yaw_mean_deg": 45.35666829962955,
+      "within_5cm_10deg": 0.0,
+      "within_10cm_20deg": 0.01
+    },
+    "one_refine": {
+      "xy_mean_m": 0.05070840675616637,
+      "yaw_mean_deg": 2.682483079571457,
+      "within_5cm_10deg": 0.60,
+      "within_10cm_20deg": 0.90
+    },
+    "two_refines_unconditional": {
+      "xy_mean_m": 0.05181229397188872,
+      "yaw_mean_deg": 3.584110952138864,
+      "within_5cm_10deg": 0.48,
+      "within_10cm_20deg": 0.94
+    },
+    "two_refines_conditional": {
+      "second_step_applied": 14,
+      "xy_mean_m": 0.0457566598453559,
+      "yaw_mean_deg": 2.9526065512918755,
+      "within_5cm_10deg": 0.60,
+      "within_10cm_20deg": 0.94
+    },
+    "collision_free_all_unconditional_endpoints": 0.99
+  }
+}

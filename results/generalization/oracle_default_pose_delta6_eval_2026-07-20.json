@@ -1,0 +1,112 @@
+{
+  "run_root": "/data/yjliu/robot/NWMM/runs/eval_vjepa2_oracle_default_pose_delta6_mixed5_e8_r4/CloseSingleDoor/world_mobi_v3wm_realtime/bc_xfmr",
+  "success": 0.0,
+  "total": 5,
+  "rows": [
+    {
+      "scene": "layout1_style1_seed1",
+      "success": 0.0,
+      "planned_goal_pose": [
+        0.6051999926567078,
+        -3.183500051498413,
+        1.385599970817566
+      ],
+      "pre_policy_pose": [
+        1.1088000535964966,
+        -1.9930000305175781,
+        1.1934000253677368
+      ],
+      "oracle_pose": [
+        0.8500000238418579,
+        -1.0800000429153442,
+        1.5707999467849731
+      ],
+      "oracle_error_xy": 0.9489,
+      "oracle_error_theta": 0.3774
+    },
+    {
+      "scene": "layout4_style4_seed1",
+      "success": 0.0,
+      "planned_goal_pose": [
+        1.5253000259399414,
+        -4.589700222015381,
+        0.5271999835968018
+      ],
+      "pre_policy_pose": [
+        2.4398999214172363,
+        -4.797699928283691,
+        -0.12060000002384186
+      ],
+      "oracle_pose": [
+        2.3399999141693115,
+        -2.384000062942505,
+        -0.0
+      ],
+      "oracle_error_xy": 2.4158,
+      "oracle_error_theta": 0.1206
+    },
+    {
+      "scene": "layout7_style7_seed1",
+      "success": 0.0,
+      "planned_goal_pose": [
+        1.2756999731063843,
+        -3.601799964904785,
+        1.904099941253662
+      ],
+      "pre_policy_pose": [
+        0.9469000101089478,
+        -2.7137999534606934,
+        -2.876199960708618
+      ],
+      "oracle_pose": [
+        0.800000011920929,
+        -2.1975998878479004,
+        3.1415998935699463
+      ],
+      "oracle_error_xy": 0.5367,
+      "oracle_error_theta": 0.2654
+    },
+    {
+      "scene": "layout8_style8_seed1",
+      "success": 0.0,
+      "planned_goal_pose": [
+        1.912500023841858,
+        -2.781599998474121,
+        0.9980000257492065
+      ],
+      "pre_policy_pose": [
+        2.2077999114990234,
+        -1.5404000282287598,
+        1.2719000577926636
+      ],
+      "oracle_pose": [
+        2.9000000953674316,
+        -0.800000011920929,
+        1.5707999467849731
+      ],
+      "oracle_error_xy": 1.0136,
+      "oracle_error_theta": 0.2989
+    },
+    {
+      "scene": "layout9_style9_seed1",
+      "success": 0.0,
+      "planned_goal_pose": [
+        1.3092999458312988,
+        -2.11080002784729,
+        -1.6055999994277954
+      ],
+      "pre_policy_pose": [
+        1.0290000438690186,
+        -2.565200090408325,
+        -2.085599899291992
+      ],
+      "oracle_pose": [
+        1.6750999689102173,
+        -2.500200033187866,
+        4.712299823760986
+      ],
+      "oracle_error_xy": 0.6494,
+      "oracle_error_theta": 0.5147
+    }
+  ]
+}

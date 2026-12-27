@@ -1,0 +1,234 @@
+{
+  "task_name": "multi_task",
+  "split": "test",
+  "num_samples": 800,
+  "gate_threshold": 0.5,
+  "max_refines": 6,
+  "mean_refines": 4.015,
+  "refine_count_histogram": {
+    "1": 105,
+    "2": 202,
+    "3": 60,
+    "4": 29,
+    "5": 17,
+    "6": 387
+  },
+  "xy_mean_m": 0.028457225532692972,
+  "xy_median_m": 0.0222451351583004,
+  "yaw_mean_deg": 1.5631056471398568,
+  "yaw_median_deg": 1.1231398719742065,
+  "within_5cm_10deg": 0.80125,
+  "within_10cm_20deg": 1.0,
+  "collision_free_all_steps": 0.99625,
+  "initial_pose_collision_free": 0.99625,
+  "accepted_refine_endpoints_collision_free": 1.0,
+  "rejected_collision_candidates": 0,
+  "collision_blocked": 0,
+  "stopped_by_gate": 421,
+  "by_generalization_split": {
+    "heldout_task": {
+      "num_samples": 800,
+      "xy_mean_m": 0.028457225532692972,
+      "yaw_mean_deg": 1.5631056471398568,
+      "within_5cm_10deg": 0.80125,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 4.015
+    }
+  },
+  "by_suite": {
+    "libero_10": {
+      "num_samples": 200,
+      "xy_mean_m": 0.050516523108817636,
+      "yaw_mean_deg": 2.211588858796167,
+      "within_5cm_10deg": 0.4,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 6.0
+    },
+    "libero_goal": {
+      "num_samples": 200,
+      "xy_mean_m": 0.017651621451659594,
+      "yaw_mean_deg": 1.2715967243721418,
+      "within_5cm_10deg": 1.0,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 2.07
+    },
+    "libero_object": {
+      "num_samples": 200,
+      "xy_mean_m": 0.027136123983073048,
+      "yaw_mean_deg": 0.8555006320356914,
+      "within_5cm_10deg": 0.82,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 4.885
+    },
+    "libero_spatial": {
+      "num_samples": 200,
+      "xy_mean_m": 0.018524633587221614,
+      "yaw_mean_deg": 1.913736373355427,
+      "within_5cm_10deg": 0.985,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 3.105
+    }
+  },
+  "by_task": {
+    "libero_10/task_1": {
+      "num_samples": 40,
+      "xy_mean_m": 0.057342846691608426,
+      "yaw_mean_deg": 0.3008857894599145,
+      "within_5cm_10deg": 0.025,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 6.0
+    },
+    "libero_10/task_3": {
+      "num_samples": 40,
+      "xy_mean_m": 0.05240340195596218,
+      "yaw_mean_deg": 0.5291396318493368,
+      "within_5cm_10deg": 0.2,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 6.0
+    },
+    "libero_10/task_5": {
+      "num_samples": 40,
+      "xy_mean_m": 0.06810048539191485,
+      "yaw_mean_deg": 1.017631937332262,
+      "within_5cm_10deg": 0.025,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 6.0
+    },
+    "libero_10/task_7": {
+      "num_samples": 40,
+      "xy_mean_m": 0.04524781871587038,
+      "yaw_mean_deg": 4.899881725064967,
+      "within_5cm_10deg": 0.775,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 6.0
+    },
+    "libero_10/task_9": {
+      "num_samples": 40,
+      "xy_mean_m": 0.02948806278873235,
+      "yaw_mean_deg": 4.310405210274352,
+      "within_5cm_10deg": 0.975,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 6.0
+    },
+    "libero_goal/task_1": {
+      "num_samples": 40,
+      "xy_mean_m": 0.01259700526134111,
+      "yaw_mean_deg": 0.47503443641544746,
+      "within_5cm_10deg": 1.0,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 2.85
+    },
+    "libero_goal/task_3": {
+      "num_samples": 40,
+      "xy_mean_m": 0.018314328929409384,
+      "yaw_mean_deg": 1.3670929434828438,
+      "within_5cm_10deg": 1.0,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 2.025
+    },
+    "libero_goal/task_5": {
+      "num_samples": 40,
+      "xy_mean_m": 0.02387325673480518,
+      "yaw_mean_deg": 1.7390774687553017,
+      "within_5cm_10deg": 1.0,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 1.7
+    },
+    "libero_goal/task_7": {
+      "num_samples": 40,
+      "xy_mean_m": 0.023327744111884385,
+      "yaw_mean_deg": 0.7662838962152199,
+      "within_5cm_10deg": 1.0,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 1.675
+    },
+    "libero_goal/task_9": {
+      "num_samples": 40,
+      "xy_mean_m": 0.010145772220857907,
+      "yaw_mean_deg": 2.010494876991895,
+      "within_5cm_10deg": 1.0,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 2.1
+    },
+    "libero_object/task_1": {
+      "num_samples": 40,
+      "xy_mean_m": 0.057900812942534685,
+      "yaw_mean_deg": 0.9762419532916162,
+      "within_5cm_10deg": 0.125,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 6.0
+    },
+    "libero_object/task_3": {
+      "num_samples": 40,
+      "xy_mean_m": 0.013788562788977287,
+      "yaw_mean_deg": 0.5874425671651072,
+      "within_5cm_10deg": 0.975,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 3.225
+    },
+    "libero_object/task_5": {
+      "num_samples": 40,
+      "xy_mean_m": 0.023090337368194012,
+      "yaw_mean_deg": 0.9166942626903569,
+      "within_5cm_10deg": 1.0,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 4.425
+    },
+    "libero_object/task_7": {
+      "num_samples": 40,
+      "xy_mean_m": 0.023345145164057612,
+      "yaw_mean_deg": 0.46802965553735626,
+      "within_5cm_10deg": 1.0,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 6.0
+    },
+    "libero_object/task_9": {
+      "num_samples": 40,
+      "xy_mean_m": 0.017555761651601644,
+      "yaw_mean_deg": 1.3290947214940196,
+      "within_5cm_10deg": 1.0,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 4.775
+    },
+    "libero_spatial/task_1": {
+      "num_samples": 40,
+      "xy_mean_m": 0.02010370222851634,
+      "yaw_mean_deg": 1.4178759575828015,
+      "within_5cm_10deg": 1.0,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 6.0
+    },
+    "libero_spatial/task_3": {
+      "num_samples": 40,
+      "xy_mean_m": 0.018759910843800753,
+      "yaw_mean_deg": 1.1495011344852266,
+      "within_5cm_10deg": 0.975,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 2.8
+    },
+    "libero_spatial/task_5": {
+      "num_samples": 40,
+      "xy_mean_m": 0.00888996033463627,
+      "yaw_mean_deg": 1.1592766032779802,
+      "within_5cm_10deg": 1.0,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 2.85
+    },
+    "libero_spatial/task_7": {
+      "num_samples": 40,
+      "xy_mean_m": 0.024839518911903724,
+      "yaw_mean_deg": 4.377455784638107,
+      "within_5cm_10deg": 0.975,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 2.525
+    },
+    "libero_spatial/task_9": {
+      "num_samples": 40,
+      "xy_mean_m": 0.020030075617250988,
+      "yaw_mean_deg": 1.464572386793018,
+      "within_5cm_10deg": 0.975,
+      "within_10cm_20deg": 1.0,
+      "mean_refines": 1.35
+    }
+  }
+}

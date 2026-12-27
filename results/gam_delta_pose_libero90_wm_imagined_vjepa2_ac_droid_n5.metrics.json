@@ -1,0 +1,90 @@
+{
+  "task_name": "close the top drawer of the cabinet",
+  "split": "test",
+  "selector": "wm_imagined",
+  "wm_critic_checkpoint": "NWMM/checkpoints/gam_delta_pose/libero_wm_imagined_vjepa2_ac_droid_n5.pt",
+  "wm_critic_config": {
+    "model_type": "candidate_success_critic",
+    "image_size": 224,
+    "target_frame": "robot_delta",
+    "latent_dim": 256,
+    "hidden_dim": 256,
+    "image_encoder": "vjepa2_ac_droid",
+    "pretrained_model_name": "vjepa2_ac_droid",
+    "pretrained_feature_dim": 1408,
+    "freeze_pretrained_encoder": true,
+    "jepa_hub_repo": "facebookresearch/jepa-wms"
+  },
+  "num_samples": 5,
+  "gate_threshold": 0.5,
+  "max_refines": 2,
+  "mean_refines": 0.0,
+  "refine_count_histogram": {
+    "0": 5
+  },
+  "initial_xy_mean_m": 0.33451217114925386,
+  "xy_mean_m": 0.33451217114925386,
+  "xy_median_m": 0.3546159267425537,
+  "initial_yaw_mean_deg": 49.879277086318744,
+  "yaw_mean_deg": 49.879277086318744,
+  "yaw_median_deg": 58.24514165676825,
+  "xy_improved_fraction": 0.0,
+  "yaw_improved_fraction": 0.0,
+  "initial_within_5cm_10deg": 0.0,
+  "within_5cm_10deg": 0.0,
+  "within_10cm_20deg": 0.0,
+  "collision_free_all_steps": 1.0,
+  "initial_pose_collision_free": 1.0,
+  "accepted_refine_endpoints_collision_free": 1.0,
+  "rejected_collision_candidates": 0,
+  "collision_blocked": 0,
+  "stopped_by_gate": 0,
+  "stopped_by_sensing_plateau": 5,
+  "selected_candidate_score_mean": 0.08261875063180923,
+  "selected_candidate_score_median": 0.07822823524475098,
+  "by_generalization_split": {
+    "heldout_task": {
+      "num_samples": 5,
+      "initial_xy_mean_m": 0.33451217114925386,
+      "xy_mean_m": 0.33451217114925386,
+      "initial_yaw_mean_deg": 49.879277086318744,
+      "yaw_mean_deg": 49.879277086318744,
+      "xy_improved_fraction": 0.0,
+      "yaw_improved_fraction": 0.0,
+      "initial_within_5cm_10deg": 0.0,
+      "within_5cm_10deg": 0.0,
+      "within_10cm_20deg": 0.0,
+      "mean_refines": 0.0
+    }
+  },
+  "by_suite": {
+    "libero_90": {
+      "num_samples": 5,
+      "initial_xy_mean_m": 0.33451217114925386,
+      "xy_mean_m": 0.33451217114925386,
+      "initial_yaw_mean_deg": 49.879277086318744,
+      "yaw_mean_deg": 49.879277086318744,
+      "xy_improved_fraction": 0.0,
+      "yaw_improved_fraction": 0.0,
+      "initial_within_5cm_10deg": 0.0,
+      "within_5cm_10deg": 0.0,
+      "within_10cm_20deg": 0.0,
+      "mean_refines": 0.0
+    }
+  },
+  "by_task": {
+    "libero_90/task_0": {
+      "num_samples": 5,
+      "initial_xy_mean_m": 0.33451217114925386,
+      "xy_mean_m": 0.33451217114925386,
+      "initial_yaw_mean_deg": 49.879277086318744,
+      "yaw_mean_deg": 49.879277086318744,
+      "xy_improved_fraction": 0.0,
+      "yaw_improved_fraction": 0.0,
+      "initial_within_5cm_10deg": 0.0,
+      "within_5cm_10deg": 0.0,
+      "within_10cm_20deg": 0.0,
+      "mean_refines": 0.0
+    }
+  }
+}

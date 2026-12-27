@@ -1,0 +1,61 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/yjliu/miniconda3/envs/mobipi/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+[robosuite WARNING] Could not import robosuite_models. Some robots may not be available. If you want to use these robots, please install robosuite_models from source (https://github.com/ARISE-Initiative/robosuite_models) or through pip install. (__init__.py:30)
+[robosuite WARNING] Could not load the mink-based whole-body IK. Make sure you install related import properly, otherwise you will not be able to use the default IK controller setting for GR1 robot. (__init__.py:40)
+/home/yjliu/miniconda3/envs/mobipi/lib/python3.10/site-packages/transformers/utils/generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+/home/yjliu/miniconda3/envs/mobipi/lib/python3.10/site-packages/transformers/utils/generic.py:309: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+/home/yjliu/miniconda3/envs/mobipi/lib/python3.10/site-packages/transformers/utils/generic.py:309: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/yjliu/miniconda3/envs/mobipi/lib/python3.10/site-packages/huggingface_hub/file_download.py:1142: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+/home/yjliu/miniconda3/envs/mobipi/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/yjliu/miniconda3/envs/mobipi/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+[robosuite INFO] Loading controller configuration from: /home/yjliu/miniconda3/envs/mobipi/lib/python3.10/site-packages/robosuite/controllers/config/robots/default_pandaomron.json (composite_controller_factory.py:69)
+Warning: make sure gym is installed if you want to use the GymWrapper.
+ROBOMIMIC WARNING(
+    No private macro file found!
+    It is recommended to use a private macro file
+    To setup, run: python /data/yjliu/robot/mobipi/mobipi/scripts/setup_macros.py
+)
+ROBOMIMIC WARNING(
+    No private macro file found!
+    It is recommended to use a private macro file
+    To setup, run: python /data/yjliu/robot/mobipi/external/robomimic/robomimic/scripts/setup_macros.py
+)
+
+============= Initialized Observation Utils with Obs Spec =============
+
+using obs modality: low_dim with keys: ['robot0_base_quat', 'robot0_gripper_qpos', 'robot0_base_to_eef_pos', 'robot0_base_pos', 'robot0_base_to_eef_quat']
+using obs modality: rgb with keys: ['robot0_eye_in_hand_image', 'robot0_agentview_left_image', 'robot0_agentview_right_image']
+using obs modality: depth with keys: []
+using obs modality: scan with keys: []
+Created GPT_Backbone model with number of parameters: 18906112
+
+============= Initialized Observation Utils with Obs Spec =============
+
+using obs modality: low_dim with keys: ['robot0_base_quat', 'robot0_gripper_qpos', 'robot0_base_to_eef_pos', 'robot0_base_pos', 'robot0_base_to_eef_quat']
+using obs modality: rgb with keys: ['robot0_eye_in_hand_image', 'robot0_agentview_left_image', 'robot0_agentview_right_image']
+using obs modality: depth with keys: []
+using obs modality: scan with keys: []
+WARNING: robosuite environments not imported...
+Got error: No module named 'robosuite.environments.manipulation.single_arm_env'
+WARNING: robosuite task zoo environments not imported, possibly because robosuite_task_zoo is not installed...
+Got error: No module named 'robosuite.environments.manipulation.single_arm_env'
+Created environment with name CloseSingleDoor
+Action size is 12
+[Exp10 L8 small  #0] Direct=0 GeomOnly=0(18.4cm) Coupled=0(8.4cm) | Drift(NoRec=0 vs S1.5Rec=0, replan=20.8ms)
+[Exp10 L8 small  #1] Direct=0 GeomOnly=0(18.1cm) Coupled=0(8.2cm) | Drift(NoRec=0 vs S1.5Rec=0, replan=21.0ms)
+[Exp10 L8 medium #0] Direct=0 GeomOnly=0(34.3cm) Coupled=0(8.6cm) | Drift(NoRec=0 vs S1.5Rec=0, replan=19.9ms)
+[Exp10 L8 large  #0] Direct=0 GeomOnly=0(51.2cm) Coupled=0(8.8cm) | Drift(NoRec=0 vs S1.5Rec=0, replan=22.4ms)
+[Exp10 L8 large  #1] Direct=0 GeomOnly=0(48.3cm) Coupled=0(8.7cm) | Drift(NoRec=0 vs S1.5Rec=0, replan=22.2ms)
+DONE Exp10 L8: Direct=0.0% GeomOnly=0.0% Coupled=0.0% DriftNoRec=0.0% DriftRec=0.0%
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

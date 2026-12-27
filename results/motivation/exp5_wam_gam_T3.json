@@ -1,0 +1,306 @@
+{
+  "task_id": 3,
+  "task_name": "pick up the black bowl on the cookie box and place it on the plate",
+  "elapsed_sec": 155.4039921760559,
+  "direct_sr": 0.3333333333333333,
+  "s15_sr": 1.0,
+  "episodes": [
+    {
+      "task_id": 3,
+      "task_name": "pick up the black bowl on the cookie box and place it on the plate",
+      "regime": "small",
+      "trial": 0,
+      "init_idx": 0,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.6864919662475586,
+        0.1859377771615982,
+        -0.07524771988391876
+      ],
+      "s15_pose": [
+        -0.6609638333320618,
+        0.05280373990535736,
+        -0.025896158069372177
+      ],
+      "xy_err_init_cm": 18.781554698944092,
+      "yaw_err_init_deg": 4.31137676733119,
+      "xy_err_final_cm": 5.281253531575203,
+      "yaw_err_final_deg": 1.483740562978676,
+      "n_refine_steps": 2,
+      "refine_ms": 2019.4874848239124,
+      "stop_reason": "collision_blocked",
+      "direct_success": 1,
+      "direct_steps": 81,
+      "s15_success": 1,
+      "s15_steps": 84
+    },
+    {
+      "task_id": 3,
+      "task_name": "pick up the black bowl on the cookie box and place it on the plate",
+      "regime": "small",
+      "trial": 1,
+      "init_idx": 1,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.8212966322898865,
+        0.0025024963542819023,
+        0.22520488500595093
+      ],
+      "s15_pose": [
+        -0.6611528396606445,
+        -0.02724890410900116,
+        0.016849905252456665
+      ],
+      "xy_err_init_cm": 16.131602227687836,
+      "yaw_err_init_deg": 12.903289436570024,
+      "xy_err_final_cm": 2.7273280546069145,
+      "yaw_err_final_deg": 0.9654284561610849,
+      "n_refine_steps": 1,
+      "refine_ms": 111.10774707049131,
+      "stop_reason": "gate",
+      "direct_success": 0,
+      "direct_steps": 220,
+      "s15_success": 1,
+      "s15_steps": 79
+    },
+    {
+      "task_id": 3,
+      "task_name": "pick up the black bowl on the cookie box and place it on the plate",
+      "regime": "small",
+      "trial": 2,
+      "init_idx": 2,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.6797595024108887,
+        -0.19315288960933685,
+        0.15855148434638977
+      ],
+      "s15_pose": [
+        -0.6607055068016052,
+        -0.1285373568534851,
+        0.11977322399616241
+      ],
+      "xy_err_init_cm": 19.416095316410065,
+      "yaw_err_init_deg": 9.084330888582674,
+      "xy_err_final_cm": 12.85392940044403,
+      "yaw_err_final_deg": 6.862500233655142,
+      "n_refine_steps": 1,
+      "refine_ms": 180.98652199842036,
+      "stop_reason": "collision_blocked",
+      "direct_success": 1,
+      "direct_steps": 85,
+      "s15_success": 1,
+      "s15_steps": 85
+    },
+    {
+      "task_id": 3,
+      "task_name": "pick up the black bowl on the cookie box and place it on the plate",
+      "regime": "medium",
+      "trial": 0,
+      "init_idx": 0,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.7879630923271179,
+        0.23292525112628937,
+        -0.6628354787826538
+      ],
+      "s15_pose": [
+        -0.6604650616645813,
+        0.04391161724925041,
+        -0.11296381056308746
+      ],
+      "xy_err_init_cm": 26.57606303691864,
+      "yaw_err_init_deg": 37.97767544577929,
+      "xy_err_final_cm": 4.3914079666137695,
+      "yaw_err_final_deg": 6.472349582980259,
+      "n_refine_steps": 4,
+      "refine_ms": 364.91741496138275,
+      "stop_reason": "gate",
+      "direct_success": 1,
+      "direct_steps": 87,
+      "s15_success": 1,
+      "s15_steps": 84
+    },
+    {
+      "task_id": 3,
+      "task_name": "pick up the black bowl on the cookie box and place it on the plate",
+      "regime": "medium",
+      "trial": 1,
+      "init_idx": 1,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.7473832964897156,
+        -0.23619747161865234,
+        -0.7537107467651367
+      ],
+      "s15_pose": [
+        -0.6607084274291992,
+        0.014604886062443256,
+        0.05689677223563194
+      ],
+      "xy_err_init_cm": 25.184336304664612,
+      "yaw_err_init_deg": 43.1844447632959,
+      "xy_err_final_cm": 1.4622056856751442,
+      "yaw_err_final_deg": 3.259944917018832,
+      "n_refine_steps": 4,
+      "refine_ms": 447.74124887771904,
+      "stop_reason": "collision_blocked",
+      "direct_success": 0,
+      "direct_steps": 220,
+      "s15_success": 1,
+      "s15_steps": 80
+    },
+    {
+      "task_id": 3,
+      "task_name": "pick up the black bowl on the cookie box and place it on the plate",
+      "regime": "medium",
+      "trial": 2,
+      "init_idx": 2,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.8954224586486816,
+        -0.14678208529949188,
+        0.037069156765937805
+      ],
+      "s15_pose": [
+        -0.6662139892578125,
+        -0.05587754771113396,
+        0.03141974285244942
+      ],
+      "xy_err_init_cm": 27.743232250213623,
+      "yaw_err_init_deg": 2.123906232797056,
+      "xy_err_final_cm": 5.622200295329094,
+      "yaw_err_final_deg": 1.800218658831686,
+      "n_refine_steps": 2,
+      "refine_ms": 191.75993581302464,
+      "stop_reason": "gate",
+      "direct_success": 0,
+      "direct_steps": 220,
+      "s15_success": 1,
+      "s15_steps": 84
+    },
+    {
+      "task_id": 3,
+      "task_name": "pick up the black bowl on the cookie box and place it on the plate",
+      "regime": "large",
+      "trial": 0,
+      "init_idx": 0,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -1.0244247913360596,
+        -0.04717276617884636,
+        0.7108504772186279
+      ],
+      "s15_pose": [
+        -0.6603402495384216,
+        -0.005971462465822697,
+        0.032510992139577866
+      ],
+      "xy_err_init_cm": 36.746519804000854,
+      "yaw_err_init_deg": 40.72873220948785,
+      "xy_err_final_cm": 0.5981146823614836,
+      "yaw_err_final_deg": 1.8627426373808058,
+      "n_refine_steps": 4,
+      "refine_ms": 408.28726813197136,
+      "stop_reason": "collision_blocked",
+      "direct_success": 0,
+      "direct_steps": 220,
+      "s15_success": 1,
+      "s15_steps": 80
+    },
+    {
+      "task_id": 3,
+      "task_name": "pick up the black bowl on the cookie box and place it on the plate",
+      "regime": "large",
+      "trial": 1,
+      "init_idx": 1,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -1.0502479076385498,
+        0.0467984676361084,
+        -0.6525473594665527
+      ],
+      "s15_pose": [
+        -0.6604737639427185,
+        -0.006246069446206093,
+        -0.005793165415525436
+      ],
+      "xy_err_init_cm": 39.30439054965973,
+      "yaw_err_init_deg": 37.38820962983968,
+      "xy_err_final_cm": 0.6264009047299623,
+      "yaw_err_final_deg": 0.3319239283307593,
+      "n_refine_steps": 3,
+      "refine_ms": 245.7482588943094,
+      "stop_reason": "gate",
+      "direct_success": 0,
+      "direct_steps": 220,
+      "s15_success": 1,
+      "s15_steps": 79
+    },
+    {
+      "task_id": 3,
+      "task_name": "pick up the black bowl on the cookie box and place it on the plate",
+      "regime": "large",
+      "trial": 2,
+      "init_idx": 2,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -1.1060404777526855,
+        0.06034568324685097,
+        -0.9380073547363281
+      ],
+      "s15_pose": [
+        -0.6621918082237244,
+        -0.02783855050802231,
+        0.033663298934698105
+      ],
+      "xy_err_init_cm": 45.01040875911713,
+      "yaw_err_init_deg": 53.74386257862225,
+      "xy_err_final_cm": 2.792469970881939,
+      "yaw_err_final_deg": 1.9287649534454416,
+      "n_refine_steps": 2,
+      "refine_ms": 188.16178501583636,
+      "stop_reason": "gate",
+      "direct_success": 0,
+      "direct_steps": 220,
+      "s15_success": 1,
+      "s15_steps": 82
+    }
+  ]
+}

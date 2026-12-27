@@ -1,0 +1,44 @@
+{
+  "protocol": {
+    "suite": "libero_spatial",
+    "task_id": 2,
+    "init_state_index": 0,
+    "num_samples": 1000,
+    "split_counts": {"train": 800, "val": 100, "test": 100},
+    "xy_radius_m": 0.5,
+    "yaw_range_degrees": 90.0,
+    "target_frame": "current_robot",
+    "backbone": "official GAM spatial/gam.pt DA3-Giant student",
+    "feature_mode": "4x4 spatial grid, 128 dimensions per token"
+  },
+  "test": {
+    "wrist": {
+      "cameras": ["robot0_eye_in_hand"],
+      "refined_xy_mean_m": 0.0672990403464064,
+      "refined_xy_median_m": 0.05480962432920933,
+      "refined_yaw_mean_deg": 3.506995015610259,
+      "refined_yaw_median_deg": 2.3017434413298554,
+      "within_5cm_10deg": 0.44,
+      "within_10cm_20deg": 0.78
+    },
+    "robotview": {
+      "cameras": ["robot0_robotview"],
+      "refined_xy_mean_m": 0.04882855873089284,
+      "refined_xy_median_m": 0.03651072457432747,
+      "refined_yaw_mean_deg": 2.4776504117227818,
+      "refined_yaw_median_deg": 1.7756201594227083,
+      "within_5cm_10deg": 0.60,
+      "within_10cm_20deg": 0.89
+    },
+    "robotview_plus_wrist": {
+      "cameras": ["robot0_robotview", "robot0_eye_in_hand"],
+      "refined_xy_mean_m": 0.04942041610920569,
+      "refined_xy_median_m": 0.04304065369069576,
+      "refined_yaw_mean_deg": 2.601967306993729,
+      "refined_yaw_median_deg": 2.3390512152369345,
+      "within_5cm_10deg": 0.60,
+      "within_10cm_20deg": 0.89
+    }
+  },
+  "recommended_variant": "robotview"
+}

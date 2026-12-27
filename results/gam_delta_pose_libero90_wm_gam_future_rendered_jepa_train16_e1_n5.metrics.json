@@ -1,0 +1,98 @@
+{
+  "task_name": "close the top drawer of the cabinet",
+  "split": "test",
+  "selector": "wm_gam_future",
+  "wm_critic_checkpoint": null,
+  "wm_critic_config": null,
+  "wm_jepa_checkpoint": null,
+  "wm_jepa_config": null,
+  "wm_jepa_theta_weight": 0.25,
+  "wm_jepa_latent_weight": 0.05,
+  "wm_gam_score_mode": "progress",
+  "wm_gam_value_checkpoint": null,
+  "wm_gam_value_config": null,
+  "wm_gam_finetuned_predictor": "checkpoints/gam_delta_pose/gam_future_predictor_rendered_train16_e1.pt",
+  "wm_gam_finetune_config": {
+    "num_pairs": 48,
+    "epochs": 1,
+    "lr": 1e-05,
+    "last_blocks": 2,
+    "delta_loss_weight": 0.5,
+    "best_train_loss": 0.9752718520661195,
+    "target_encoder": "GAM student_da3 early visual tokens, frozen stop-gradient",
+    "predictor": "GAM future_predictor",
+    "trainable_parameter_count": 36246272
+  },
+  "num_samples": 5,
+  "gate_threshold": 0.5,
+  "max_refines": 2,
+  "mean_refines": 2.0,
+  "refine_count_histogram": {
+    "2": 5
+  },
+  "initial_xy_mean_m": 0.33451217114925386,
+  "xy_mean_m": 0.11144054867327213,
+  "xy_median_m": 0.035153090953826904,
+  "initial_yaw_mean_deg": 49.879277086318744,
+  "yaw_mean_deg": 29.516590098204905,
+  "yaw_median_deg": 20.660710937357855,
+  "xy_improved_fraction": 1.0,
+  "yaw_improved_fraction": 0.6,
+  "initial_within_5cm_10deg": 0.0,
+  "within_5cm_10deg": 0.0,
+  "within_10cm_20deg": 0.4,
+  "collision_free_all_steps": 1.0,
+  "initial_pose_collision_free": 1.0,
+  "accepted_refine_endpoints_collision_free": 1.0,
+  "rejected_collision_candidates": 6,
+  "collision_blocked": 0,
+  "stopped_by_gate": 0,
+  "stopped_by_sensing_plateau": 0,
+  "selected_candidate_score_mean": 195.77720642089844,
+  "selected_candidate_score_median": 192.1358184814453,
+  "by_generalization_split": {
+    "heldout_task": {
+      "num_samples": 5,
+      "initial_xy_mean_m": 0.33451217114925386,
+      "xy_mean_m": 0.11144054867327213,
+      "initial_yaw_mean_deg": 49.879277086318744,
+      "yaw_mean_deg": 29.516590098204905,
+      "xy_improved_fraction": 1.0,
+      "yaw_improved_fraction": 0.6,
+      "initial_within_5cm_10deg": 0.0,
+      "within_5cm_10deg": 0.0,
+      "within_10cm_20deg": 0.4,
+      "mean_refines": 2.0
+    }
+  },
+  "by_suite": {
+    "libero_90": {
+      "num_samples": 5,
+      "initial_xy_mean_m": 0.33451217114925386,
+      "xy_mean_m": 0.11144054867327213,
+      "initial_yaw_mean_deg": 49.879277086318744,
+      "yaw_mean_deg": 29.516590098204905,
+      "xy_improved_fraction": 1.0,
+      "yaw_improved_fraction": 0.6,
+      "initial_within_5cm_10deg": 0.0,
+      "within_5cm_10deg": 0.0,
+      "within_10cm_20deg": 0.4,
+      "mean_refines": 2.0
+    }
+  },
+  "by_task": {
+    "libero_90/task_0": {
+      "num_samples": 5,
+      "initial_xy_mean_m": 0.33451217114925386,
+      "xy_mean_m": 0.11144054867327213,
+      "initial_yaw_mean_deg": 49.879277086318744,
+      "yaw_mean_deg": 29.516590098204905,
+      "xy_improved_fraction": 1.0,
+      "yaw_improved_fraction": 0.6,
+      "initial_within_5cm_10deg": 0.0,
+      "within_5cm_10deg": 0.0,
+      "within_10cm_20deg": 0.4,
+      "mean_refines": 2.0
+    }
+  }
+}

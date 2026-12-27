@@ -1,0 +1,42 @@
+{
+  "range": {"xy_radius_m": 1.0, "yaw_degrees": 180.0},
+  "dataset": {
+    "wide_samples": 2000,
+    "near_micro_zero_samples": 900,
+    "train": 2410,
+    "validation": 290,
+    "pure_wide_test": 200
+  },
+  "model": {
+    "checkpoint": "checkpoints/gam_delta_pose/libero_spatial_task2_robotview_wide_nearzero_gate_grid4_2p9k.pt",
+    "camera": "robot0_robotview",
+    "target_frame": "current_robot",
+    "target_scales": {"xy_m": 1.0, "yaw_degrees": 180.0},
+    "gate_stop_target": {"xy_m": 0.02, "yaw_degrees": 2.0},
+    "gate_threshold": 0.5
+  },
+  "gate_validation": {
+    "continue_recall": 0.9664179104477612,
+    "stop_recall": 0.9545454545454546,
+    "continue_probability_mean": 0.9676897525787354,
+    "stop_probability_mean": 0.03417380526661873
+  },
+  "adaptive_test_200": {
+    "initial_xy_mean_m": 0.6908171601220965,
+    "initial_yaw_mean_deg": 84.54675907982366,
+    "xy_mean_m": 0.03433795069926418,
+    "xy_median_m": 0.016298902221024036,
+    "yaw_mean_deg": 3.7050914580150844,
+    "yaw_median_deg": 1.5361544741740016,
+    "within_5cm_10deg": 0.945,
+    "within_10cm_20deg": 0.96,
+    "mean_refines": 2.62,
+    "refine_count_histogram": {"0": 2, "1": 9, "2": 82, "3": 83, "4": 19, "5": 4, "6": 1},
+    "stopped_by_gate": 192,
+    "collision_blocked": 8,
+    "rejected_collision_candidates": 178,
+    "accepted_refine_endpoints_collision_free": 1.0,
+    "initial_pose_collision_free": 0.995,
+    "strict_failure_causes": {"collision_blocked": 8, "early_gate": 3}
+  }
+}

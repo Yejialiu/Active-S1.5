@@ -1,0 +1,4720 @@
+{
+  "jepa": {
+    "checkpoint": "/data/yjliu/robot/NWMM/checkpoints/close_single_door_scene1/vjepa2_ac_droid_delta_pose_plugin_oracle5_weak8_e12_r2_head_only.pt",
+    "config": {
+      "input_modality": "image",
+      "pointnum": 8192,
+      "image_size": 256,
+      "top_k": 4,
+      "num_candidates": 8,
+      "latent_loss_weight": 0.05,
+      "theta_weight": 0.25,
+      "diversity_loss_weight": 0.03,
+      "diversity_temperature": 0.1,
+      "best_pose_loss_weight": 1.0,
+      "first_pose_loss_weight": 1.0,
+      "score_weight_temperature": 0.05,
+      "latent_dim": 256,
+      "hidden_dim": 256,
+      "in_channels": 3,
+      "image_encoder": "vjepa2_ac_droid",
+      "pretrained_model_name": "vjepa2_ac_droid",
+      "pretrained_feature_dim": 1024,
+      "freeze_pretrained_encoder": true,
+      "jepa_hub_repo": "facebookresearch/jepa-wms",
+      "local_log_dir": "/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout1_style1_seed1,/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout4_style4_seed1,/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout7_style7_seed1,/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout8_style8_seed1,/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout9_style9_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1",
+      "mobipi_log_dir": "/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout1_style1_seed1,/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout4_style4_seed1,/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout7_style7_seed1,/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout8_style8_seed1,/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout9_style9_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1",
+      "target_local_radius": null,
+      "target_frame": "robot_delta",
+      "teacher_pose_source": "first",
+      "delta_max_xy_step": 0.3,
+      "delta_max_theta_step": 0.3490658503988659,
+      "delta_max_theta_step_deg": 20.0
+    },
+    "select_mode": "first",
+    "summary": {
+      "layout1_style1": {
+        "n": 11,
+        "delta_xy_err_mean": 0.04236160388047045,
+        "delta_theta_err_deg_mean": 4.245831646702507,
+        "one_step_xy_err_mean": 0.04236160032451153,
+        "one_step_theta_err_deg_mean": 4.245829720388759,
+        "dist_to_oracle_before_mean": 1.6282941455190831,
+        "dist_to_oracle_after_mean": 1.3154636336998506,
+        "dist_to_oracle_improvement_mean": 0.3128305118192326,
+        "improved_fraction": 1.0
+      },
+      "layout4_style4": {
+        "n": 11,
+        "delta_xy_err_mean": 0.04900155622850765,
+        "delta_theta_err_deg_mean": 19.913649932904676,
+        "one_step_xy_err_mean": 0.04900148832662539,
+        "one_step_theta_err_deg_mean": 19.91364973783493,
+        "dist_to_oracle_before_mean": 1.6631766815077176,
+        "dist_to_oracle_after_mean": 1.372010994363915,
+        "dist_to_oracle_improvement_mean": 0.29116568714380264,
+        "improved_fraction": 1.0
+      },
+      "layout7_style7": {
+        "n": 11,
+        "delta_xy_err_mean": 0.15254706974056634,
+        "delta_theta_err_deg_mean": 9.390419023958119,
+        "one_step_xy_err_mean": 0.15254705263809723,
+        "one_step_theta_err_deg_mean": 9.390418911522085,
+        "dist_to_oracle_before_mean": 1.5520773259076206,
+        "dist_to_oracle_after_mean": 1.3859486742453142,
+        "dist_to_oracle_improvement_mean": 0.16612865166230636,
+        "improved_fraction": 1.0
+      },
+      "layout8_style8": {
+        "n": 11,
+        "delta_xy_err_mean": 0.16977813382717696,
+        "delta_theta_err_deg_mean": 12.058467350222848,
+        "one_step_xy_err_mean": 0.16977814212441444,
+        "one_step_theta_err_deg_mean": 12.05846826054833,
+        "dist_to_oracle_before_mean": 2.560222777453336,
+        "dist_to_oracle_after_mean": 2.406243844465776,
+        "dist_to_oracle_improvement_mean": 0.15397893298755994,
+        "improved_fraction": 0.8181818181818182
+      },
+      "layout9_style9": {
+        "n": 11,
+        "delta_xy_err_mean": 0.15618638694286346,
+        "delta_theta_err_deg_mean": 13.837269589304924,
+        "one_step_xy_err_mean": 0.15618641725317997,
+        "one_step_theta_err_deg_mean": 13.837272078476168,
+        "dist_to_oracle_before_mean": 1.3130332008004189,
+        "dist_to_oracle_after_mean": 1.1588091537017713,
+        "dist_to_oracle_improvement_mean": 0.15422404709864745,
+        "improved_fraction": 0.7272727272727273
+      },
+      "ALL": {
+        "n": 55,
+        "delta_xy_err_mean": 0.11397495012391698,
+        "delta_theta_err_deg_mean": 11.889127508618614,
+        "one_step_xy_err_mean": 0.11397494013336572,
+        "one_step_theta_err_deg_mean": 11.889127741754056,
+        "dist_to_oracle_before_mean": 1.7433608262376352,
+        "dist_to_oracle_after_mean": 1.5276952600953253,
+        "dist_to_oracle_improvement_mean": 0.2156655661423098,
+        "improved_fraction": 0.9090909090909091
+      }
+    },
+    "rows": [
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout1_style1_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          0.560001015663147,
+          -3.440669536590576,
+          1.0470750331878662
+        ],
+        "pred_delta": [
+          0.30869680643081665,
+          0.09999006986618042,
+          0.33847200870513916
+        ],
+        "target_delta": [
+          0.27614420652389526,
+          0.11723642796278,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          0.6277943849563599,
+          -3.1233434677124023,
+          1.3855470418930054
+        ],
+        "target_global": [
+          0.5965798497200012,
+          -3.1429078578948975,
+          1.3961408138275146
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.03683895617723465,
+        "delta_theta_err_deg": 0.6069817543029785,
+        "one_step_xy_err": 0.03683900833129883,
+        "one_step_theta_err_deg": 0.6069783568382263,
+        "dist_to_oracle_before": 2.378415584564209,
+        "dist_to_oracle_after": 2.0553901195526123,
+        "dist_to_oracle_improvement": 0.3230254650115967
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout4_style4_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          1.3600000143051147,
+          -4.840000152587891,
+          1.0471973419189453
+        ],
+        "pred_delta": [
+          0.32596343755722046,
+          0.04361845552921295,
+          0.09155847877264023
+        ],
+        "target_delta": [
+          0.29689761996269226,
+          0.04303271323442459,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          1.4852070808410645,
+          -4.535898685455322,
+          1.1387557983398438
+        ],
+        "target_global": [
+          1.4711813926696777,
+          -4.5613627433776855,
+          0.6981315016746521
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.029071718454360962,
+        "delta_theta_err_deg": 25.245912551879883,
+        "one_step_xy_err": 0.02907126024365425,
+        "one_step_theta_err_deg": 25.24591064453125,
+        "dist_to_oracle_before": 2.6443021297454834,
+        "dist_to_oracle_after": 2.3154561519622803,
+        "dist_to_oracle_improvement": 0.3288459777832031
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout7_style7_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          1.3599998950958252,
+          -3.8400001525878906,
+          1.5707966089248657
+        ],
+        "pred_delta": [
+          0.3144027888774872,
+          0.10133649408817291,
+          0.17605778574943542
+        ],
+        "target_delta": [
+          0.28394773602485657,
+          0.09681781381368637,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.258663296699524,
+          -3.525597333908081,
+          1.7468544244766235
+        ],
+        "target_global": [
+          1.2631819248199463,
+          -3.5560524463653564,
+          1.9198625087738037
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.030788451433181763,
+        "delta_theta_err_deg": 9.912631034851074,
+        "one_step_xy_err": 0.03078850358724594,
+        "one_step_theta_err_deg": 9.912632942199707,
+        "dist_to_oracle_before": 1.7352409362792969,
+        "dist_to_oracle_after": 1.404968023300171,
+        "dist_to_oracle_improvement": 0.330272912979126
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout8_style8_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          1.7599998712539673,
+          -3.0399999618530273,
+          0.5235990881919861
+        ],
+        "pred_delta": [
+          0.28550463914871216,
+          0.12413821369409561,
+          0.36277616024017334
+        ],
+        "target_delta": [
+          0.25152379274368286,
+          0.16351084411144257,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.9451849460601807,
+          -2.789740800857544,
+          0.8863753080368042
+        ],
+        "target_global": [
+          1.8960703611373901,
+          -2.7726335525512695,
+          0.8726648688316345
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.052008673548698425,
+        "delta_theta_err_deg": 0.7855435013771057,
+        "one_step_xy_err": 0.05200865492224693,
+        "one_step_theta_err_deg": 0.7855502963066101,
+        "dist_to_oracle_before": 2.513404130935669,
+        "dist_to_oracle_after": 2.2069754600524902,
+        "dist_to_oracle_improvement": 0.3064286708831787
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout9_style9_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          1.3599998950958252,
+          -1.8899999856948853,
+          -1.5707964897155762
+        ],
+        "pred_delta": [
+          0.2550838887691498,
+          0.07930546998977661,
+          0.10008092224597931
+        ],
+        "target_delta": [
+          0.26655691862106323,
+          0.13764965534210205,
+          -9.280839731218293e-05
+        ],
+        "pred_global": [
+          1.439305305480957,
+          -2.1450839042663574,
+          -1.4707155227661133
+        ],
+        "target_global": [
+          1.4976495504379272,
+          -2.1565568447113037,
+          -1.5708893537521362
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.05946153774857521,
+        "delta_theta_err_deg": 5.739531993865967,
+        "one_step_xy_err": 0.059461575001478195,
+        "one_step_theta_err_deg": 5.739537715911865,
+        "dist_to_oracle_before": 0.6867070198059082,
+        "dist_to_oracle_after": 0.42622363567352295,
+        "dist_to_oracle_improvement": 0.26048338413238525
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          0.560001015663147,
+          -3.440669536590576,
+          1.0470750331878662
+        ],
+        "pred_delta": [
+          0.30869680643081665,
+          0.09999006986618042,
+          0.33847200870513916
+        ],
+        "target_delta": [
+          0.27614420652389526,
+          0.11723642796278,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          0.6277943849563599,
+          -3.1233434677124023,
+          1.3855470418930054
+        ],
+        "target_global": [
+          0.5965798497200012,
+          -3.1429078578948975,
+          1.3961408138275146
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.03683895617723465,
+        "delta_theta_err_deg": 0.6069817543029785,
+        "one_step_xy_err": 0.03683900833129883,
+        "one_step_theta_err_deg": 0.6069783568382263,
+        "dist_to_oracle_before": 2.378415584564209,
+        "dist_to_oracle_after": 2.0553901195526123,
+        "dist_to_oracle_improvement": 0.3230254650115967
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep1_local_realtime.png",
+        "context_pose": [
+          0.3599998950958252,
+          -2.640000104904175,
+          1.5707964897155762
+        ],
+        "pred_delta": [
+          0.33325842022895813,
+          -0.06688327342271805,
+          0.061196498572826385
+        ],
+        "target_delta": [
+          0.28621309995651245,
+          -0.08990034461021423,
+          -4.76837158203125e-07
+        ],
+        "pred_global": [
+          0.42688310146331787,
+          -2.306741714477539,
+          1.6319929361343384
+        ],
+        "target_global": [
+          0.44990018010139465,
+          -2.3537869453430176,
+          1.570796012878418
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.052374113351106644,
+        "delta_theta_err_deg": 3.5063281059265137,
+        "one_step_xy_err": 0.052374035120010376,
+        "one_step_theta_err_deg": 3.5063252449035645,
+        "dist_to_oracle_before": 1.6351453065872192,
+        "dist_to_oracle_after": 1.2976605892181396,
+        "dist_to_oracle_improvement": 0.3374847173690796
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep2_local_realtime.png",
+        "context_pose": [
+          0.7599536776542664,
+          -2.4404549598693848,
+          1.047042965888977
+        ],
+        "pred_delta": [
+          0.2918586730957031,
+          0.09266199171543121,
+          0.33664488792419434
+        ],
+        "target_delta": [
+          0.2691265046596527,
+          0.13255541026592255,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          0.8256815671920776,
+          -2.1413772106170654,
+          1.3836878538131714
+        ],
+        "target_global": [
+          0.779766857624054,
+          -2.1411099433898926,
+          1.396108865737915
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.04591553285717964,
+        "delta_theta_err_deg": 0.7116681337356567,
+        "one_step_xy_err": 0.04591548815369606,
+        "one_step_theta_err_deg": 0.7116715312004089,
+        "dist_to_oracle_before": 1.363431692123413,
+        "dist_to_oracle_after": 1.0616557598114014,
+        "dist_to_oracle_improvement": 0.3017759323120117
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep3_local_realtime.png",
+        "context_pose": [
+          -0.04000017046928406,
+          -1.840000033378601,
+          1.0471978187561035
+        ],
+        "pred_delta": [
+          0.30665719509124756,
+          -0.08918683230876923,
+          0.3419349193572998
+        ],
+        "target_delta": [
+          0.2827838659286499,
+          -0.10016639530658722,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          0.19056642055511475,
+          -1.6190204620361328,
+          1.3891327381134033
+        ],
+        "target_global": [
+          0.18813835084438324,
+          -1.645185112953186,
+          1.396263599395752
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.02627711184322834,
+        "delta_theta_err_deg": 0.40857166051864624,
+        "one_step_xy_err": 0.026277070865035057,
+        "one_step_theta_err_deg": 0.40856823325157166,
+        "dist_to_oracle_before": 1.170341968536377,
+        "dist_to_oracle_after": 0.8517016172409058,
+        "dist_to_oracle_improvement": 0.3186403512954712
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep4_local_realtime.png",
+        "context_pose": [
+          0.15999983251094818,
+          -1.6399999856948853,
+          1.0471978187561035
+        ],
+        "pred_delta": [
+          0.3003120422363281,
+          -0.08675575256347656,
+          0.3271162211894989
+        ],
+        "target_delta": [
+          0.2801913619041443,
+          -0.10720452666282654,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          0.3852884769439697,
+          -1.42330002784729,
+          1.3743140697479248
+        ],
+        "target_global": [
+          0.3929373025894165,
+          -1.4509493112564087,
+          1.396263599395752
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.028687873855233192,
+        "delta_theta_err_deg": 1.2576204538345337,
+        "one_step_xy_err": 0.02868775650858879,
+        "one_step_theta_err_deg": 1.257615327835083,
+        "dist_to_oracle_before": 0.8886507749557495,
+        "dist_to_oracle_after": 0.5777643918991089,
+        "dist_to_oracle_improvement": 0.3108863830566406
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep5_local_realtime.png",
+        "context_pose": [
+          -0.23998324573040009,
+          -2.6407082080841064,
+          0.5234242677688599
+        ],
+        "pred_delta": [
+          0.29930588603019714,
+          0.11697324365377426,
+          0.35922151803970337
+        ],
+        "target_delta": [
+          0.2717151939868927,
+          0.12716464698314667,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          -0.039219580590724945,
+          -2.3897886276245117,
+          0.8826457858085632
+        ],
+        "target_global": [
+          -0.06821039319038391,
+          -2.3947527408599854,
+          0.8724901676177979
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.02941276878118515,
+        "delta_theta_err_deg": 0.5818774700164795,
+        "one_step_xy_err": 0.02941274642944336,
+        "one_step_theta_err_deg": 0.5818740129470825,
+        "dist_to_oracle_before": 1.9036474227905273,
+        "dist_to_oracle_after": 1.5831164121627808,
+        "dist_to_oracle_improvement": 0.3205310106277466
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep6_local_realtime.png",
+        "context_pose": [
+          0.15999989211559296,
+          -3.0399999618530273,
+          1.5707964897155762
+        ],
+        "pred_delta": [
+          0.31802549958229065,
+          -0.09736233204603195,
+          0.05568014085292816
+        ],
+        "target_delta": [
+          0.2829769551753998,
+          -0.09961950778961182,
+          -4.76837158203125e-07
+        ],
+        "pred_global": [
+          0.2573621869087219,
+          -2.7219743728637695,
+          1.6264766454696655
+        ],
+        "target_global": [
+          0.2596193552017212,
+          -2.7570230960845947,
+          1.570796012878418
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.03512115031480789,
+        "delta_theta_err_deg": 3.1902642250061035,
+        "one_step_xy_err": 0.03512132912874222,
+        "one_step_theta_err_deg": 3.19026517868042,
+        "dist_to_oracle_before": 2.0779075622558594,
+        "dist_to_oracle_after": 1.7456516027450562,
+        "dist_to_oracle_improvement": 0.3322559595108032
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep7_local_realtime.png",
+        "context_pose": [
+          1.161073923110962,
+          -1.439974069595337,
+          2.617856740951538
+        ],
+        "pred_delta": [
+          0.3330216109752655,
+          -0.04444504529237747,
+          0.22891832888126373
+        ],
+        "target_delta": [
+          0.28338173031806946,
+          -0.09846214205026627,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          0.8949193954467773,
+          -1.234936237335205,
+          2.8467750549316406
+        ],
+        "target_global": [
+          0.9649203419685364,
+          -1.2129855155944824,
+          2.2687909603118896
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.07336187362670898,
+        "delta_theta_err_deg": 33.116050720214844,
+        "one_step_xy_err": 0.07336188852787018,
+        "one_step_theta_err_deg": 33.11604690551758,
+        "dist_to_oracle_before": 0.47576072812080383,
+        "dist_to_oracle_after": 0.161316379904747,
+        "dist_to_oracle_improvement": 0.3144443482160568
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep8_local_realtime.png",
+        "context_pose": [
+          0.3599998354911804,
+          -2.240000009536743,
+          0.5235990881919861
+        ],
+        "pred_delta": [
+          0.250947505235672,
+          0.11403166502714157,
+          0.36361029744148254
+        ],
+        "target_delta": [
+          0.23927484452724457,
+          0.18096284568309784,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          0.5203108787536621,
+          -2.0157718658447266,
+          0.887209415435791
+        ],
+        "target_global": [
+          0.4767364263534546,
+          -1.9636441469192505,
+          0.8726648688316345
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.06794140487909317,
+        "delta_theta_err_deg": 0.8333359956741333,
+        "one_step_xy_err": 0.06794138252735138,
+        "one_step_theta_err_deg": 0.8333410620689392,
+        "dist_to_oracle_before": 1.2592458724975586,
+        "dist_to_oracle_after": 0.9921510815620422,
+        "dist_to_oracle_improvement": 0.26709479093551636
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep9_local_realtime.png",
+        "context_pose": [
+          1.159999966621399,
+          -3.440000057220459,
+          1.0471974611282349
+        ],
+        "pred_delta": [
+          0.25153207778930664,
+          0.15220697224140167,
+          0.3819560110569
+        ],
+        "target_delta": [
+          0.23805923759937286,
+          0.1825590282678604,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.1539509296417236,
+          -3.1460635662078857,
+          1.4291534423828125
+        ],
+        "target_global": [
+          1.1209288835525513,
+          -3.1425552368164062,
+          1.3962633609771729
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.03320790082216263,
+        "delta_theta_err_deg": 1.8844678401947021,
+        "one_step_xy_err": 0.03320788964629173,
+        "one_step_theta_err_deg": 1.8844627141952515,
+        "dist_to_oracle_before": 2.3802731037139893,
+        "dist_to_oracle_after": 2.08830189704895,
+        "dist_to_oracle_improvement": 0.29197120666503906
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          1.3600000143051147,
+          -4.840000152587891,
+          1.0471973419189453
+        ],
+        "pred_delta": [
+          0.32596343755722046,
+          0.04361845552921295,
+          0.09155847877264023
+        ],
+        "target_delta": [
+          0.29689761996269226,
+          0.04303271323442459,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          1.4852070808410645,
+          -4.535898685455322,
+          1.1387557983398438
+        ],
+        "target_global": [
+          1.4711813926696777,
+          -4.5613627433776855,
+          0.6981315016746521
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.029071718454360962,
+        "delta_theta_err_deg": 25.245912551879883,
+        "one_step_xy_err": 0.02907126024365425,
+        "one_step_theta_err_deg": 25.24591064453125,
+        "dist_to_oracle_before": 2.6443021297454834,
+        "dist_to_oracle_after": 2.3154561519622803,
+        "dist_to_oracle_improvement": 0.3288459777832031
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep1_local_realtime.png",
+        "context_pose": [
+          1.5600000619888306,
+          -0.6399999260902405,
+          -1.570796012878418
+        ],
+        "pred_delta": [
+          0.31150442361831665,
+          -0.04231927916407585,
+          0.004893915727734566
+        ],
+        "target_delta": [
+          0.27385827898979187,
+          0.12248118966817856,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.5176808834075928,
+          -0.9515043497085571,
+          -1.5659021139144897
+        ],
+        "target_global": [
+          1.6824814081192017,
+          -0.9138581156730652,
+          -1.2217302322387695
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.16904562711715698,
+        "delta_theta_err_deg": 19.7195987701416,
+        "one_step_xy_err": 0.16904570162296295,
+        "one_step_theta_err_deg": 19.71959686279297,
+        "dist_to_oracle_before": 1.9104743003845215,
+        "dist_to_oracle_after": 1.6517351865768433,
+        "dist_to_oracle_improvement": 0.2587391138076782
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep2_local_realtime.png",
+        "context_pose": [
+          1.9595190286636353,
+          -3.839999198913574,
+          1.0473368167877197
+        ],
+        "pred_delta": [
+          0.32031092047691345,
+          0.06607189774513245,
+          0.08760219067335129
+        ],
+        "target_delta": [
+          0.28930169343948364,
+          0.07940112054347992,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          2.062411308288574,
+          -3.5295517444610596,
+          1.1349389553070068
+        ],
+        "target_global": [
+          2.0353660583496094,
+          -3.549745559692383,
+          0.6982709169387817
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.03375263512134552,
+        "delta_theta_err_deg": 25.019235610961914,
+        "one_step_xy_err": 0.03375256434082985,
+        "one_step_theta_err_deg": 25.019235610961914,
+        "dist_to_oracle_before": 1.5048924684524536,
+        "dist_to_oracle_after": 1.1787053346633911,
+        "dist_to_oracle_improvement": 0.3261871337890625
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep3_local_realtime.png",
+        "context_pose": [
+          1.5600000619888306,
+          -5.039999961853027,
+          1.5707961320877075
+        ],
+        "pred_delta": [
+          0.3039257824420929,
+          -0.07080749422311783,
+          -0.0069529395550489426
+        ],
+        "target_delta": [
+          0.2878444492816925,
+          -0.0845315009355545,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          1.6308075189590454,
+          -4.736073970794678,
+          1.5638432502746582
+        ],
+        "target_global": [
+          1.6445316076278687,
+          -4.752155303955078,
+          1.2217302322387695
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.021141372621059418,
+        "delta_theta_err_deg": 19.601625442504883,
+        "one_step_xy_err": 0.021141424775123596,
+        "one_step_theta_err_deg": 19.60163116455078,
+        "dist_to_oracle_before": 2.768165111541748,
+        "dist_to_oracle_after": 2.4566659927368164,
+        "dist_to_oracle_improvement": 0.31149911880493164
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep4_local_realtime.png",
+        "context_pose": [
+          1.559999942779541,
+          -2.240000009536743,
+          2.1076533585073776e-07
+        ],
+        "pred_delta": [
+          0.23853656649589539,
+          -0.07844122499227524,
+          -0.0345626175403595
+        ],
+        "target_delta": [
+          0.29501476883888245,
+          -0.05446379631757736,
+          -4.2107653825951274e-06
+        ],
+        "pred_global": [
+          1.7985365390777588,
+          -2.318441152572632,
+          -0.034562405198812485
+        ],
+        "target_global": [
+          1.855014681816101,
+          -2.294463872909546,
+          -3.999999989900971e-06
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.06135718524456024,
+        "delta_theta_err_deg": 1.980050802230835,
+        "one_step_xy_err": 0.06135707348585129,
+        "one_step_theta_err_deg": 1.9800505638122559,
+        "dist_to_oracle_before": 0.7931717038154602,
+        "dist_to_oracle_after": 0.5454086661338806,
+        "dist_to_oracle_improvement": 0.2477630376815796
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep5_local_realtime.png",
+        "context_pose": [
+          1.5600000619888306,
+          -4.240000247955322,
+          1.0471973419189453
+        ],
+        "pred_delta": [
+          0.3132648468017578,
+          0.04441753774881363,
+          0.10870974510908127
+        ],
+        "target_delta": [
+          0.2976309359073639,
+          0.037627413868904114,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          1.6781659126281738,
+          -3.9464962482452393,
+          1.1559070348739624
+        ],
+        "target_global": [
+          1.6762292385101318,
+          -3.963430643081665,
+          0.6981315016746521
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.0170447938144207,
+        "delta_theta_err_deg": 26.228607177734375,
+        "one_step_xy_err": 0.017044777050614357,
+        "one_step_theta_err_deg": 26.228605270385742,
+        "dist_to_oracle_before": 2.013239622116089,
+        "dist_to_oracle_after": 1.6968843936920166,
+        "dist_to_oracle_improvement": 0.31635522842407227
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep6_local_realtime.png",
+        "context_pose": [
+          1.5600000619888306,
+          -3.640000104904175,
+          1.5707961320877075
+        ],
+        "pred_delta": [
+          0.2972412407398224,
+          -0.12312626093626022,
+          -0.010957339778542519
+        ],
+        "target_delta": [
+          0.2548554539680481,
+          -0.1582678258419037,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          1.6831263303756714,
+          -3.342758893966675,
+          1.5598387718200684
+        ],
+        "target_global": [
+          1.7182679176330566,
+          -3.3851447105407715,
+          1.2217302322387695
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.05505891516804695,
+        "delta_theta_err_deg": 19.372190475463867,
+        "one_step_xy_err": 0.055058956146240234,
+        "one_step_theta_err_deg": 19.372190475463867,
+        "dist_to_oracle_before": 1.4784890413284302,
+        "dist_to_oracle_after": 1.1621943712234497,
+        "dist_to_oracle_improvement": 0.31629467010498047
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep7_local_realtime.png",
+        "context_pose": [
+          2.1629912853240967,
+          -2.4419381618499756,
+          0.5226801633834839
+        ],
+        "pred_delta": [
+          0.21923410892486572,
+          -0.0020756330341100693,
+          0.1617411971092224
+        ],
+        "target_delta": [
+          0.18229205906391144,
+          -0.03815391659736633,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          2.353990316390991,
+          -2.334293842315674,
+          0.6844214200973511
+        ],
+        "target_global": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          0.17361430823802948
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.05163678526878357,
+        "delta_theta_err_deg": 29.26708984375,
+        "one_step_xy_err": 0.051636986434459686,
+        "one_step_theta_err_deg": 29.26708984375,
+        "dist_to_oracle_before": 0.18624208867549896,
+        "dist_to_oracle_after": 0.051636986434459686,
+        "dist_to_oracle_improvement": 0.13460510224103928
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep8_local_realtime.png",
+        "context_pose": [
+          1.759948968887329,
+          -1.2424814701080322,
+          -1.0474575757980347
+        ],
+        "pred_delta": [
+          0.3154408931732178,
+          0.014290696009993553,
+          0.3361853361129761
+        ],
+        "target_delta": [
+          0.2995755076408386,
+          -0.015954162925481796,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.9299763441085815,
+          -1.508560061454773,
+          -0.7112722396850586
+        ],
+        "target_global": [
+          1.8958505392074585,
+          -1.5099338293075562,
+          -0.6983917355537415
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.03415350615978241,
+        "delta_theta_err_deg": 0.7379985451698303,
+        "one_step_xy_err": 0.034153442829847336,
+        "one_step_theta_err_deg": 0.7379985451698303,
+        "dist_to_oracle_before": 1.2804322242736816,
+        "dist_to_oracle_after": 0.9666963815689087,
+        "dist_to_oracle_improvement": 0.31373584270477295
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep9_local_realtime.png",
+        "context_pose": [
+          2.1600000858306885,
+          -3.440000057220459,
+          1.0471973419189453
+        ],
+        "pred_delta": [
+          0.3116053342819214,
+          0.08179453015327454,
+          0.11574898660182953
+        ],
+        "target_delta": [
+          0.2813173234462738,
+          0.10421404242515564,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          2.244966745376587,
+          -3.129244565963745,
+          1.162946343421936
+        ],
+        "target_global": [
+          2.21040678024292,
+          -3.1442649364471436,
+          0.6981315016746521
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.03768286108970642,
+        "delta_theta_err_deg": 26.631927490234375,
+        "one_step_xy_err": 0.037682924419641495,
+        "one_step_theta_err_deg": 26.631927490234375,
+        "dist_to_oracle_before": 1.0712326765060425,
+        "dist_to_oracle_after": 0.7512813210487366,
+        "dist_to_oracle_improvement": 0.3199513554573059
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          1.3599998950958252,
+          -3.8400001525878906,
+          1.5707966089248657
+        ],
+        "pred_delta": [
+          0.3144027888774872,
+          0.10133649408817291,
+          0.17605778574943542
+        ],
+        "target_delta": [
+          0.28394773602485657,
+          0.09681781381368637,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.258663296699524,
+          -3.525597333908081,
+          1.7468544244766235
+        ],
+        "target_global": [
+          1.2631819248199463,
+          -3.5560524463653564,
+          1.9198625087738037
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.030788451433181763,
+        "delta_theta_err_deg": 9.912631034851074,
+        "one_step_xy_err": 0.03078850358724594,
+        "one_step_theta_err_deg": 9.912632942199707,
+        "dist_to_oracle_before": 1.7352409362792969,
+        "dist_to_oracle_after": 1.404968023300171,
+        "dist_to_oracle_improvement": 0.330272912979126
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep1_local_realtime.png",
+        "context_pose": [
+          2.1597793102264404,
+          -1.2400048971176147,
+          2.6180267333984375
+        ],
+        "pred_delta": [
+          0.15033182501792908,
+          0.16359998285770416,
+          0.27680641412734985
+        ],
+        "target_delta": [
+          0.12606145441532135,
+          0.27222877740859985,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.947790265083313,
+          -1.3065277338027954,
+          2.8948330879211426
+        ],
+        "target_global": [
+          1.914498209953308,
+          -1.4127392768859863,
+          2.967092514038086
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.11130707710981369,
+        "delta_theta_err_deg": 4.140160083770752,
+        "one_step_xy_err": 0.11130701750516891,
+        "one_step_theta_err_deg": 4.140160083770752,
+        "dist_to_oracle_before": 1.6631370782852173,
+        "dist_to_oracle_after": 1.4530880451202393,
+        "dist_to_oracle_improvement": 0.21004903316497803
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep2_local_realtime.png",
+        "context_pose": [
+          2.9600000381469727,
+          -1.6400002241134644,
+          2.6179940700531006
+        ],
+        "pred_delta": [
+          0.1297370195388794,
+          0.13980723917484283,
+          0.2834734618663788
+        ],
+        "target_delta": [
+          0.21406716108322144,
+          0.21017907559871674,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          2.777740955352783,
+          -1.6962083578109741,
+          2.9014675617218018
+        ],
+        "target_global": [
+          2.669523000717163,
+          -1.71498703956604,
+          2.967059850692749
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.109835185110569,
+        "delta_theta_err_deg": 3.758166551589966,
+        "one_step_xy_err": 0.1098351702094078,
+        "one_step_theta_err_deg": 3.7581615447998047,
+        "dist_to_oracle_before": 2.230820655822754,
+        "dist_to_oracle_after": 2.0403168201446533,
+        "dist_to_oracle_improvement": 0.19050383567810059
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep3_local_realtime.png",
+        "context_pose": [
+          1.7599998712539673,
+          -1.6399998664855957,
+          2.8496285153778445e-07
+        ],
+        "pred_delta": [
+          -0.008713379502296448,
+          -0.10418277233839035,
+          0.08434366434812546
+        ],
+        "target_delta": [
+          -0.2594150900840759,
+          -0.15067778527736664,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          1.751286506652832,
+          -1.7441825866699219,
+          0.08434394747018814
+        ],
+        "target_global": [
+          1.5005848407745361,
+          -1.790677785873413,
+          -0.34906554222106934
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.254976749420166,
+        "delta_theta_err_deg": 24.832534790039062,
+        "one_step_xy_err": 0.25497671961784363,
+        "one_step_theta_err_deg": 24.832534790039062,
+        "dist_to_oracle_before": 1.1101990938186646,
+        "dist_to_oracle_after": 1.0538290739059448,
+        "dist_to_oracle_improvement": 0.05637001991271973
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep4_local_realtime.png",
+        "context_pose": [
+          1.9599997997283936,
+          -1.4399999380111694,
+          0.5235990881919861
+        ],
+        "pred_delta": [
+          -0.09562737494707108,
+          -0.03462716192007065,
+          0.35188573598861694
+        ],
+        "target_delta": [
+          -0.29954707622528076,
+          -0.016478661447763443,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.8944976329803467,
+          -1.5178017616271973,
+          0.875484824180603
+        ],
+        "target_global": [
+          1.708823800086975,
+          -1.6040444374084473,
+          0.8726648688316345
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.2047257125377655,
+        "delta_theta_err_deg": 0.16156812012195587,
+        "one_step_xy_err": 0.20472559332847595,
+        "one_step_theta_err_deg": 0.16157153248786926,
+        "dist_to_oracle_before": 1.385491967201233,
+        "dist_to_oracle_after": 1.288440465927124,
+        "dist_to_oracle_improvement": 0.09705150127410889
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep5_local_realtime.png",
+        "context_pose": [
+          1.7599998712539673,
+          -1.2399998903274536,
+          2.849496070211899e-07
+        ],
+        "pred_delta": [
+          -0.011392064392566681,
+          -0.09723340719938278,
+          0.0718611627817154
+        ],
+        "target_delta": [
+          -0.21239742636680603,
+          -0.2118663638830185,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          1.7486077547073364,
+          -1.337233304977417,
+          0.07186144590377808
+        ],
+        "target_global": [
+          1.5476025342941284,
+          -1.4518663883209229,
+          -0.34906554222106934
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.23139549791812897,
+        "delta_theta_err_deg": 24.117340087890625,
+        "one_step_xy_err": 0.231395423412323,
+        "one_step_theta_err_deg": 24.117340087890625,
+        "dist_to_oracle_before": 1.3559602499008179,
+        "dist_to_oracle_after": 1.2806702852249146,
+        "dist_to_oracle_improvement": 0.07528996467590332
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep6_local_realtime.png",
+        "context_pose": [
+          1.3599998950958252,
+          -2.2400002479553223,
+          2.094395399093628
+        ],
+        "pred_delta": [
+          0.010320000350475311,
+          0.06516736000776291,
+          0.33401092886924744
+        ],
+        "target_delta": [
+          0.16918331384658813,
+          0.24774383008480072,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.2984033823013306,
+          -2.2636466026306152,
+          2.428406238555908
+        ],
+        "target_global": [
+          1.060855746269226,
+          -2.217355251312256,
+          2.4434611797332764
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.24201594293117523,
+        "delta_theta_err_deg": 0.8625828623771667,
+        "one_step_xy_err": 0.2420160472393036,
+        "one_step_theta_err_deg": 0.8625845313072205,
+        "dist_to_oracle_before": 0.5616101026535034,
+        "dist_to_oracle_after": 0.5027673244476318,
+        "dist_to_oracle_improvement": 0.05884277820587158
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep7_local_realtime.png",
+        "context_pose": [
+          1.3599998950958252,
+          -1.4399999380111694,
+          2.849491806955484e-07
+        ],
+        "pred_delta": [
+          -0.00851602852344513,
+          -0.11120377480983734,
+          0.06976815313100815
+        ],
+        "target_delta": [
+          -0.17832495272159576,
+          -0.24124720692634583,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          1.3514838218688965,
+          -1.551203727722168,
+          0.06976843625307083
+        ],
+        "target_global": [
+          1.1816750764846802,
+          -1.6812471151351929,
+          -0.34906554222106934
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.21388399600982666,
+        "delta_theta_err_deg": 23.997417449951172,
+        "one_step_xy_err": 0.21388383209705353,
+        "one_step_theta_err_deg": 23.997417449951172,
+        "dist_to_oracle_before": 0.942113995552063,
+        "dist_to_oracle_after": 0.8496950268745422,
+        "dist_to_oracle_improvement": 0.09241896867752075
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep8_local_realtime.png",
+        "context_pose": [
+          1.7599999904632568,
+          -3.8400001525878906,
+          2.6179940700531006
+        ],
+        "pred_delta": [
+          0.2796976864337921,
+          -0.12675945460796356,
+          0.36346015334129333
+        ],
+        "target_delta": [
+          0.2606077492237091,
+          -0.1486055552959442,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.5811543464660645,
+          -3.59037446975708,
+          2.9814541339874268
+        ],
+        "target_global": [
+          1.6086097955703735,
+          -3.5810000896453857,
+          2.967059850692749
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.0290116835385561,
+        "delta_theta_err_deg": 0.824733316898346,
+        "one_step_xy_err": 0.029011733829975128,
+        "one_step_theta_err_deg": 0.8247315883636475,
+        "dist_to_oracle_before": 1.902384638786316,
+        "dist_to_oracle_after": 1.5968760251998901,
+        "dist_to_oracle_improvement": 0.3055086135864258
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep9_local_realtime.png",
+        "context_pose": [
+          2.9599997997283936,
+          -1.0399999618530273,
+          0.5235990881919861
+        ],
+        "pred_delta": [
+          -0.08056244999170303,
+          0.010279310867190361,
+          0.3355422616004944
+        ],
+        "target_delta": [
+          -0.2998500168323517,
+          0.009485638700425625,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          2.8850910663604736,
+          -1.0713790655136108,
+          0.8591413497924805
+        ],
+        "target_global": [
+          2.6955792903900146,
+          -1.1817102432250977,
+          0.8726648688316345
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.21928901970386505,
+        "delta_theta_err_deg": 0.7748439311981201,
+        "one_step_xy_err": 0.21928903460502625,
+        "one_step_theta_err_deg": 0.7748405337333679,
+        "dist_to_oracle_before": 2.450650930404663,
+        "dist_to_oracle_after": 2.369816303253174,
+        "dist_to_oracle_improvement": 0.08083462715148926
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          1.7599998712539673,
+          -3.0399999618530273,
+          0.5235990881919861
+        ],
+        "pred_delta": [
+          0.28550463914871216,
+          0.12413821369409561,
+          0.36277616024017334
+        ],
+        "target_delta": [
+          0.25152379274368286,
+          0.16351084411144257,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.9451849460601807,
+          -2.789740800857544,
+          0.8863753080368042
+        ],
+        "target_global": [
+          1.8960703611373901,
+          -2.7726335525512695,
+          0.8726648688316345
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.052008673548698425,
+        "delta_theta_err_deg": 0.7855435013771057,
+        "one_step_xy_err": 0.05200865492224693,
+        "one_step_theta_err_deg": 0.7855502963066101,
+        "dist_to_oracle_before": 2.513404130935669,
+        "dist_to_oracle_after": 2.2069754600524902,
+        "dist_to_oracle_improvement": 0.3064286708831787
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep1_local_realtime.png",
+        "context_pose": [
+          3.9600000381469727,
+          -5.039999961853027,
+          1.0471973419189453
+        ],
+        "pred_delta": [
+          0.2422480583190918,
+          0.19640342891216278,
+          0.24423056840896606
+        ],
+        "target_delta": [
+          0.21567003428936005,
+          0.20853403210639954,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          3.911033868789673,
+          -4.7320051193237305,
+          1.2914278507232666
+        ],
+        "target_global": [
+          3.8872389793395996,
+          -4.74895715713501,
+          1.3962631225585938
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.029215456917881966,
+        "delta_theta_err_deg": 6.006618022918701,
+        "one_step_xy_err": 0.029215890914201736,
+        "one_step_theta_err_deg": 6.006618022918701,
+        "dist_to_oracle_before": 4.370491981506348,
+        "dist_to_oracle_after": 4.059908390045166,
+        "dist_to_oracle_improvement": 0.31058359146118164
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep2_local_realtime.png",
+        "context_pose": [
+          4.359938144683838,
+          -3.239960193634033,
+          0.5235134959220886
+        ],
+        "pred_delta": [
+          0.10650702565908432,
+          -0.02521427348256111,
+          0.29046687483787537
+        ],
+        "target_delta": [
+          -0.004706267733126879,
+          0.2999630868434906,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          4.464785575866699,
+          -3.2085518836975098,
+          0.8139803409576416
+        ],
+        "target_global": [
+          4.205902576446533,
+          -2.9825243949890137,
+          0.8725793957710266
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.34366950392723083,
+        "delta_theta_err_deg": 3.357473134994507,
+        "one_step_xy_err": 0.3436696529388428,
+        "one_step_theta_err_deg": 3.357478380203247,
+        "dist_to_oracle_before": 2.8433828353881836,
+        "dist_to_oracle_after": 2.872224807739258,
+        "dist_to_oracle_improvement": -0.02884197235107422
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep3_local_realtime.png",
+        "context_pose": [
+          4.562160015106201,
+          -4.438152313232422,
+          1.570732831954956
+        ],
+        "pred_delta": [
+          0.3059311807155609,
+          0.12236688286066055,
+          0.14980565011501312
+        ],
+        "target_delta": [
+          0.27286264300346375,
+          0.12468349933624268,
+          6.318092346191406e-05
+        ],
+        "pred_global": [
+          4.439812660217285,
+          -4.132213592529297,
+          1.7205384969711304
+        ],
+        "target_global": [
+          4.437493801116943,
+          -4.165281772613525,
+          1.570796012878418
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.033149585127830505,
+        "delta_theta_err_deg": 8.579610824584961,
+        "one_step_xy_err": 0.03314938396215439,
+        "one_step_theta_err_deg": 8.579611778259277,
+        "dist_to_oracle_before": 3.999866008758545,
+        "dist_to_oracle_after": 3.670786142349243,
+        "dist_to_oracle_improvement": 0.32907986640930176
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep4_local_realtime.png",
+        "context_pose": [
+          2.559999704360962,
+          -2.0399999618530273,
+          1.0471978187561035
+        ],
+        "pred_delta": [
+          0.2084902822971344,
+          0.07213573902845383,
+          0.3324531018733978
+        ],
+        "target_delta": [
+          0.290224552154541,
+          0.07595863193273544,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          2.601773500442505,
+          -1.8233741521835327,
+          1.3796509504318237
+        ],
+        "target_global": [
+          2.6393299102783203,
+          -1.7506788969039917,
+          1.396263599395752
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.08182362467050552,
+        "delta_theta_err_deg": 0.9518397450447083,
+        "one_step_xy_err": 0.08182349056005478,
+        "one_step_theta_err_deg": 0.9518346190452576,
+        "dist_to_oracle_before": 1.2857683897018433,
+        "dist_to_oracle_after": 1.0659425258636475,
+        "dist_to_oracle_improvement": 0.2198258638381958
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep5_local_realtime.png",
+        "context_pose": [
+          1.559999942779541,
+          -1.6400001049041748,
+          2.094395399093628
+        ],
+        "pred_delta": [
+          0.0027211979031562805,
+          -0.09521999210119247,
+          0.23443762958049774
+        ],
+        "target_delta": [
+          0.01089979987591505,
+          -0.29980191588401794,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          1.6411021947860718,
+          -1.5900334119796753,
+          2.3288331031799316
+        ],
+        "target_global": [
+          1.8141860961914062,
+          -1.4806596040725708,
+          1.7453296184539795
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.2047453373670578,
+        "delta_theta_err_deg": 33.43228530883789,
+        "one_step_xy_err": 0.20474538207054138,
+        "one_step_theta_err_deg": 33.43228530883789,
+        "dist_to_oracle_before": 1.581518530845642,
+        "dist_to_oracle_after": 1.4862626791000366,
+        "dist_to_oracle_improvement": 0.09525585174560547
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep6_local_realtime.png",
+        "context_pose": [
+          1.160019040107727,
+          -2.2388761043548584,
+          2.094261646270752
+        ],
+        "pred_delta": [
+          -0.009097442030906677,
+          -0.0724988654255867,
+          0.3420451283454895
+        ],
+        "target_delta": [
+          0.05001342296600342,
+          -0.29580169916152954,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          1.2273573875427246,
+          -2.2105143070220947,
+          2.4363067150115967
+        ],
+        "target_global": [
+          1.391209602355957,
+          -2.0476932525634766,
+          1.7451958656311035
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.2309940606355667,
+        "delta_theta_err_deg": 39.59773635864258,
+        "one_step_xy_err": 0.23099403083324432,
+        "one_step_theta_err_deg": 39.59773254394531,
+        "dist_to_oracle_before": 2.257852554321289,
+        "dist_to_oracle_after": 2.187986373901367,
+        "dist_to_oracle_improvement": 0.06986618041992188
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep7_local_realtime.png",
+        "context_pose": [
+          2.9600000381469727,
+          -3.240000009536743,
+          -0.5235989093780518
+        ],
+        "pred_delta": [
+          0.08528673648834229,
+          0.08162040263414383,
+          0.358854740858078
+        ],
+        "target_delta": [
+          -0.15634146332740784,
+          0.25604167580604553,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          3.0746705532073975,
+          -3.2119579315185547,
+          -0.16474418342113495
+        ],
+        "target_global": [
+          2.952625036239624,
+          -2.9400906562805176,
+          -0.17453306913375854
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.29800498485565186,
+        "delta_theta_err_deg": 0.56086266040802,
+        "one_step_xy_err": 0.2980049252510071,
+        "one_step_theta_err_deg": 0.5608618259429932,
+        "dist_to_oracle_before": 2.440737724304199,
+        "dist_to_oracle_after": 2.418274402618408,
+        "dist_to_oracle_improvement": 0.022463321685791016
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep8_local_realtime.png",
+        "context_pose": [
+          2.1600191593170166,
+          -2.4388768672943115,
+          2.094261646270752
+        ],
+        "pred_delta": [
+          0.050900544971227646,
+          -0.061545632779598236,
+          0.28546422719955444
+        ],
+        "target_delta": [
+          0.17509491741657257,
+          -0.24360167980194092,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          2.1878788471221924,
+          -2.3640265464782715,
+          2.379725933074951
+        ],
+        "target_global": [
+          2.283473491668701,
+          -2.1654558181762695,
+          1.7451958656311035
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.2203829437494278,
+        "delta_theta_err_deg": 36.355892181396484,
+        "one_step_xy_err": 0.22038301825523376,
+        "one_step_theta_err_deg": 36.355892181396484,
+        "dist_to_oracle_before": 1.7981905937194824,
+        "dist_to_oracle_after": 1.7185155153274536,
+        "dist_to_oracle_improvement": 0.07967507839202881
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep9_local_realtime.png",
+        "context_pose": [
+          4.871493339538574,
+          -2.429640293121338,
+          -1.0362437963485718
+        ],
+        "pred_delta": [
+          0.03489938750863075,
+          -0.04867798089981079,
+          0.3879820704460144
+        ],
+        "target_delta": [
+          -0.2822727560997009,
+          -0.10159769654273987,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          4.847385883331299,
+          -2.4844703674316406,
+          -0.6482617259025574
+        ],
+        "target_global": [
+          4.640263557434082,
+          -2.2385051250457764,
+          -0.6871779561042786
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.32155662775039673,
+        "delta_theta_err_deg": 2.2297356128692627,
+        "one_step_xy_err": 0.3215564787387848,
+        "one_step_theta_err_deg": 2.2297356128692627,
+        "dist_to_oracle_before": 2.557833671569824,
+        "dist_to_oracle_after": 2.5748305320739746,
+        "dist_to_oracle_improvement": -0.01699686050415039
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          1.3599998950958252,
+          -1.8899999856948853,
+          -1.5707964897155762
+        ],
+        "pred_delta": [
+          0.2550838887691498,
+          0.07930546998977661,
+          0.10008092224597931
+        ],
+        "target_delta": [
+          0.26655691862106323,
+          0.13764965534210205,
+          -9.280839731218293e-05
+        ],
+        "pred_global": [
+          1.439305305480957,
+          -2.1450839042663574,
+          -1.4707155227661133
+        ],
+        "target_global": [
+          1.4976495504379272,
+          -2.1565568447113037,
+          -1.5708893537521362
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.05946153774857521,
+        "delta_theta_err_deg": 5.739531993865967,
+        "one_step_xy_err": 0.059461575001478195,
+        "one_step_theta_err_deg": 5.739537715911865,
+        "dist_to_oracle_before": 0.6867070198059082,
+        "dist_to_oracle_after": 0.42622363567352295,
+        "dist_to_oracle_improvement": 0.26048338413238525
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep1_local_realtime.png",
+        "context_pose": [
+          2.3600001335144043,
+          -1.290000081062317,
+          -2.6179935932159424
+        ],
+        "pred_delta": [
+          0.26130223274230957,
+          0.056088127195835114,
+          0.31425178050994873
+        ],
+        "target_delta": [
+          0.25851207971572876,
+          0.1522219032049179,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          2.161749839782715,
+          -1.4692250490188599,
+          -2.303741931915283
+        ],
+        "target_global": [
+          2.212233304977417,
+          -1.551084280014038,
+          -2.268927812576294
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.09617425501346588,
+        "delta_theta_err_deg": 1.9946985244750977,
+        "one_step_xy_err": 0.09617439657449722,
+        "one_step_theta_err_deg": 1.9947019815444946,
+        "dist_to_oracle_before": 1.390534520149231,
+        "dist_to_oracle_after": 1.1400268077850342,
+        "dist_to_oracle_improvement": 0.2505077123641968
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep2_local_realtime.png",
+        "context_pose": [
+          3.1600215435028076,
+          -2.091054916381836,
+          -2.617751359939575
+        ],
+        "pred_delta": [
+          0.31279775500297546,
+          -0.06057073175907135,
+          0.36801862716674805
+        ],
+        "target_delta": [
+          0.290298193693161,
+          -0.07567671686410904,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          2.8588707447052,
+          -2.19507098197937,
+          -2.249732732772827
+        ],
+        "target_global": [
+          2.8707969188690186,
+          -2.170736074447632,
+          -2.2686855792999268
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.027100203558802605,
+        "delta_theta_err_deg": 1.0859146118164062,
+        "one_step_xy_err": 0.027100209146738052,
+        "one_step_theta_err_deg": 1.0859180688858032,
+        "dist_to_oracle_before": 1.5402613878250122,
+        "dist_to_oracle_after": 1.222468614578247,
+        "dist_to_oracle_improvement": 0.31779277324676514
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep3_local_realtime.png",
+        "context_pose": [
+          1.761093258857727,
+          -2.433119058609009,
+          -2.155229091644287
+        ],
+        "pred_delta": [
+          0.11074206233024597,
+          -0.004599848762154579,
+          0.36163920164108276
+        ],
+        "target_delta": [
+          0.10336374491453171,
+          -0.03474919870495796,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.6961575746536255,
+          -2.5229427814483643,
+          -1.7935898303985596
+        ],
+        "target_global": [
+          1.675083041191101,
+          -2.500154972076416,
+          -1.8061633110046387
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.031039053574204445,
+        "delta_theta_err_deg": 0.7204005122184753,
+        "one_step_xy_err": 0.031039012596011162,
+        "one_step_theta_err_deg": 0.7204073071479797,
+        "dist_to_oracle_before": 0.10904847830533981,
+        "dist_to_oracle_after": 0.031039012596011162,
+        "dist_to_oracle_improvement": 0.07800946570932865
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep4_local_realtime.png",
+        "context_pose": [
+          2.1600000858306885,
+          -1.2899999618530273,
+          -2.0943949222564697
+        ],
+        "pred_delta": [
+          0.26027342677116394,
+          0.05453946441411972,
+          0.30489811301231384
+        ],
+        "target_delta": [
+          0.29695993661880493,
+          0.04260050132870674,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          2.0770959854125977,
+          -1.542673110961914,
+          -1.7894967794418335
+        ],
+        "target_global": [
+          2.0484132766723633,
+          -1.5684750080108643,
+          -1.7453291416168213
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.03858029097318649,
+        "delta_theta_err_deg": 2.5306241512298584,
+        "one_step_xy_err": 0.03858024999499321,
+        "one_step_theta_err_deg": 2.5306191444396973,
+        "dist_to_oracle_before": 1.3036946058273315,
+        "dist_to_oracle_after": 1.0384535789489746,
+        "dist_to_oracle_improvement": 0.26524102687835693
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep5_local_realtime.png",
+        "context_pose": [
+          3.1600000858306885,
+          -2.4900002479553223,
+          1.0471973419189453
+        ],
+        "pred_delta": [
+          0.1908315122127533,
+          0.11047817021608353,
+          0.2851799726486206
+        ],
+        "target_delta": [
+          -0.15177321434020996,
+          0.2587757706642151,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          3.1597390174865723,
+          -2.269496202468872,
+          1.332377314567566
+        ],
+        "target_global": [
+          2.8600070476531982,
+          -2.492051839828491,
+          0.6981315016746521
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.37332314252853394,
+        "delta_theta_err_deg": 36.33960723876953,
+        "one_step_xy_err": 0.3733232617378235,
+        "one_step_theta_err_deg": 36.33960723876953,
+        "dist_to_oracle_before": 1.4849518537521362,
+        "dist_to_oracle_after": 1.5024669170379639,
+        "dist_to_oracle_improvement": -0.017515063285827637
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep6_local_realtime.png",
+        "context_pose": [
+          3.1599998474121094,
+          -1.8900001049041748,
+          -1.835303180541814e-07
+        ],
+        "pred_delta": [
+          0.08182317018508911,
+          0.011537248268723488,
+          0.09808290749788284
+        ],
+        "target_delta": [
+          -0.2774876654148102,
+          -0.1140202209353447,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          3.2418229579925537,
+          -1.8784629106521606,
+          0.09808272868394852
+        ],
+        "target_global": [
+          2.882512092590332,
+          -2.0040202140808105,
+          -0.34906601905822754
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.38061654567718506,
+        "delta_theta_err_deg": 25.619733810424805,
+        "one_step_xy_err": 0.38061651587486267,
+        "one_step_theta_err_deg": 25.619733810424805,
+        "dist_to_oracle_before": 1.6053868532180786,
+        "dist_to_oracle_after": 1.6855785846710205,
+        "dist_to_oracle_improvement": -0.0801917314529419
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep7_local_realtime.png",
+        "context_pose": [
+          2.559999942779541,
+          -1.2900002002716064,
+          0.5235984921455383
+        ],
+        "pred_delta": [
+          -0.01513669639825821,
+          -0.03532012552022934,
+          0.276705801486969
+        ],
+        "target_delta": [
+          -0.2744368612766266,
+          -0.12117927521467209,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          2.56455135345459,
+          -1.3281567096710205,
+          0.8003042936325073
+        ],
+        "target_global": [
+          2.382920265197754,
+          -1.5321629047393799,
+          0.1745326668024063
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.27314531803131104,
+        "delta_theta_err_deg": 35.85407257080078,
+        "one_step_xy_err": 0.2731453478336334,
+        "one_step_theta_err_deg": 35.85407257080078,
+        "dist_to_oracle_before": 1.4991838932037354,
+        "dist_to_oracle_after": 1.4713034629821777,
+        "dist_to_oracle_improvement": 0.027880430221557617
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep8_local_realtime.png",
+        "context_pose": [
+          3.359999895095825,
+          -1.4900001287460327,
+          0.5235985517501831
+        ],
+        "pred_delta": [
+          0.012150365859270096,
+          -0.03882148861885071,
+          0.2876894474029541
+        ],
+        "target_delta": [
+          -0.29995930194854736,
+          -0.004941919818520546,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          3.3899333477020264,
+          -1.5175453424453735,
+          0.811288058757782
+        ],
+        "target_global": [
+          3.10269832611084,
+          -1.6442595720291138,
+          0.1745327115058899
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.31394311785697937,
+        "delta_theta_err_deg": 36.4833869934082,
+        "one_step_xy_err": 0.31394338607788086,
+        "one_step_theta_err_deg": 36.48339080810547,
+        "dist_to_oracle_before": 1.9645248651504517,
+        "dist_to_oracle_after": 1.9764193296432495,
+        "dist_to_oracle_improvement": -0.011894464492797852
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep9_local_realtime.png",
+        "context_pose": [
+          3.760000228881836,
+          -1.8900001049041748,
+          -2.6179935932159424
+        ],
+        "pred_delta": [
+          0.34728991985321045,
+          -0.03727053478360176,
+          0.34727752208709717
+        ],
+        "target_delta": [
+          0.29147985577583313,
+          -0.07098940759897232,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          3.440603017807007,
+          -2.031367778778076,
+          -2.2707161903381348
+        ],
+        "target_global": [
+          3.472076416015625,
+          -1.9742615222930908,
+          -2.268927812576294
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.06520525366067886,
+        "delta_theta_err_deg": 0.10246308147907257,
+        "one_step_xy_err": 0.06520505994558334,
+        "one_step_theta_err_deg": 0.10246650129556656,
+        "dist_to_oracle_before": 2.1723647117614746,
+        "dist_to_oracle_after": 1.8266971111297607,
+        "dist_to_oracle_improvement": 0.34566760063171387
+      }
+    ]
+  },
+  "cnn": {
+    "checkpoint": "/data/yjliu/robot/NWMM/checkpoints/close_single_door_scene1/scratch_cnn_delta_pose_plugin_oracle5_weak8_e30_r4.pt",
+    "config": {
+      "input_modality": "image",
+      "pointnum": 8192,
+      "image_size": 256,
+      "top_k": 4,
+      "num_candidates": 8,
+      "latent_loss_weight": 0.05,
+      "theta_weight": 0.25,
+      "diversity_loss_weight": 0.03,
+      "diversity_temperature": 0.1,
+      "best_pose_loss_weight": 1.0,
+      "first_pose_loss_weight": 1.0,
+      "score_weight_temperature": 0.05,
+      "latent_dim": 256,
+      "hidden_dim": 256,
+      "in_channels": 3,
+      "image_encoder": "scratch",
+      "pretrained_model_name": "scratch",
+      "pretrained_feature_dim": 1024,
+      "freeze_pretrained_encoder": false,
+      "jepa_hub_repo": "facebookresearch/jepa-wms",
+      "local_log_dir": "/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout1_style1_seed1,/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout4_style4_seed1,/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout7_style7_seed1,/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout8_style8_seed1,/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout9_style9_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1",
+      "mobipi_log_dir": "/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout1_style1_seed1,/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout4_style4_seed1,/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout7_style7_seed1,/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout8_style8_seed1,/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout9_style9_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1,/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1",
+      "target_local_radius": null,
+      "target_frame": "robot_delta",
+      "teacher_pose_source": "first",
+      "delta_max_xy_step": 0.3,
+      "delta_max_theta_step": 0.3490658503988659,
+      "delta_max_theta_step_deg": 20.0
+    },
+    "select_mode": "first",
+    "summary": {
+      "layout1_style1": {
+        "n": 11,
+        "delta_xy_err_mean": 0.076824582435868,
+        "delta_theta_err_deg_mean": 20.73295649615201,
+        "one_step_xy_err_mean": 0.07682459124109962,
+        "one_step_theta_err_deg_mean": 20.73295562917536,
+        "dist_to_oracle_before_mean": 1.6282941455190831,
+        "dist_to_oracle_after_mean": 1.2579599117690867,
+        "dist_to_oracle_improvement_mean": 0.3703342337499965,
+        "improved_fraction": 1.0
+      },
+      "layout4_style4": {
+        "n": 11,
+        "delta_xy_err_mean": 0.06685376946221698,
+        "delta_theta_err_deg_mean": 25.026752298528496,
+        "one_step_xy_err_mean": 0.06685377217151901,
+        "one_step_theta_err_deg_mean": 25.026749870993875,
+        "dist_to_oracle_before_mean": 1.6631766815077176,
+        "dist_to_oracle_after_mean": 1.344591954892332,
+        "dist_to_oracle_improvement_mean": 0.31858472661538556,
+        "improved_fraction": 1.0
+      },
+      "layout7_style7": {
+        "n": 11,
+        "delta_xy_err_mean": 0.32299489798870956,
+        "delta_theta_err_deg_mean": 26.514661268754438,
+        "one_step_xy_err_mean": 0.3229949013753371,
+        "one_step_theta_err_deg_mean": 26.51466031508012,
+        "dist_to_oracle_before_mean": 1.5520773259076206,
+        "dist_to_oracle_after_mean": 1.4767106988213279,
+        "dist_to_oracle_improvement_mean": 0.07536662708629262,
+        "improved_fraction": 0.5454545454545454
+      },
+      "layout8_style8": {
+        "n": 11,
+        "delta_xy_err_mean": 0.25435441867871716,
+        "delta_theta_err_deg_mean": 15.954901424321262,
+        "one_step_xy_err_mean": 0.25435443357987836,
+        "one_step_theta_err_deg_mean": 15.954899982972579,
+        "dist_to_oracle_before_mean": 2.560222777453336,
+        "dist_to_oracle_after_mean": 2.3876395388083025,
+        "dist_to_oracle_improvement_mean": 0.17258323864503342,
+        "improved_fraction": 0.8181818181818182
+      },
+      "layout9_style9": {
+        "n": 11,
+        "delta_xy_err_mean": 0.199587785046209,
+        "delta_theta_err_deg_mean": 10.556865800510753,
+        "one_step_xy_err_mean": 0.19958783313632011,
+        "one_step_theta_err_deg_mean": 10.55686330795288,
+        "dist_to_oracle_before_mean": 1.3130332008004189,
+        "dist_to_oracle_after_mean": 1.1520478197119453,
+        "dist_to_oracle_improvement_mean": 0.16098538108847357,
+        "improved_fraction": 0.6363636363636364
+      },
+      "ALL": {
+        "n": 55,
+        "delta_xy_err_mean": 0.18412309072234415,
+        "delta_theta_err_deg_mean": 19.757227457653393,
+        "one_step_xy_err_mean": 0.18412310630083084,
+        "one_step_theta_err_deg_mean": 19.757225821234965,
+        "dist_to_oracle_before_mean": 1.7433608262376352,
+        "dist_to_oracle_after_mean": 1.523789984800599,
+        "dist_to_oracle_improvement_mean": 0.21957084143703634,
+        "improved_fraction": 0.8
+      }
+    },
+    "rows": [
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout1_style1_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          0.560001015663147,
+          -3.440669536590576,
+          1.0470750331878662
+        ],
+        "pred_delta": [
+          0.3625331223011017,
+          0.1154845654964447,
+          0.09182102233171463
+        ],
+        "target_delta": [
+          0.27614420652389526,
+          0.11723642796278,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          0.6413005590438843,
+          -3.068974256515503,
+          1.138896107673645
+        ],
+        "target_global": [
+          0.5965798497200012,
+          -3.1429078578948975,
+          1.3961408138275146
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.08640667796134949,
+        "delta_theta_err_deg": 14.739042282104492,
+        "one_step_xy_err": 0.08640670776367188,
+        "one_step_theta_err_deg": 14.739035606384277,
+        "dist_to_oracle_before": 2.378415584564209,
+        "dist_to_oracle_after": 1.9998934268951416,
+        "dist_to_oracle_improvement": 0.3785221576690674
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout4_style4_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          1.3600000143051147,
+          -4.840000152587891,
+          1.0471973419189453
+        ],
+        "pred_delta": [
+          0.3166238069534302,
+          0.017663976177573204,
+          -0.7601093053817749
+        ],
+        "target_delta": [
+          0.29689761996269226,
+          0.04303271323442459,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          1.5030145645141602,
+          -4.556963920593262,
+          0.2870880663394928
+        ],
+        "target_global": [
+          1.4711813926696777,
+          -4.5613627433776855,
+          0.6981315016746521
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.032135576009750366,
+        "delta_theta_err_deg": 23.55105209350586,
+        "one_step_xy_err": 0.03213565796613693,
+        "one_step_theta_err_deg": 23.551050186157227,
+        "dist_to_oracle_before": 2.6443021297454834,
+        "dist_to_oracle_after": 2.3285865783691406,
+        "dist_to_oracle_improvement": 0.3157155513763428
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout7_style7_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          1.3599998950958252,
+          -3.8400001525878906,
+          1.5707966089248657
+        ],
+        "pred_delta": [
+          0.3740200698375702,
+          -0.03049633838236332,
+          -0.15360841155052185
+        ],
+        "target_delta": [
+          0.28394773602485657,
+          0.09681781381368637,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.3904961347579956,
+          -3.465980052947998,
+          1.4171881675720215
+        ],
+        "target_global": [
+          1.2631819248199463,
+          -3.5560524463653564,
+          1.9198625087738037
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.15595485270023346,
+        "delta_theta_err_deg": 28.801109313964844,
+        "one_step_xy_err": 0.15595494210720062,
+        "one_step_theta_err_deg": 28.801116943359375,
+        "dist_to_oracle_before": 1.7352409362792969,
+        "dist_to_oracle_after": 1.399093508720398,
+        "dist_to_oracle_improvement": 0.3361474275588989
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout8_style8_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          1.7599998712539673,
+          -3.0399999618530273,
+          0.5235990881919861
+        ],
+        "pred_delta": [
+          0.33378562331199646,
+          0.023583291098475456,
+          0.1634386032819748
+        ],
+        "target_delta": [
+          0.25152379274368286,
+          0.16351084411144257,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          2.0372748374938965,
+          -2.8526833057403564,
+          0.6870377063751221
+        ],
+        "target_global": [
+          1.8960703611373901,
+          -2.7726335525512695,
+          0.8726648688316345
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.16231675446033478,
+        "delta_theta_err_deg": 10.635655403137207,
+        "one_step_xy_err": 0.16231656074523926,
+        "one_step_theta_err_deg": 10.635652542114258,
+        "dist_to_oracle_before": 2.513404130935669,
+        "dist_to_oracle_after": 2.2266125679016113,
+        "dist_to_oracle_improvement": 0.2867915630340576
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths/CloseSingleDoor/mobipi_wo-det_ninit-25/bc_xfmr/layout9_style9_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          1.3599998950958252,
+          -1.8899999856948853,
+          -1.5707964897155762
+        ],
+        "pred_delta": [
+          0.3624371588230133,
+          0.07445698231458664,
+          -0.019236700609326363
+        ],
+        "target_delta": [
+          0.26655691862106323,
+          0.13764965534210205,
+          -9.280839731218293e-05
+        ],
+        "pred_global": [
+          1.4344568252563477,
+          -2.252437114715576,
+          -1.5900331735610962
+        ],
+        "target_global": [
+          1.4976495504379272,
+          -2.1565568447113037,
+          -1.5708893537521362
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.11483176797628403,
+        "delta_theta_err_deg": 1.096864104270935,
+        "one_step_xy_err": 0.1148318201303482,
+        "one_step_theta_err_deg": 1.0968599319458008,
+        "dist_to_oracle_before": 0.6867070198059082,
+        "dist_to_oracle_after": 0.3453478217124939,
+        "dist_to_oracle_improvement": 0.3413591980934143
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          0.560001015663147,
+          -3.440669536590576,
+          1.0470750331878662
+        ],
+        "pred_delta": [
+          0.3625331223011017,
+          0.1154845654964447,
+          0.09182102233171463
+        ],
+        "target_delta": [
+          0.27614420652389526,
+          0.11723642796278,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          0.6413005590438843,
+          -3.068974256515503,
+          1.138896107673645
+        ],
+        "target_global": [
+          0.5965798497200012,
+          -3.1429078578948975,
+          1.3961408138275146
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.08640667796134949,
+        "delta_theta_err_deg": 14.739042282104492,
+        "one_step_xy_err": 0.08640670776367188,
+        "one_step_theta_err_deg": 14.739035606384277,
+        "dist_to_oracle_before": 2.378415584564209,
+        "dist_to_oracle_after": 1.9998934268951416,
+        "dist_to_oracle_improvement": 0.3785221576690674
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep1_local_realtime.png",
+        "context_pose": [
+          0.3599998950958252,
+          -2.640000104904175,
+          1.5707964897155762
+        ],
+        "pred_delta": [
+          0.3711533844470978,
+          -0.09569735825061798,
+          -0.47198060154914856
+        ],
+        "target_delta": [
+          0.28621309995651245,
+          -0.08990034461021423,
+          -4.76837158203125e-07
+        ],
+        "pred_global": [
+          0.4556971788406372,
+          -2.2688467502593994,
+          1.09881591796875
+        ],
+        "target_global": [
+          0.44990018010139465,
+          -2.3537869453430176,
+          1.570796012878418
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.08513787388801575,
+        "delta_theta_err_deg": 27.042469024658203,
+        "one_step_xy_err": 0.08513778448104858,
+        "one_step_theta_err_deg": 27.042465209960938,
+        "dist_to_oracle_before": 1.6351453065872192,
+        "dist_to_oracle_after": 1.2525299787521362,
+        "dist_to_oracle_improvement": 0.382615327835083
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep2_local_realtime.png",
+        "context_pose": [
+          0.7599536776542664,
+          -2.4404549598693848,
+          1.047042965888977
+        ],
+        "pred_delta": [
+          0.3344140946865082,
+          0.156119704246521,
+          0.21293224394321442
+        ],
+        "target_delta": [
+          0.2691265046596527,
+          0.13255541026592255,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          0.792013943195343,
+          -2.072788953781128,
+          1.2599751949310303
+        ],
+        "target_global": [
+          0.779766857624054,
+          -2.1411099433898926,
+          1.396108865737915
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.06940998136997223,
+        "delta_theta_err_deg": 7.799880027770996,
+        "one_step_xy_err": 0.06941000372171402,
+        "one_step_theta_err_deg": 7.79988431930542,
+        "dist_to_oracle_before": 1.363431692123413,
+        "dist_to_oracle_after": 0.9944808483123779,
+        "dist_to_oracle_improvement": 0.36895084381103516
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep3_local_realtime.png",
+        "context_pose": [
+          -0.04000017046928406,
+          -1.840000033378601,
+          1.0471978187561035
+        ],
+        "pred_delta": [
+          0.37150299549102783,
+          -0.0990455225110054,
+          -0.44141635298728943
+        ],
+        "target_delta": [
+          0.2827838659286499,
+          -0.10016639530658722,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          0.2315271943807602,
+          -1.5677917003631592,
+          0.6057814359664917
+        ],
+        "target_global": [
+          0.18813835084438324,
+          -1.645185112953186,
+          1.396263599395752
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.08872620761394501,
+        "delta_theta_err_deg": 45.291290283203125,
+        "one_step_xy_err": 0.08872616291046143,
+        "one_step_theta_err_deg": 45.291290283203125,
+        "dist_to_oracle_before": 1.170341968536377,
+        "dist_to_oracle_after": 0.7876860499382019,
+        "dist_to_oracle_improvement": 0.38265591859817505
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep4_local_realtime.png",
+        "context_pose": [
+          0.15999983251094818,
+          -1.6399999856948853,
+          1.0471978187561035
+        ],
+        "pred_delta": [
+          0.37120822072029114,
+          -0.08077371120452881,
+          -0.4488132894039154
+        ],
+        "target_delta": [
+          0.2801913619041443,
+          -0.10720452666282654,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          0.4155559539794922,
+          -1.3589109182357788,
+          0.5983844995498657
+        ],
+        "target_global": [
+          0.3929373025894165,
+          -1.4509493112564087,
+          1.396263599395752
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.09477687627077103,
+        "delta_theta_err_deg": 45.71510314941406,
+        "one_step_xy_err": 0.0947769433259964,
+        "one_step_theta_err_deg": 45.71510314941406,
+        "dist_to_oracle_before": 0.8886507749557495,
+        "dist_to_oracle_after": 0.516268253326416,
+        "dist_to_oracle_improvement": 0.3723825216293335
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep5_local_realtime.png",
+        "context_pose": [
+          -0.23998324573040009,
+          -2.6407082080841064,
+          0.5234242677688599
+        ],
+        "pred_delta": [
+          0.3229241669178009,
+          0.13747170567512512,
+          0.1001264825463295
+        ],
+        "target_delta": [
+          0.2717151939868927,
+          0.12716464698314667,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          -0.029009610414505005,
+          -2.360229015350342,
+          0.6235507726669312
+        ],
+        "target_global": [
+          -0.06821039319038391,
+          -2.3947527408599854,
+          0.8724901676177979
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.05223594978451729,
+        "delta_theta_err_deg": 14.263174057006836,
+        "one_step_xy_err": 0.05223589763045311,
+        "one_step_theta_err_deg": 14.263175964355469,
+        "dist_to_oracle_before": 1.9036474227905273,
+        "dist_to_oracle_after": 1.552946925163269,
+        "dist_to_oracle_improvement": 0.3507004976272583
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep6_local_realtime.png",
+        "context_pose": [
+          0.15999989211559296,
+          -3.0399999618530273,
+          1.5707964897155762
+        ],
+        "pred_delta": [
+          0.36289817094802856,
+          -0.08580759167671204,
+          -0.4425683617591858
+        ],
+        "target_delta": [
+          0.2829769551753998,
+          -0.09961950778961182,
+          -4.76837158203125e-07
+        ],
+        "pred_global": [
+          0.24580742418766022,
+          -2.6771018505096436,
+          1.1282281875610352
+        ],
+        "target_global": [
+          0.2596193552017212,
+          -2.7570230960845947,
+          1.570796012878418
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.08110591769218445,
+        "delta_theta_err_deg": 25.357271194458008,
+        "one_step_xy_err": 0.08110594749450684,
+        "one_step_theta_err_deg": 25.357269287109375,
+        "dist_to_oracle_before": 2.0779075622558594,
+        "dist_to_oracle_after": 1.7075663805007935,
+        "dist_to_oracle_improvement": 0.3703411817550659
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep7_local_realtime.png",
+        "context_pose": [
+          1.161073923110962,
+          -1.439974069595337,
+          2.617856740951538
+        ],
+        "pred_delta": [
+          0.3670916259288788,
+          -0.11352595686912537,
+          -0.7219773530960083
+        ],
+        "target_delta": [
+          0.28338173031806946,
+          -0.09846214205026627,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          0.8999648690223694,
+          -1.1580760478973389,
+          1.8958793878555298
+        ],
+        "target_global": [
+          0.9649203419685364,
+          -1.2129855155944824,
+          2.2687909603118896
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.08505447953939438,
+        "delta_theta_err_deg": 21.366254806518555,
+        "one_step_xy_err": 0.08505447208881378,
+        "one_step_theta_err_deg": 21.36625862121582,
+        "dist_to_oracle_before": 0.47576072812080383,
+        "dist_to_oracle_after": 0.09269492328166962,
+        "dist_to_oracle_improvement": 0.3830658048391342
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep8_local_realtime.png",
+        "context_pose": [
+          0.3599998354911804,
+          -2.240000009536743,
+          0.5235990881919861
+        ],
+        "pred_delta": [
+          0.2736573815345764,
+          0.17899192869663239,
+          0.2479843646287918
+        ],
+        "target_delta": [
+          0.23927484452724457,
+          0.18096284568309784,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          0.507498025894165,
+          -1.9481598138809204,
+          0.7715834379196167
+        ],
+        "target_global": [
+          0.4767364263534546,
+          -1.9636441469192505,
+          0.8726648688316345
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.034438978880643845,
+        "delta_theta_err_deg": 5.791541576385498,
+        "one_step_xy_err": 0.03443894162774086,
+        "one_step_theta_err_deg": 5.791539192199707,
+        "dist_to_oracle_before": 1.2592458724975586,
+        "dist_to_oracle_after": 0.9332786202430725,
+        "dist_to_oracle_improvement": 0.3259672522544861
+      },
+      {
+        "scene": "layout1_style1",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout1_style1_seed1/ep9_local_realtime.png",
+        "context_pose": [
+          1.159999966621399,
+          -3.440000057220459,
+          1.0471974611282349
+        ],
+        "pred_delta": [
+          0.31057295203208923,
+          0.21947740018367767,
+          0.24508866667747498
+        ],
+        "target_delta": [
+          0.23805923759937286,
+          0.1825590282678604,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.125213384628296,
+          -3.0612971782684326,
+          1.2922861576080322
+        ],
+        "target_global": [
+          1.1209288835525513,
+          -3.1425552368164062,
+          1.3962633609771729
+        ],
+        "oracle_pose": [
+          0.8500000238418579,
+          -1.0800000429153442,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.08137078583240509,
+        "delta_theta_err_deg": 5.957452774047852,
+        "one_step_xy_err": 0.08137093484401703,
+        "one_step_theta_err_deg": 5.957454681396484,
+        "dist_to_oracle_before": 2.3802731037139893,
+        "dist_to_oracle_after": 2.0003201961517334,
+        "dist_to_oracle_improvement": 0.37995290756225586
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          1.3600000143051147,
+          -4.840000152587891,
+          1.0471973419189453
+        ],
+        "pred_delta": [
+          0.3166238069534302,
+          0.017663976177573204,
+          -0.7601093053817749
+        ],
+        "target_delta": [
+          0.29689761996269226,
+          0.04303271323442459,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          1.5030145645141602,
+          -4.556963920593262,
+          0.2870880663394928
+        ],
+        "target_global": [
+          1.4711813926696777,
+          -4.5613627433776855,
+          0.6981315016746521
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.032135576009750366,
+        "delta_theta_err_deg": 23.55105209350586,
+        "one_step_xy_err": 0.03213565796613693,
+        "one_step_theta_err_deg": 23.551050186157227,
+        "dist_to_oracle_before": 2.6443021297454834,
+        "dist_to_oracle_after": 2.3285865783691406,
+        "dist_to_oracle_improvement": 0.3157155513763428
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep1_local_realtime.png",
+        "context_pose": [
+          1.5600000619888306,
+          -0.6399999260902405,
+          -1.570796012878418
+        ],
+        "pred_delta": [
+          0.3767777383327484,
+          0.12398488819599152,
+          0.11545166373252869
+        ],
+        "target_delta": [
+          0.27385827898979187,
+          0.12248118966817856,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.6839851140975952,
+          -1.0167776346206665,
+          -1.455344319343567
+        ],
+        "target_global": [
+          1.6824814081192017,
+          -0.9138581156730652,
+          -1.2217302322387695
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.10293044149875641,
+        "delta_theta_err_deg": 13.385106086730957,
+        "one_step_xy_err": 0.10293050110340118,
+        "one_step_theta_err_deg": 13.385100364685059,
+        "dist_to_oracle_before": 1.9104743003845215,
+        "dist_to_oracle_after": 1.5164539813995361,
+        "dist_to_oracle_improvement": 0.39402031898498535
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep2_local_realtime.png",
+        "context_pose": [
+          1.9595190286636353,
+          -3.839999198913574,
+          1.0473368167877197
+        ],
+        "pred_delta": [
+          0.33383938670158386,
+          0.011007821187376976,
+          -0.702989935874939
+        ],
+        "target_delta": [
+          0.28930169343948364,
+          0.07940112054347992,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          2.1168646812438965,
+          -3.5453598499298096,
+          0.3443468511104584
+        ],
+        "target_global": [
+          2.0353660583496094,
+          -3.549745559692383,
+          0.6982709169387817
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.08161647617816925,
+        "delta_theta_err_deg": 20.278356552124023,
+        "one_step_xy_err": 0.08161654323339462,
+        "one_step_theta_err_deg": 20.27835464477539,
+        "dist_to_oracle_before": 1.5048924684524536,
+        "dist_to_oracle_after": 1.1826026439666748,
+        "dist_to_oracle_improvement": 0.3222898244857788
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep3_local_realtime.png",
+        "context_pose": [
+          1.5600000619888306,
+          -5.039999961853027,
+          1.5707961320877075
+        ],
+        "pred_delta": [
+          0.32335495948791504,
+          -0.11142923682928085,
+          -0.7590280175209045
+        ],
+        "target_delta": [
+          0.2878444492816925,
+          -0.0845315009355545,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          1.6714293956756592,
+          -4.716645240783691,
+          0.811768114566803
+        ],
+        "target_global": [
+          1.6445316076278687,
+          -4.752155303955078,
+          1.2217302322387695
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.04454755410552025,
+        "delta_theta_err_deg": 23.489103317260742,
+        "one_step_xy_err": 0.04454723000526428,
+        "one_step_theta_err_deg": 23.489097595214844,
+        "dist_to_oracle_before": 2.768165111541748,
+        "dist_to_oracle_after": 2.4265661239624023,
+        "dist_to_oracle_improvement": 0.3415989875793457
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep4_local_realtime.png",
+        "context_pose": [
+          1.559999942779541,
+          -2.240000009536743,
+          2.1076533585073776e-07
+        ],
+        "pred_delta": [
+          0.3584662079811096,
+          -0.085390605032444,
+          -0.6041659712791443
+        ],
+        "target_delta": [
+          0.29501476883888245,
+          -0.05446379631757736,
+          -4.2107653825951274e-06
+        ],
+        "pred_global": [
+          1.9184660911560059,
+          -2.325390577316284,
+          -0.6041657328605652
+        ],
+        "target_global": [
+          1.855014681816101,
+          -2.294463872909546,
+          -3.999999989900971e-06
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.07058719545602798,
+        "delta_theta_err_deg": 34.61591720581055,
+        "one_step_xy_err": 0.07058712840080261,
+        "one_step_theta_err_deg": 34.61591720581055,
+        "dist_to_oracle_before": 0.7931717038154602,
+        "dist_to_oracle_after": 0.42557963728904724,
+        "dist_to_oracle_improvement": 0.36759206652641296
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep5_local_realtime.png",
+        "context_pose": [
+          1.5600000619888306,
+          -4.240000247955322,
+          1.0471973419189453
+        ],
+        "pred_delta": [
+          0.3132077157497406,
+          -0.0051546525210142136,
+          -0.7819402813911438
+        ],
+        "target_delta": [
+          0.2976309359073639,
+          0.037627413868904114,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          1.721068024635315,
+          -3.971331834793091,
+          0.2652570605278015
+        ],
+        "target_global": [
+          1.6762292385101318,
+          -3.963430643081665,
+          0.6981315016746521
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.0455295667052269,
+        "delta_theta_err_deg": 24.801877975463867,
+        "one_step_xy_err": 0.04552961513400078,
+        "one_step_theta_err_deg": 24.801877975463867,
+        "dist_to_oracle_before": 2.013239622116089,
+        "dist_to_oracle_after": 1.703730583190918,
+        "dist_to_oracle_improvement": 0.3095090389251709
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep6_local_realtime.png",
+        "context_pose": [
+          1.5600000619888306,
+          -3.640000104904175,
+          1.5707961320877075
+        ],
+        "pred_delta": [
+          0.3222811818122864,
+          -0.11514747142791748,
+          -0.7921141386032104
+        ],
+        "target_delta": [
+          0.2548554539680481,
+          -0.1582678258419037,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          1.6751476526260376,
+          -3.317718982696533,
+          0.7786819934844971
+        ],
+        "target_global": [
+          1.7182679176330566,
+          -3.3851447105407715,
+          1.2217302322387695
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.08003495633602142,
+        "delta_theta_err_deg": 25.384796142578125,
+        "one_step_xy_err": 0.08003490418195724,
+        "one_step_theta_err_deg": 25.38479232788086,
+        "dist_to_oracle_before": 1.4784890413284302,
+        "dist_to_oracle_after": 1.1462345123291016,
+        "dist_to_oracle_improvement": 0.3322545289993286
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep7_local_realtime.png",
+        "context_pose": [
+          2.1629912853240967,
+          -2.4419381618499756,
+          0.5226801633834839
+        ],
+        "pred_delta": [
+          0.2450738549232483,
+          -0.0694907009601593,
+          -0.7687005400657654
+        ],
+        "target_delta": [
+          0.18229205906391144,
+          -0.03815391659736633,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          2.4100341796875,
+          -2.3798089027404785,
+          -0.2460203617811203
+        ],
+        "target_global": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          0.17361430823802948
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.07016799598932266,
+        "delta_theta_err_deg": 24.043296813964844,
+        "one_step_xy_err": 0.07016818225383759,
+        "one_step_theta_err_deg": 24.04329490661621,
+        "dist_to_oracle_before": 0.18624208867549896,
+        "dist_to_oracle_after": 0.07016818225383759,
+        "dist_to_oracle_improvement": 0.11607390642166138
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep8_local_realtime.png",
+        "context_pose": [
+          1.759948968887329,
+          -1.2424814701080322,
+          -1.0474575757980347
+        ],
+        "pred_delta": [
+          0.3725597560405731,
+          -0.04228450357913971,
+          -0.4608401656150818
+        ],
+        "target_delta": [
+          0.2995755076408386,
+          -0.015954162925481796,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.9095200300216675,
+          -1.5863088369369507,
+          -1.5082976818084717
+        ],
+        "target_global": [
+          1.8958505392074585,
+          -1.5099338293075562,
+          -0.6983917355537415
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.07758857309818268,
+        "delta_theta_err_deg": 46.40419387817383,
+        "one_step_xy_err": 0.07758864015340805,
+        "one_step_theta_err_deg": 46.40419006347656,
+        "dist_to_oracle_before": 1.2804322242736816,
+        "dist_to_oracle_after": 0.9064279794692993,
+        "dist_to_oracle_improvement": 0.3740042448043823
+      },
+      {
+        "scene": "layout4_style4",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout4_style4_seed1/ep9_local_realtime.png",
+        "context_pose": [
+          2.1600000858306885,
+          -3.440000057220459,
+          1.0471973419189453
+        ],
+        "pred_delta": [
+          0.33494052290916443,
+          0.022045886144042015,
+          -0.6246449947357178
+        ],
+        "target_delta": [
+          0.2813173234462738,
+          0.10421404242515564,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          2.308377981185913,
+          -3.1389100551605225,
+          0.42255234718322754
+        ],
+        "target_global": [
+          2.21040678024292,
+          -3.1442649364471436,
+          0.6981315016746521
+        ],
+        "oracle_pose": [
+          2.3399910926818848,
+          -2.3839969635009766,
+          -3.999999989900971e-06
+        ],
+        "delta_xy_err": 0.09811755269765854,
+        "delta_theta_err_deg": 15.789523124694824,
+        "one_step_xy_err": 0.09811743348836899,
+        "one_step_theta_err_deg": 15.789523124694824,
+        "dist_to_oracle_before": 1.0712326765060425,
+        "dist_to_oracle_after": 0.7555747032165527,
+        "dist_to_oracle_improvement": 0.31565797328948975
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          1.3599998950958252,
+          -3.8400001525878906,
+          1.5707966089248657
+        ],
+        "pred_delta": [
+          0.3740200698375702,
+          -0.03049633838236332,
+          -0.15360841155052185
+        ],
+        "target_delta": [
+          0.28394773602485657,
+          0.09681781381368637,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.3904961347579956,
+          -3.465980052947998,
+          1.4171881675720215
+        ],
+        "target_global": [
+          1.2631819248199463,
+          -3.5560524463653564,
+          1.9198625087738037
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.15595485270023346,
+        "delta_theta_err_deg": 28.801109313964844,
+        "one_step_xy_err": 0.15595494210720062,
+        "one_step_theta_err_deg": 28.801116943359375,
+        "dist_to_oracle_before": 1.7352409362792969,
+        "dist_to_oracle_after": 1.399093508720398,
+        "dist_to_oracle_improvement": 0.3361474275588989
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep1_local_realtime.png",
+        "context_pose": [
+          2.1597793102264404,
+          -1.2400048971176147,
+          2.6180267333984375
+        ],
+        "pred_delta": [
+          0.2653992474079132,
+          0.1342819333076477,
+          0.014263495802879333
+        ],
+        "target_delta": [
+          0.12606145441532135,
+          0.27222877740859985,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.862795352935791,
+          -1.2236065864562988,
+          2.6322901248931885
+        ],
+        "target_global": [
+          1.914498209953308,
+          -1.4127392768859863,
+          2.967092514038086
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.19607232511043549,
+        "delta_theta_err_deg": 19.18276023864746,
+        "one_step_xy_err": 0.19607234001159668,
+        "one_step_theta_err_deg": 19.182762145996094,
+        "dist_to_oracle_before": 1.6631370782852173,
+        "dist_to_oracle_after": 1.4416065216064453,
+        "dist_to_oracle_improvement": 0.22153055667877197
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep2_local_realtime.png",
+        "context_pose": [
+          2.9600000381469727,
+          -1.6400002241134644,
+          2.6179940700531006
+        ],
+        "pred_delta": [
+          0.3210213780403137,
+          0.046655841171741486,
+          -0.2544112801551819
+        ],
+        "target_delta": [
+          0.21406716108322144,
+          0.21017907559871674,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          2.6586594581604004,
+          -1.5198947191238403,
+          2.3635828495025635
+        ],
+        "target_global": [
+          2.669523000717163,
+          -1.71498703956604,
+          2.967059850692749
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.1953945904970169,
+        "delta_theta_err_deg": 34.576690673828125,
+        "one_step_xy_err": 0.19539456069469452,
+        "one_step_theta_err_deg": 34.576683044433594,
+        "dist_to_oracle_before": 2.230820655822754,
+        "dist_to_oracle_after": 1.9783679246902466,
+        "dist_to_oracle_improvement": 0.2524527311325073
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep3_local_realtime.png",
+        "context_pose": [
+          1.7599998712539673,
+          -1.6399998664855957,
+          2.8496285153778445e-07
+        ],
+        "pred_delta": [
+          0.22229143977165222,
+          -0.04329098016023636,
+          0.23683282732963562
+        ],
+        "target_delta": [
+          -0.2594150900840759,
+          -0.15067778527736664,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          1.982291340827942,
+          -1.683290719985962,
+          0.2368331104516983
+        ],
+        "target_global": [
+          1.5005848407745361,
+          -1.790677785873413,
+          -0.34906554222106934
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.4935312569141388,
+        "delta_theta_err_deg": 33.56951904296875,
+        "one_step_xy_err": 0.4935312867164612,
+        "one_step_theta_err_deg": 33.56951904296875,
+        "dist_to_oracle_before": 1.1101990938186646,
+        "dist_to_oracle_after": 1.289323091506958,
+        "dist_to_oracle_improvement": -0.17912399768829346
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep4_local_realtime.png",
+        "context_pose": [
+          1.9599997997283936,
+          -1.4399999380111694,
+          0.5235990881919861
+        ],
+        "pred_delta": [
+          0.2757207751274109,
+          -0.03073185496032238,
+          0.15784351527690887
+        ],
+        "target_delta": [
+          -0.29954707622528076,
+          -0.016478661447763443,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          2.214146852493286,
+          -1.3287540674209595,
+          0.6814426183700562
+        ],
+        "target_global": [
+          1.708823800086975,
+          -1.6040444374084473,
+          0.8726648688316345
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.5754444003105164,
+        "delta_theta_err_deg": 10.956231117248535,
+        "one_step_xy_err": 0.5754443407058716,
+        "one_step_theta_err_deg": 10.95622730255127,
+        "dist_to_oracle_before": 1.385491967201233,
+        "dist_to_oracle_after": 1.6597411632537842,
+        "dist_to_oracle_improvement": -0.27424919605255127
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep5_local_realtime.png",
+        "context_pose": [
+          1.7599998712539673,
+          -1.2399998903274536,
+          2.849496070211899e-07
+        ],
+        "pred_delta": [
+          0.2622353732585907,
+          -0.08379160612821579,
+          0.13372164964675903
+        ],
+        "target_delta": [
+          -0.21239742636680603,
+          -0.2118663638830185,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          2.022235155105591,
+          -1.3237913846969604,
+          0.13372191786766052
+        ],
+        "target_global": [
+          1.5476025342941284,
+          -1.4518663883209229,
+          -0.34906554222106934
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.49160900712013245,
+        "delta_theta_err_deg": 27.661684036254883,
+        "one_step_xy_err": 0.4916089177131653,
+        "one_step_theta_err_deg": 27.66168212890625,
+        "dist_to_oracle_before": 1.3559602499008179,
+        "dist_to_oracle_after": 1.5024758577346802,
+        "dist_to_oracle_improvement": -0.1465156078338623
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep6_local_realtime.png",
+        "context_pose": [
+          1.3599998950958252,
+          -2.2400002479553223,
+          2.094395399093628
+        ],
+        "pred_delta": [
+          0.2877570390701294,
+          0.09753332287073135,
+          -0.19246633350849152
+        ],
+        "target_delta": [
+          0.16918331384658813,
+          0.24774383008480072,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.131654977798462,
+          -2.0395619869232178,
+          1.9019289016723633
+        ],
+        "target_global": [
+          1.060855746269226,
+          -2.217355251312256,
+          2.4434611797332764
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.1913711577653885,
+        "delta_theta_err_deg": 31.02750587463379,
+        "one_step_xy_err": 0.19137130677700043,
+        "one_step_theta_err_deg": 31.027511596679688,
+        "dist_to_oracle_before": 0.5616101026535034,
+        "dist_to_oracle_after": 0.36739468574523926,
+        "dist_to_oracle_improvement": 0.19421541690826416
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep7_local_realtime.png",
+        "context_pose": [
+          1.3599998950958252,
+          -1.4399999380111694,
+          2.849491806955484e-07
+        ],
+        "pred_delta": [
+          0.23684653639793396,
+          -0.1360929012298584,
+          0.14716067910194397
+        ],
+        "target_delta": [
+          -0.17832495272159576,
+          -0.24124720692634583,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          1.5968464612960815,
+          -1.5760927200317383,
+          0.14716096222400665
+        ],
+        "target_global": [
+          1.1816750764846802,
+          -1.6812471151351929,
+          -0.34906554222106934
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.4282812178134918,
+        "delta_theta_err_deg": 28.431684494018555,
+        "one_step_xy_err": 0.42828112840652466,
+        "one_step_theta_err_deg": 28.431684494018555,
+        "dist_to_oracle_before": 0.942113995552063,
+        "dist_to_oracle_after": 1.0105732679367065,
+        "dist_to_oracle_improvement": -0.06845927238464355
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep8_local_realtime.png",
+        "context_pose": [
+          1.7599999904632568,
+          -3.8400001525878906,
+          2.6179940700531006
+        ],
+        "pred_delta": [
+          0.37900641560554504,
+          -0.15666311979293823,
+          -0.29162824153900146
+        ],
+        "target_delta": [
+          0.2606077492237091,
+          -0.1486055552959442,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.510102391242981,
+          -3.5148227214813232,
+          2.3263659477233887
+        ],
+        "target_global": [
+          1.6086097955703735,
+          -3.5810000896453857,
+          2.967059850692749
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.11867252737283707,
+        "delta_theta_err_deg": 36.709068298339844,
+        "one_step_xy_err": 0.1186724603176117,
+        "one_step_theta_err_deg": 36.70905303955078,
+        "dist_to_oracle_before": 1.902384638786316,
+        "dist_to_oracle_after": 1.4964327812194824,
+        "dist_to_oracle_improvement": 0.4059518575668335
+      },
+      {
+        "scene": "layout7_style7",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout7_style7_seed1/ep9_local_realtime.png",
+        "context_pose": [
+          2.9599997997283936,
+          -1.0399999618530273,
+          0.5235990881919861
+        ],
+        "pred_delta": [
+          0.25001558661460876,
+          0.03900995850563049,
+          0.14060525596141815
+        ],
+        "target_delta": [
+          -0.2998500168323517,
+          0.009485638700425625,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          3.1570146083831787,
+          -0.8812084794044495,
+          0.6642043590545654
+        ],
+        "target_global": [
+          2.6955792903900146,
+          -1.1817102432250977,
+          0.8726648688316345
+        ],
+        "oracle_pose": [
+          0.799992024898529,
+          -2.19760799407959,
+          3.1415960788726807
+        ],
+        "delta_xy_err": 0.5506576895713806,
+        "delta_theta_err_deg": 11.9439115524292,
+        "one_step_xy_err": 0.5506576895713806,
+        "one_step_theta_err_deg": 11.943906784057617,
+        "dist_to_oracle_before": 2.450650930404663,
+        "dist_to_oracle_after": 2.6997153759002686,
+        "dist_to_oracle_improvement": -0.24906444549560547
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          1.7599998712539673,
+          -3.0399999618530273,
+          0.5235990881919861
+        ],
+        "pred_delta": [
+          0.33378562331199646,
+          0.023583291098475456,
+          0.1634386032819748
+        ],
+        "target_delta": [
+          0.25152379274368286,
+          0.16351084411144257,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          2.0372748374938965,
+          -2.8526833057403564,
+          0.6870377063751221
+        ],
+        "target_global": [
+          1.8960703611373901,
+          -2.7726335525512695,
+          0.8726648688316345
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.16231675446033478,
+        "delta_theta_err_deg": 10.635655403137207,
+        "one_step_xy_err": 0.16231656074523926,
+        "one_step_theta_err_deg": 10.635652542114258,
+        "dist_to_oracle_before": 2.513404130935669,
+        "dist_to_oracle_after": 2.2266125679016113,
+        "dist_to_oracle_improvement": 0.2867915630340576
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep1_local_realtime.png",
+        "context_pose": [
+          3.9600000381469727,
+          -5.039999961853027,
+          1.0471973419189453
+        ],
+        "pred_delta": [
+          0.3310520350933075,
+          0.06660690903663635,
+          -0.07699061185121536
+        ],
+        "target_delta": [
+          0.21567003428936005,
+          0.20853403210639954,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          4.067842483520508,
+          -4.719997406005859,
+          0.9702067375183105
+        ],
+        "target_global": [
+          3.8872389793395996,
+          -4.74895715713501,
+          1.3962631225585938
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.18291066586971283,
+        "delta_theta_err_deg": 24.41123390197754,
+        "one_step_xy_err": 0.18291060626506805,
+        "one_step_theta_err_deg": 24.411231994628906,
+        "dist_to_oracle_before": 4.370491981506348,
+        "dist_to_oracle_after": 4.090260982513428,
+        "dist_to_oracle_improvement": 0.2802309989929199
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep2_local_realtime.png",
+        "context_pose": [
+          4.359938144683838,
+          -3.239960193634033,
+          0.5235134959220886
+        ],
+        "pred_delta": [
+          0.20182421803474426,
+          0.03932812809944153,
+          -0.349041610956192
+        ],
+        "target_delta": [
+          -0.004706267733126879,
+          0.2999630868434906,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          4.515070915222168,
+          -3.1050021648406982,
+          0.1744718849658966
+        ],
+        "target_global": [
+          4.205902576446533,
+          -2.9825243949890137,
+          0.8725793957710266
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.33254384994506836,
+        "delta_theta_err_deg": 39.99861145019531,
+        "one_step_xy_err": 0.3325445353984833,
+        "one_step_theta_err_deg": 39.99861145019531,
+        "dist_to_oracle_before": 2.8433828353881836,
+        "dist_to_oracle_after": 2.814513921737671,
+        "dist_to_oracle_improvement": 0.028868913650512695
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep3_local_realtime.png",
+        "context_pose": [
+          4.562160015106201,
+          -4.438152313232422,
+          1.570732831954956
+        ],
+        "pred_delta": [
+          0.34509751200675964,
+          0.01784440316259861,
+          -0.06377442926168442
+        ],
+        "target_delta": [
+          0.27286264300346375,
+          0.12468349933624268,
+          6.318092346191406e-05
+        ],
+        "pred_global": [
+          4.544337749481201,
+          -4.093053817749023,
+          1.5069583654403687
+        ],
+        "target_global": [
+          4.437493801116943,
+          -4.165281772613525,
+          1.570796012878418
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.12896692752838135,
+        "delta_theta_err_deg": 3.657625436782837,
+        "one_step_xy_err": 0.1289670765399933,
+        "one_step_theta_err_deg": 3.657627582550049,
+        "dist_to_oracle_before": 3.999866008758545,
+        "dist_to_oracle_after": 3.68076753616333,
+        "dist_to_oracle_improvement": 0.31909847259521484
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep4_local_realtime.png",
+        "context_pose": [
+          2.559999704360962,
+          -2.0399999618530273,
+          1.0471978187561035
+        ],
+        "pred_delta": [
+          0.33723774552345276,
+          -0.022709492594003677,
+          0.028949880972504616
+        ],
+        "target_delta": [
+          0.290224552154541,
+          0.07595863193273544,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          2.7482855319976807,
+          -1.7592980861663818,
+          1.0761476755142212
+        ],
+        "target_global": [
+          2.6393299102783203,
+          -1.7506788969039917,
+          1.396263599395752
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.10929611325263977,
+        "delta_theta_err_deg": 18.341291427612305,
+        "one_step_xy_err": 0.10929600894451141,
+        "one_step_theta_err_deg": 18.341289520263672,
+        "dist_to_oracle_before": 1.2857683897018433,
+        "dist_to_oracle_after": 0.9712209105491638,
+        "dist_to_oracle_improvement": 0.31454747915267944
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep5_local_realtime.png",
+        "context_pose": [
+          1.559999942779541,
+          -1.6400001049041748,
+          2.094395399093628
+        ],
+        "pred_delta": [
+          0.3017427921295166,
+          -0.1888047605752945,
+          -0.03306975215673447
+        ],
+        "target_delta": [
+          0.01089979987591505,
+          -0.29980191588401794,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          1.5726381540298462,
+          -1.284280776977539,
+          2.0613255500793457
+        ],
+        "target_global": [
+          1.8141860961914062,
+          -1.4806596040725708,
+          1.7453296184539795
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.3113037347793579,
+        "delta_theta_err_deg": 18.105239868164062,
+        "one_step_xy_err": 0.3113037943840027,
+        "one_step_theta_err_deg": 18.10523223876953,
+        "dist_to_oracle_before": 1.581518530845642,
+        "dist_to_oracle_after": 1.412946343421936,
+        "dist_to_oracle_improvement": 0.16857218742370605
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep6_local_realtime.png",
+        "context_pose": [
+          1.160019040107727,
+          -2.2388761043548584,
+          2.094261646270752
+        ],
+        "pred_delta": [
+          0.30233752727508545,
+          -0.16454587876796722,
+          -0.026855075731873512
+        ],
+        "target_delta": [
+          0.05001342296600342,
+          -0.29580169916152954,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          1.1513971090316772,
+          -1.8947700262069702,
+          2.06740665435791
+        ],
+        "target_global": [
+          1.391209602355957,
+          -2.0476932525634766,
+          1.7451958656311035
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.2844214141368866,
+        "delta_theta_err_deg": 18.461315155029297,
+        "one_step_xy_err": 0.2844214141368866,
+        "one_step_theta_err_deg": 18.46131706237793,
+        "dist_to_oracle_before": 2.257852554321289,
+        "dist_to_oracle_after": 2.063039779663086,
+        "dist_to_oracle_improvement": 0.19481277465820312
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep7_local_realtime.png",
+        "context_pose": [
+          2.9600000381469727,
+          -3.240000009536743,
+          -0.5235989093780518
+        ],
+        "pred_delta": [
+          0.29577016830444336,
+          0.07805495709180832,
+          0.3668060004711151
+        ],
+        "target_delta": [
+          -0.15634146332740784,
+          0.25604167580604553,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          3.25517201423645,
+          -3.3202874660491943,
+          -0.15679292380809784
+        ],
+        "target_global": [
+          2.952625036239624,
+          -2.9400906562805176,
+          -0.17453306913375854
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.48588496446609497,
+        "delta_theta_err_deg": 1.016436219215393,
+        "one_step_xy_err": 0.48588505387306213,
+        "one_step_theta_err_deg": 1.0164353847503662,
+        "dist_to_oracle_before": 2.440737724304199,
+        "dist_to_oracle_after": 2.5451908111572266,
+        "dist_to_oracle_improvement": -0.10445308685302734
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep8_local_realtime.png",
+        "context_pose": [
+          2.1600191593170166,
+          -2.4388768672943115,
+          2.094261646270752
+        ],
+        "pred_delta": [
+          0.3178752660751343,
+          -0.12382012605667114,
+          0.08405042439699173
+        ],
+        "target_delta": [
+          0.17509491741657257,
+          -0.24360167980194092,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          2.1083579063415527,
+          -2.1016716957092285,
+          2.178312063217163
+        ],
+        "target_global": [
+          2.283473491668701,
+          -2.1654558181762695,
+          1.7451958656311035
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.18637019395828247,
+        "delta_theta_err_deg": 24.815732955932617,
+        "one_step_xy_err": 0.18637028336524963,
+        "one_step_theta_err_deg": 24.81572914123535,
+        "dist_to_oracle_before": 1.7981905937194824,
+        "dist_to_oracle_after": 1.5234981775283813,
+        "dist_to_oracle_improvement": 0.2746924161911011
+      },
+      {
+        "scene": "layout8_style8",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout8_style8_seed1/ep9_local_realtime.png",
+        "context_pose": [
+          4.871493339538574,
+          -2.429640293121338,
+          -1.0362437963485718
+        ],
+        "pred_delta": [
+          0.14449356496334076,
+          0.04599456489086151,
+          0.25437965989112854
+        ],
+        "target_delta": [
+          -0.2822727560997009,
+          -0.10159769654273987,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          4.984684467315674,
+          -2.5305442810058594,
+          -0.7818641662597656
+        ],
+        "target_global": [
+          4.640263557434082,
+          -2.2385051250457764,
+          -0.6871779561042786
+        ],
+        "oracle_pose": [
+          2.9000000953674316,
+          -0.800000011920929,
+          1.570796012878418
+        ],
+        "delta_xy_err": 0.45156723260879517,
+        "delta_theta_err_deg": 5.425118446350098,
+        "one_step_xy_err": 0.4515668749809265,
+        "one_step_theta_err_deg": 5.4251203536987305,
+        "dist_to_oracle_before": 2.557833671569824,
+        "dist_to_oracle_after": 2.709371328353882,
+        "dist_to_oracle_improvement": -0.15153765678405762
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep0_local_realtime.png",
+        "context_pose": [
+          1.3599998950958252,
+          -1.8899999856948853,
+          -1.5707964897155762
+        ],
+        "pred_delta": [
+          0.3624371588230133,
+          0.07445698231458664,
+          -0.019236700609326363
+        ],
+        "target_delta": [
+          0.26655691862106323,
+          0.13764965534210205,
+          -9.280839731218293e-05
+        ],
+        "pred_global": [
+          1.4344568252563477,
+          -2.252437114715576,
+          -1.5900331735610962
+        ],
+        "target_global": [
+          1.4976495504379272,
+          -2.1565568447113037,
+          -1.5708893537521362
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.11483176797628403,
+        "delta_theta_err_deg": 1.096864104270935,
+        "one_step_xy_err": 0.1148318201303482,
+        "one_step_theta_err_deg": 1.0968599319458008,
+        "dist_to_oracle_before": 0.6867070198059082,
+        "dist_to_oracle_after": 0.3453478217124939,
+        "dist_to_oracle_improvement": 0.3413591980934143
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep1_local_realtime.png",
+        "context_pose": [
+          2.3600001335144043,
+          -1.290000081062317,
+          -2.6179935932159424
+        ],
+        "pred_delta": [
+          0.36234530806541443,
+          0.03355710953474045,
+          -0.13958874344825745
+        ],
+        "target_delta": [
+          0.25851207971572876,
+          0.1522219032049179,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          2.062978506088257,
+          -1.5002341270446777,
+          -2.757582426071167
+        ],
+        "target_global": [
+          2.212233304977417,
+          -1.551084280014038,
+          -2.268927812576294
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.15767902135849,
+        "delta_theta_err_deg": 27.99784278869629,
+        "one_step_xy_err": 0.1576792150735855,
+        "one_step_theta_err_deg": 27.997844696044922,
+        "dist_to_oracle_before": 1.390534520149231,
+        "dist_to_oracle_after": 1.072522521018982,
+        "dist_to_oracle_improvement": 0.318011999130249
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep2_local_realtime.png",
+        "context_pose": [
+          3.1600215435028076,
+          -2.091054916381836,
+          -2.617751359939575
+        ],
+        "pred_delta": [
+          0.34588903188705444,
+          -0.07032940536737442,
+          0.09271598607301712
+        ],
+        "target_delta": [
+          0.290298193693161,
+          -0.07567671686410904,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          2.8253355026245117,
+          -2.2031736373901367,
+          -2.5250353813171387
+        ],
+        "target_global": [
+          2.8707969188690186,
+          -2.170736074447632,
+          -2.2686855792999268
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.055847425013780594,
+        "delta_theta_err_deg": 14.687764167785645,
+        "one_step_xy_err": 0.05584743246436119,
+        "one_step_theta_err_deg": 14.687762260437012,
+        "dist_to_oracle_before": 1.5402613878250122,
+        "dist_to_oracle_after": 1.1879725456237793,
+        "dist_to_oracle_improvement": 0.3522888422012329
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep3_local_realtime.png",
+        "context_pose": [
+          1.761093258857727,
+          -2.433119058609009,
+          -2.155229091644287
+        ],
+        "pred_delta": [
+          0.27608340978622437,
+          0.03813710808753967,
+          0.08414193987846375
+        ],
+        "target_delta": [
+          0.10336374491453171,
+          -0.03474919870495796,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.640578031539917,
+          -2.6844208240509033,
+          -2.071087121963501
+        ],
+        "target_global": [
+          1.675083041191101,
+          -2.500154972076416,
+          -1.8061633110046387
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.18746864795684814,
+        "delta_theta_err_deg": 15.1790189743042,
+        "one_step_xy_err": 0.18746866285800934,
+        "one_step_theta_err_deg": 15.1790132522583,
+        "dist_to_oracle_before": 0.10904847830533981,
+        "dist_to_oracle_after": 0.18746866285800934,
+        "dist_to_oracle_improvement": -0.07842018455266953
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep4_local_realtime.png",
+        "context_pose": [
+          2.1600000858306885,
+          -1.2899999618530273,
+          -2.0943949222564697
+        ],
+        "pred_delta": [
+          0.3572095036506653,
+          0.012971324846148491,
+          0.2618037462234497
+        ],
+        "target_delta": [
+          0.29695993661880493,
+          0.04260050132870674,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          1.992628812789917,
+          -1.6058381795883179,
+          -1.8325910568237305
+        ],
+        "target_global": [
+          2.0484132766723633,
+          -1.5684750080108643,
+          -1.7453291416168213
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.06714088469743729,
+        "delta_theta_err_deg": 4.999749660491943,
+        "one_step_xy_err": 0.06714098900556564,
+        "one_step_theta_err_deg": 4.999739170074463,
+        "dist_to_oracle_before": 1.3036946058273315,
+        "dist_to_oracle_after": 0.9490194320678711,
+        "dist_to_oracle_improvement": 0.35467517375946045
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep5_local_realtime.png",
+        "context_pose": [
+          3.1600000858306885,
+          -2.4900002479553223,
+          1.0471973419189453
+        ],
+        "pred_delta": [
+          0.02439357340335846,
+          0.09034755080938339,
+          -0.004108970984816551
+        ],
+        "target_delta": [
+          -0.15177321434020996,
+          0.2587757706642151,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          3.0939536094665527,
+          -2.4237008094787598,
+          1.0430883169174194
+        ],
+        "target_global": [
+          2.8600070476531982,
+          -2.492051839828491,
+          0.6981315016746521
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.24372689425945282,
+        "delta_theta_err_deg": 19.764572143554688,
+        "one_step_xy_err": 0.24372701346874237,
+        "one_step_theta_err_deg": 19.764570236206055,
+        "dist_to_oracle_before": 1.4849518537521362,
+        "dist_to_oracle_after": 1.4209288358688354,
+        "dist_to_oracle_improvement": 0.06402301788330078
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep6_local_realtime.png",
+        "context_pose": [
+          3.1599998474121094,
+          -1.8900001049041748,
+          -1.835303180541814e-07
+        ],
+        "pred_delta": [
+          0.12797439098358154,
+          -0.015960924327373505,
+          -0.13885904848575592
+        ],
+        "target_delta": [
+          -0.2774876654148102,
+          -0.1140202209353447,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          3.2879743576049805,
+          -1.905961036682129,
+          -0.13885921239852905
+        ],
+        "target_global": [
+          2.882512092590332,
+          -2.0040202140808105,
+          -0.34906601905822754
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.41715118288993835,
+        "delta_theta_err_deg": 12.043961524963379,
+        "one_step_xy_err": 0.4171513617038727,
+        "one_step_theta_err_deg": 12.043962478637695,
+        "dist_to_oracle_before": 1.6053868532180786,
+        "dist_to_oracle_after": 1.7188615798950195,
+        "dist_to_oracle_improvement": -0.11347472667694092
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep7_local_realtime.png",
+        "context_pose": [
+          2.559999942779541,
+          -1.2900002002716064,
+          0.5235984921455383
+        ],
+        "pred_delta": [
+          0.07815078645944595,
+          -0.050015464425086975,
+          -0.2385728806257248
+        ],
+        "target_delta": [
+          -0.2744368612766266,
+          -0.12117927521467209,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          2.6526882648468018,
+          -1.2942395210266113,
+          0.28502559661865234
+        ],
+        "target_global": [
+          2.382920265197754,
+          -1.5321629047393799,
+          0.1745326668024063
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.359697550535202,
+        "delta_theta_err_deg": 6.330780029296875,
+        "one_step_xy_err": 0.35969752073287964,
+        "one_step_theta_err_deg": 6.330778121948242,
+        "dist_to_oracle_before": 1.4991838932037354,
+        "dist_to_oracle_after": 1.5523993968963623,
+        "dist_to_oracle_improvement": -0.05321550369262695
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep8_local_realtime.png",
+        "context_pose": [
+          3.359999895095825,
+          -1.4900001287460327,
+          0.5235985517501831
+        ],
+        "pred_delta": [
+          0.08095425367355347,
+          0.03026525117456913,
+          -0.12457890063524246
+        ],
+        "target_delta": [
+          -0.29995930194854736,
+          -0.004941919818520546,
+          -0.3490658402442932
+        ],
+        "pred_global": [
+          3.414975643157959,
+          -1.4233125448226929,
+          0.39901965856552124
+        ],
+        "target_global": [
+          3.10269832611084,
+          -1.6442595720291138,
+          0.1745327115058899
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.3825371563434601,
+        "delta_theta_err_deg": 12.862154006958008,
+        "one_step_xy_err": 0.38253718614578247,
+        "one_step_theta_err_deg": 12.862154006958008,
+        "dist_to_oracle_before": 1.9645248651504517,
+        "dist_to_oracle_after": 2.046170949935913,
+        "dist_to_oracle_improvement": -0.08164608478546143
+      },
+      {
+        "scene": "layout9_style9",
+        "local_path": "/data/yjliu/robot/NWMM/runs/fixed_default_pose_teacher_5scene_10ep_seed1/CloseSingleDoor/n2m_fixed_pose/bc_xfmr/layout9_style9_seed1/ep9_local_realtime.png",
+        "context_pose": [
+          3.760000228881836,
+          -1.8900001049041748,
+          -2.6179935932159424
+        ],
+        "pred_delta": [
+          0.3401336073875427,
+          0.010085532441735268,
+          0.34791475534439087
+        ],
+        "target_delta": [
+          0.29147985577583313,
+          -0.07098940759897232,
+          0.3490658402442932
+        ],
+        "pred_global": [
+          3.4704787731170654,
+          -2.068801164627075,
+          -2.2700788974761963
+        ],
+        "target_global": [
+          3.472076416015625,
+          -1.9742615222930908,
+          -2.268927812576294
+        ],
+        "oracle_pose": [
+          1.675083041191101,
+          -2.500154972076416,
+          4.712296009063721
+        ],
+        "delta_xy_err": 0.09455333650112152,
+        "delta_theta_err_deg": 0.06595230102539062,
+        "one_step_xy_err": 0.094553142786026,
+        "one_step_theta_err_deg": 0.06595230102539062,
+        "dist_to_oracle_before": 2.1723647117614746,
+        "dist_to_oracle_after": 1.8464864492416382,
+        "dist_to_oracle_improvement": 0.3258782625198364
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "dataset": {
+    "path": "data/gam_delta_pose/libero_spatial_task2_onboard_nearzero_1p9k",
+    "train": 1700,
+    "validation": 100,
+    "test": 100,
+    "original_train": 800,
+    "near_15cm_15deg_train": 400,
+    "micro_5cm_5deg_train": 300,
+    "exact_default_zero_delta_train": 200
+  },
+  "checkpoint": "checkpoints/gam_delta_pose/libero_spatial_task2_robotview_nearzero_grid4_1p9k.pt",
+  "exact_default_prediction": {
+    "translation_mean_m": 0.005521506071090698,
+    "translation_median_m": 0.005525406915694475,
+    "yaw_abs_mean_deg": 0.94375575
+  },
+  "test_100": {
+    "one_refine": {
+      "xy_mean_m": 0.05281102015636861,
+      "yaw_mean_deg": 2.9344966707630373,
+      "within_5cm_10deg": 0.58,
+      "within_10cm_20deg": 0.88
+    },
+    "two_refines": {
+      "xy_mean_m": 0.008571029075828846,
+      "xy_median_m": 0.0067841054406017065,
+      "yaw_mean_deg": 0.8918017070957457,
+      "yaw_median_deg": 0.7969355867430981,
+      "within_5cm_10deg": 0.99,
+      "within_10cm_20deg": 1.0
+    },
+    "xy_improved_on_second_refine": 98,
+    "strict_failure_sample_indices": [905],
+    "contact_at_first_endpoint_sample_indices": [544]
+  },
+  "validation_100": {
+    "two_refines": {
+      "xy_mean_m": 0.010300562346965308,
+      "yaw_mean_deg": 1.3625888952965979,
+      "within_5cm_10deg": 0.99,
+      "within_10cm_20deg": 0.99
+    }
+  },
+  "recommended_refine_steps": 2,
+  "second_step_gate_required": false
+}

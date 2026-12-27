@@ -1,0 +1,26 @@
+{
+  "scratch_log_root": "runs/generalization_scratch_5scene_2ep",
+  "pretrained_log_root": "runs/generalization_scratch_5scene_2ep",
+  "scratch": [
+    {
+      "layout": 1,
+      "style": 1,
+      "seed": 1,
+      "episodes": 2,
+      "successes": 2,
+      "success_rate": 1.0,
+      "run_dir": "runs/generalization_scratch_5scene_2ep/CloseSingleDoor/world_mobi_v3wm_realtime/bc_xfmr/layout1_style1_seed1"
+    }
+  ],
+  "pretrained": [
+    {
+      "layout": 1,
+      "style": 1,
+      "seed": 1,
+      "episodes": 2,
+      "successes": 2,
+      "success_rate": 1.0,
+      "run_dir": "runs/generalization_scratch_5scene_2ep/CloseSingleDoor/world_mobi_v3wm_realtime/bc_xfmr/layout1_style1_seed1"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "task": "CloseSingleDoor",
+  "policy": "bc_xfmr",
+  "layout_id": 8,
+  "elapsed_sec": 283.75890254974365,
+  "n_trials": 5,
+  "sr_s1_alone": 0.0,
+  "sr_3d_dist_map": 0.0,
+  "sr_3d_arm_adapt": 0.0,
+  "trials": [
+    {
+      "layout_id": 8,
+      "regime": "zero",
+      "arrival_idx": 0,
+      "init_err_cm": 0.0,
+      "sr_s1_alone": 0,
+      "sr_3d_dist_map": 0,
+      "sr_3d_arm_adapt": 0,
+      "ms_poe": 0.855115694925189,
+      "ms_arm": 0.8778273370116949,
+      "min_dist_poe_cm": 1.001771661191117,
+      "min_dist_arm_cm": 0.8057401634479436
+    },
+    {
+      "layout_id": 8,
+      "regime": "small",
+      "arrival_idx": 0,
+      "init_err_cm": 21.213203435596427,
+      "sr_s1_alone": 0,
+      "sr_3d_dist_map": 0,
+      "sr_3d_arm_adapt": 0,
+      "ms_poe": 0.8510499801486731,
+      "ms_arm": 0.8956798762083054,
+      "min_dist_poe_cm": 2.066357821286858,
+      "min_dist_arm_cm": 3.8651171587037645
+    },
+    {
+      "layout_id": 8,
+      "regime": "small",
+      "arrival_idx": 1,
+      "init_err_cm": 22.360679774997898,
+      "sr_s1_alone": 0,
+      "sr_3d_dist_map": 0,
+      "sr_3d_arm_adapt": 0,
+      "ms_poe": 0.8442483972758055,
+      "ms_arm": 0.8905421327799559,
+      "min_dist_poe_cm": 2.6980989486950313,
+      "min_dist_arm_cm": 1.8032162665472622
+    },
+    {
+      "layout_id": 8,
+      "regime": "large",
+      "arrival_idx": 0,
+      "init_err_cm": 57.008771254956905,
+      "sr_s1_alone": 0,
+      "sr_3d_dist_map": 0,
+      "sr_3d_arm_adapt": 0,
+      "ms_poe": 0.8193936161696911,
+      "ms_arm": 0.8848113343119621,
+      "min_dist_poe_cm": 6.045908756268444,
+      "min_dist_arm_cm": 4.933669097414946
+    },
+    {
+      "layout_id": 8,
+      "regime": "large",
+      "arrival_idx": 1,
+      "init_err_cm": 55.90169943749474,
+      "sr_s1_alone": 0,
+      "sr_3d_dist_map": 0,
+      "sr_3d_arm_adapt": 0,
+      "ms_poe": 0.8389073833823204,
+      "ms_arm": 0.8755055908113718,
+      "min_dist_poe_cm": 0.7371813720007458,
+      "min_dist_arm_cm": 0.7374224107470315
+    }
+  ]
+}

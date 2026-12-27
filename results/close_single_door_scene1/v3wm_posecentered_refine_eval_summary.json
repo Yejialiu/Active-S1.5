@@ -1,0 +1,30 @@
+{
+  "num_episodes": 10,
+  "successes": 10,
+  "success_rate": 1.0,
+  "coarse_pose_mean": [
+    0.87124804854393,
+    -1.0892539024353027,
+    1.6449788451194762
+  ],
+  "coarse_pose_std": [
+    0.0051302715578185,
+    0.005888587291545024,
+    0.015795136283919722
+  ],
+  "refined_pose_mean": [
+    0.8752407670021057,
+    -1.0952715039253236,
+    1.6725934624671936
+  ],
+  "refined_pose_std": [
+    0.002118969771990265,
+    0.0021244944627157774,
+    0.009451627978872787
+  ],
+  "pre_nav_points_mean": 7016.6,
+  "post_nav_points_mean": 13090.8,
+  "elapsed_sec": 669.41,
+  "checkpoint": "NWMM/checkpoints/close_single_door_scene1/pose_jepa_world_model_posecentered.pt",
+  "log_dir": "NWMM/runs/logs_world_mobi_v3wm_posecentered_refine/CloseSingleDoor/world_mobi_v3wm_realtime/bc_xfmr/layout1_style1_seed1"
+}

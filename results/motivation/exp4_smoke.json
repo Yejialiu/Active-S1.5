@@ -1,0 +1,81 @@
+{
+  "task": "CloseSingleDoor",
+  "policy": "bc_xfmr",
+  "elapsed_sec": 140.04433226585388,
+  "overall": {
+    "n": 2,
+    "direct_sr": 0.0,
+    "bestview_sr": 0.0,
+    "s15_singleview_sr": 0.0,
+    "s15_full_sr": 0.0,
+    "mean_plan_ms": 586.365227936767,
+    "mean_vox_gain_pct": 10.799324181853102,
+    "mean_final_err_cm_full": 39.681268560513004,
+    "mean_final_err_cm_bv": 39.681268560513004
+  },
+  "by_regime": {
+    "medium": {
+      "n": 2,
+      "direct_sr": 0.0,
+      "bestview_sr": 0.0,
+      "s15_singleview_sr": 0.0,
+      "s15_full_sr": 0.0,
+      "mean_plan_ms": 586.365227936767,
+      "mean_vox_gain_pct": 10.799324181853102,
+      "mean_final_err_cm_full": 39.681268560513004,
+      "mean_final_err_cm_bv": 39.681268560513004
+    }
+  },
+  "trials": [
+    {
+      "task": "CloseSingleDoor",
+      "policy": "bc_xfmr",
+      "layout_id": 1,
+      "regime": "medium",
+      "arrival_idx": 0,
+      "init_err_m": 0.3905124837953327,
+      "init_err_deg": 25.0,
+      "sv_target_voxels": 1242,
+      "as_target_voxels": 1474,
+      "sv_obstacle_voxels": 7543,
+      "as_obstacle_voxels": 10203,
+      "as_multiview_frac": 0.641112618724559,
+      "scan_travel_m": 0.2735904575537045,
+      "plan_ms_sv": 476.7500041052699,
+      "plan_ms_full": 597.3721048794687,
+      "n_candidates_eval": 24,
+      "direct_success": 0,
+      "bestview_success": 0,
+      "s15_singleview_success": 0,
+      "s15_full_success": 0,
+      "bv_final_err_m": 0.3905124837953327,
+      "sv_final_err_m": 0.3905124837953327,
+      "full_final_err_m": 0.3905124837953327
+    },
+    {
+      "task": "CloseSingleDoor",
+      "policy": "bc_xfmr",
+      "layout_id": 1,
+      "regime": "medium",
+      "arrival_idx": 1,
+      "init_err_m": 0.40311288741492746,
+      "init_err_deg": 25.0,
+      "sv_target_voxels": 1199,
+      "as_target_voxels": 1234,
+      "sv_obstacle_voxels": 7418,
+      "as_obstacle_voxels": 9010,
+      "as_multiview_frac": 0.5016207455429498,
+      "scan_travel_m": 0.0,
+      "plan_ms_sv": 506.73935911618173,
+      "plan_ms_full": 575.3583509940654,
+      "n_candidates_eval": 27,
+      "direct_success": 0,
+      "bestview_success": 0,
+      "s15_singleview_success": 0,
+      "s15_full_success": 0,
+      "bv_final_err_m": 0.40311288741492746,
+      "sv_final_err_m": 0.45,
+      "full_final_err_m": 0.40311288741492746
+    }
+  ]
+}

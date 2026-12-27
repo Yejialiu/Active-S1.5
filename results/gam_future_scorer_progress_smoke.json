@@ -1,0 +1,45 @@
+{
+  "sample_index": 0,
+  "candidate_deltas": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.28448405861854553,
+      0.3713425099849701,
+      1.4150136709213257
+    ],
+    [
+      0.21336305141448975,
+      0.278506875038147,
+      1.0612602233886719
+    ],
+    [
+      0.14224202930927277,
+      0.18567125499248505,
+      0.7075068354606628
+    ]
+  ],
+  "scores": [
+    -182.93934631347656,
+    -224.81341552734375,
+    -215.13491821289062,
+    -204.41748046875
+  ],
+  "best_index": 0,
+  "load_info": {
+    "student_missing": [],
+    "student_unexpected": [],
+    "future_missing": [],
+    "future_unexpected": [
+      "lang_pos",
+      "lang_type_embed",
+      "lang_proj.weight",
+      "lang_proj.bias"
+    ],
+    "checkpoint_has_future_predictor": true
+  },
+  "score_source": "gam_student_da3_future_predictor_action_conditioned_latent_rollout"
+}

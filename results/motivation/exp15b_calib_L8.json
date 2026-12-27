@@ -1,0 +1,73 @@
+{
+  "layout_id": 8,
+  "n_trials": 4,
+  "sr_rua_plus_s15": 0.0,
+  "sr_ours_full_bidir": 0.0,
+  "sr_zero_s2": 0.0,
+  "trials": [
+    {
+      "layout_id": 8,
+      "regime": "small",
+      "arrival_idx": 0,
+      "init_err_cm": 21.213203435596427,
+      "close_fov_fb": 1,
+      "cerr_bidir_cm": 42.79310692155922,
+      "err_bidir_cm": 33.868578653573564,
+      "sr_rua_plus_s15": 0,
+      "sr_ours_full_bidir": 0,
+      "cerr_zeros2_cm": 86.2590574954306,
+      "err_zeros2_cm": 36.025576865208784,
+      "sr_zero_s2": 0,
+      "plan_ms": 147.09326578304172,
+      "s1_coupling_ms": 0.32524192705750465
+    },
+    {
+      "layout_id": 8,
+      "regime": "small",
+      "arrival_idx": 1,
+      "init_err_cm": 22.360679774997898,
+      "close_fov_fb": 1,
+      "cerr_bidir_cm": 38.931028755993594,
+      "err_bidir_cm": 33.84318782283255,
+      "sr_rua_plus_s15": 0,
+      "sr_ours_full_bidir": 0,
+      "cerr_zeros2_cm": 80.15609770940699,
+      "err_zeros2_cm": 36.95859847647687,
+      "sr_zero_s2": 0,
+      "plan_ms": 35.35240516066551,
+      "s1_coupling_ms": 0.34757157787680626
+    },
+    {
+      "layout_id": 8,
+      "regime": "large",
+      "arrival_idx": 0,
+      "init_err_cm": 57.008771254956905,
+      "close_fov_fb": 0,
+      "cerr_bidir_cm": 40.48533685175415,
+      "err_bidir_cm": 19.04311031510149,
+      "sr_rua_plus_s15": 0,
+      "sr_ours_full_bidir": 0,
+      "cerr_zeros2_cm": 123.28208570692667,
+      "err_zeros2_cm": 37.06945038140134,
+      "sr_zero_s2": 0,
+      "plan_ms": 27.438129298388958,
+      "s1_coupling_ms": 0.3443971164524555
+    },
+    {
+      "layout_id": 8,
+      "regime": "large",
+      "arrival_idx": 1,
+      "init_err_cm": 55.90169943749474,
+      "close_fov_fb": 1,
+      "cerr_bidir_cm": 72.05686231199638,
+      "err_bidir_cm": 31.493309045736073,
+      "sr_rua_plus_s15": 0,
+      "sr_ours_full_bidir": 0,
+      "cerr_zeros2_cm": 92.91292967074068,
+      "err_zeros2_cm": 33.86296244025971,
+      "sr_zero_s2": 0,
+      "plan_ms": 26.601647026836872,
+      "s1_coupling_ms": 0.31794852763414383
+    }
+  ]
+}

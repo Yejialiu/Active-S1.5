@@ -1,0 +1,51 @@
+{
+  "exp10": {
+    "n": 29,
+    "sr_direct": 0.0,
+    "sr_geom_only": 0.0,
+    "sr_coupled_s15": 34.48275862068966,
+    "err_init_cm": 39.27321263375405,
+    "err_geom_cm": 37.26082185777736,
+    "err_coupled_cm": 10.324212887784885,
+    "voxel_build_ms": 119.41969014126165,
+    "plan_ms": 21.91686055398193,
+    "replan_ms": 20.42480945137554,
+    "peak_vram_mb": 1947.737890625
+  },
+  "exp11": {
+    "n": 28,
+    "sr_cloud_direct": 0.0,
+    "sr_cloud_offline": 0.0,
+    "sr_offline_fallback": 21.428571428571427,
+    "sr_local_edge_full": 25.0,
+    "err_fb_cm": 15.764848673037928,
+    "err_loc_cm": 18.076229787161378,
+    "coll_free_fb": 100.0,
+    "coll_free_loc": 100.0,
+    "vlm_ms_1view": 2745.591849437915,
+    "plan_ms": 25.10072018152901,
+    "regimes": {
+      "small": {
+        "cloud_direct": 0.0,
+        "offline_fb": 0.0,
+        "local_edge": 0.0,
+        "err_fb": 21.545271335597114,
+        "err_loc": 33.26691518461149
+      },
+      "medium": {
+        "cloud_direct": 0.0,
+        "offline_fb": 50.0,
+        "local_edge": 37.5,
+        "err_fb": 11.672257870165167,
+        "err_loc": 8.38373559920792
+      },
+      "large": {
+        "cloud_direct": 0.0,
+        "offline_fb": 20.0,
+        "local_edge": 40.0,
+        "err_fb": 13.25849865277695,
+        "err_loc": 10.639539740074037
+      }
+    }
+  }
+}

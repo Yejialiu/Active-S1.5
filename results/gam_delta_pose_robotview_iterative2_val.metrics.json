@@ -1,0 +1,40 @@
+{
+  "task_name": "pick up the black bowl from table center and place it on the plate",
+  "split": "val",
+  "cameras": [
+    "robot0_robotview"
+  ],
+  "steps": {
+    "0": {
+      "refine_steps": 0,
+      "num_samples": 100,
+      "xy_mean_m": 0.3527610272727907,
+      "xy_median_m": 0.40172670781612396,
+      "yaw_mean_deg": 45.087092463939044,
+      "yaw_median_deg": 44.35856794199943,
+      "within_5cm_10deg": 0.0,
+      "within_10cm_20deg": 0.02
+    },
+    "1": {
+      "refine_steps": 1,
+      "num_samples": 100,
+      "xy_mean_m": 0.04449079934041947,
+      "xy_median_m": 0.027988427318632603,
+      "yaw_mean_deg": 2.7974578918244517,
+      "yaw_median_deg": 2.1067931938315896,
+      "within_5cm_10deg": 0.72,
+      "within_10cm_20deg": 0.92
+    },
+    "2": {
+      "refine_steps": 2,
+      "num_samples": 100,
+      "xy_mean_m": 0.04573897695634514,
+      "xy_median_m": 0.04341535270214081,
+      "yaw_mean_deg": 2.8289000979747994,
+      "yaw_median_deg": 2.7469160682459517,
+      "within_5cm_10deg": 0.66,
+      "within_10cm_20deg": 0.98
+    }
+  },
+  "collision_free_all_steps": 0.99
+}

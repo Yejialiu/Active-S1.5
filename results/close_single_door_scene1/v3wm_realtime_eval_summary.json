@@ -1,0 +1,297 @@
+{
+  "method": "world_mobi_v3wm_realtime_wm_only",
+  "log_dir": "mobipi/logs_world_mobi_v3wm_realtime/CloseSingleDoor/world_mobi_v3wm_realtime/bc_xfmr/layout1_style1_seed1",
+  "num_episodes": 10,
+  "successes": 10,
+  "success_rate": 1.0,
+  "pred_pose_mean": [
+    0.8781392335891723,
+    -1.08778235912323,
+    1.6507974982261657
+  ],
+  "pred_pose_std": [
+    0.0011488846882656003,
+    0.001333975043663664,
+    0.001999676229843685
+  ],
+  "nav_error_abs_mean": [
+    0.0003628855128203101,
+    0.0003663136345687379,
+    0.0003563642501831055
+  ],
+  "num_local_points_mean": 7016.6,
+  "num_candidates_total_mean": 32.0,
+  "wm_selection_distance_mean": 0.016828328743577002,
+  "episodes": [
+    {
+      "episode": 0,
+      "success": true,
+      "pred_pose": [
+        0.8787634968757629,
+        -1.0884761810302734,
+        1.6517268419265747
+      ],
+      "nav_pose": [
+        0.8791961963538916,
+        -1.0877446385813914,
+        1.6521332263946533
+      ],
+      "nav_error": [
+        0.00043269947812862863,
+        0.0007315424488820721,
+        0.0004063844680786133
+      ],
+      "num_local_points": 7725,
+      "num_candidates_total": 32,
+      "wm_selected_index": 18,
+      "wm_selection_distance": 0.016794564202427864,
+      "wm_select": "medoid",
+      "selected_log_prob": null,
+      "selected_proxy_score": null,
+      "selected_final_score": null
+    },
+    {
+      "episode": 1,
+      "success": true,
+      "pred_pose": [
+        0.8765062093734741,
+        -1.0858941078186035,
+        1.6479145288467407
+      ],
+      "nav_pose": [
+        0.8763512971580621,
+        -1.085509859799526,
+        1.6476575136184692
+      ],
+      "nav_error": [
+        0.0001549122154119731,
+        0.0003842480190774378,
+        0.0002567768096923828
+      ],
+      "num_local_points": 1782,
+      "num_candidates_total": 32,
+      "wm_selected_index": 18,
+      "wm_selection_distance": 0.016765901818871498,
+      "wm_select": "medoid",
+      "selected_log_prob": null,
+      "selected_proxy_score": null,
+      "selected_final_score": null
+    },
+    {
+      "episode": 2,
+      "success": true,
+      "pred_pose": [
+        0.8783868551254272,
+        -1.0881083011627197,
+        1.6512434482574463
+      ],
+      "nav_pose": [
+        0.8783551994093385,
+        -1.0877297538968511,
+        1.6513351202011108
+      ],
+      "nav_error": [
+        3.1655716088763164e-05,
+        0.00037854726586861176,
+        9.179115295410156e-05
+      ],
+      "num_local_points": 5042,
+      "num_candidates_total": 32,
+      "wm_selected_index": 18,
+      "wm_selection_distance": 0.016796432435512543,
+      "wm_select": "medoid",
+      "selected_log_prob": null,
+      "selected_proxy_score": null,
+      "selected_final_score": null
+    },
+    {
+      "episode": 3,
+      "success": true,
+      "pred_pose": [
+        0.878777265548706,
+        -1.0885124206542969,
+        1.6519840955734253
+      ],
+      "nav_pose": [
+        0.8792501214184252,
+        -1.0883799802201493,
+        1.652445912361145
+      ],
+      "nav_error": [
+        0.0004728558697191243,
+        0.0001324404341476182,
+        0.00046193599700927734
+      ],
+      "num_local_points": 11652,
+      "num_candidates_total": 32,
+      "wm_selected_index": 18,
+      "wm_selection_distance": 0.016877828165888786,
+      "wm_select": "medoid",
+      "selected_log_prob": null,
+      "selected_proxy_score": null,
+      "selected_final_score": null
+    },
+    {
+      "episode": 4,
+      "success": true,
+      "pred_pose": [
+        0.8792456984519958,
+        -1.0891013145446777,
+        1.6528851985931396
+      ],
+      "nav_pose": [
+        0.8798999797463511,
+        -1.08911648151693,
+        1.652096152305603
+      ],
+      "nav_error": [
+        0.0006542812943552967,
+        1.516697225234509e-05,
+        0.0007889270782470703
+      ],
+      "num_local_points": 12033,
+      "num_candidates_total": 32,
+      "wm_selected_index": 18,
+      "wm_selection_distance": 0.016899364069104195,
+      "wm_select": "medoid",
+      "selected_log_prob": null,
+      "selected_proxy_score": null,
+      "selected_final_score": null
+    },
+    {
+      "episode": 5,
+      "success": true,
+      "pred_pose": [
+        0.8768616318702698,
+        -1.0861685276031494,
+        1.6484428644180298
+      ],
+      "nav_pose": [
+        0.8767212194082237,
+        -1.0860629014886156,
+        1.6482369899749756
+      ],
+      "nav_error": [
+        0.00014041246204610225,
+        0.00010562611453379667,
+        0.00020587444305419922
+      ],
+      "num_local_points": 1396,
+      "num_candidates_total": 32,
+      "wm_selected_index": 18,
+      "wm_selection_distance": 0.016867196187376976,
+      "wm_select": "medoid",
+      "selected_log_prob": null,
+      "selected_proxy_score": null,
+      "selected_final_score": null
+    },
+    {
+      "episode": 6,
+      "success": true,
+      "pred_pose": [
+        0.8771268725395203,
+        -1.0865156650543213,
+        1.6489094495773315
+      ],
+      "nav_pose": [
+        0.8767801221878289,
+        -1.0857908990470388,
+        1.648482084274292
+      ],
+      "nav_error": [
+        0.000346750351691405,
+        0.0007247660072824402,
+        0.0004271268844604492
+      ],
+      "num_local_points": 1360,
+      "num_candidates_total": 32,
+      "wm_selected_index": 18,
+      "wm_selection_distance": 0.01685197837650776,
+      "wm_select": "medoid",
+      "selected_log_prob": null,
+      "selected_proxy_score": null,
+      "selected_final_score": null
+    },
+    {
+      "episode": 7,
+      "success": true,
+      "pred_pose": [
+        0.8767737746238708,
+        -1.0863924026489258,
+        1.6487095355987549
+      ],
+      "nav_pose": [
+        0.8776087456454829,
+        -1.0868575309833155,
+        1.649272084236145
+      ],
+      "nav_error": [
+        0.0008349710216120076,
+        0.00046512833438971946,
+        0.0005624294281005859
+      ],
+      "num_local_points": 12997,
+      "num_candidates_total": 32,
+      "wm_selected_index": 18,
+      "wm_selection_distance": 0.01676994375884533,
+      "wm_select": "medoid",
+      "selected_log_prob": null,
+      "selected_proxy_score": null,
+      "selected_final_score": null
+    },
+    {
+      "episode": 8,
+      "success": true,
+      "pred_pose": [
+        0.8790518045425415,
+        -1.088850736618042,
+        1.6523857116699219
+      ],
+      "nav_pose": [
+        0.8787002489081396,
+        -1.0888408709505588,
+        1.6520898342132568
+      ],
+      "nav_error": [
+        0.0003515556344019233,
+        9.865667483177631e-06,
+        0.00029587745666503906
+      ],
+      "num_local_points": 6074,
+      "num_candidates_total": 32,
+      "wm_selected_index": 18,
+      "wm_selection_distance": 0.01682657189667225,
+      "wm_select": "medoid",
+      "selected_log_prob": null,
+      "selected_proxy_score": null,
+      "selected_final_score": null
+    },
+    {
+      "episode": 9,
+      "success": true,
+      "pred_pose": [
+        0.879898726940155,
+        -1.08980393409729,
+        1.653773307800293
+      ],
+      "nav_pose": [
+        0.8801074880249029,
+        -1.0890881290155199,
+        1.6538399457931519
+      ],
+      "nav_error": [
+        0.00020876108474787713,
+        0.00071580508177016,
+        6.651878356933594e-05
+      ],
+      "num_local_points": 10105,
+      "num_candidates_total": 32,
+      "wm_selected_index": 18,
+      "wm_selection_distance": 0.016833506524562836,
+      "wm_select": "medoid",
+      "selected_log_prob": null,
+      "selected_proxy_score": null,
+      "selected_final_score": null
+    }
+  ]
+}

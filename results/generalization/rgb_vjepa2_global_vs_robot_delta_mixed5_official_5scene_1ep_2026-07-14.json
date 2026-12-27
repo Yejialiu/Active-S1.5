@@ -1,0 +1,98 @@
+{
+  "scratch_log_root": "/data/yjliu/robot/NWMM/runs/generalization_rgb_vjepa2_official_5scene_1ep_medoid",
+  "pretrained_log_root": "/data/yjliu/robot/NWMM/runs/generalization_rgb_vjepa2_robot_delta_mixed5_official_5scene_1ep_medoid",
+  "scratch": [
+    {
+      "layout": 1,
+      "style": 1,
+      "seed": 1,
+      "episodes": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "run_dir": "/data/yjliu/robot/NWMM/runs/generalization_rgb_vjepa2_official_5scene_1ep_medoid/CloseSingleDoor/world_mobi_v3wm_realtime/bc_xfmr/layout1_style1_seed1"
+    },
+    {
+      "layout": 4,
+      "style": 4,
+      "seed": 1,
+      "episodes": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "run_dir": "/data/yjliu/robot/NWMM/runs/generalization_rgb_vjepa2_official_5scene_1ep_medoid/CloseSingleDoor/world_mobi_v3wm_realtime/bc_xfmr/layout4_style4_seed1"
+    },
+    {
+      "layout": 7,
+      "style": 7,
+      "seed": 1,
+      "episodes": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "run_dir": "/data/yjliu/robot/NWMM/runs/generalization_rgb_vjepa2_official_5scene_1ep_medoid/CloseSingleDoor/world_mobi_v3wm_realtime/bc_xfmr/layout7_style7_seed1"
+    },
+    {
+      "layout": 8,
+      "style": 8,
+      "seed": 1,
+      "episodes": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "run_dir": "/data/yjliu/robot/NWMM/runs/generalization_rgb_vjepa2_official_5scene_1ep_medoid/CloseSingleDoor/world_mobi_v3wm_realtime/bc_xfmr/layout8_style8_seed1"
+    },
+    {
+      "layout": 9,
+      "style": 9,
+      "seed": 1,
+      "episodes": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "run_dir": "/data/yjliu/robot/NWMM/runs/generalization_rgb_vjepa2_official_5scene_1ep_medoid/CloseSingleDoor/world_mobi_v3wm_realtime/bc_xfmr/layout9_style9_seed1"
+    }
+  ],
+  "pretrained": [
+    {
+      "layout": 1,
+      "style": 1,
+      "seed": 1,
+      "episodes": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "run_dir": "/data/yjliu/robot/NWMM/runs/generalization_rgb_vjepa2_robot_delta_mixed5_official_5scene_1ep_medoid/CloseSingleDoor/world_mobi_v3wm_realtime/bc_xfmr/layout1_style1_seed1"
+    },
+    {
+      "layout": 4,
+      "style": 4,
+      "seed": 1,
+      "episodes": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "run_dir": "/data/yjliu/robot/NWMM/runs/generalization_rgb_vjepa2_robot_delta_mixed5_official_5scene_1ep_medoid/CloseSingleDoor/world_mobi_v3wm_realtime/bc_xfmr/layout4_style4_seed1"
+    },
+    {
+      "layout": 7,
+      "style": 7,
+      "seed": 1,
+      "episodes": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "run_dir": "/data/yjliu/robot/NWMM/runs/generalization_rgb_vjepa2_robot_delta_mixed5_official_5scene_1ep_medoid/CloseSingleDoor/world_mobi_v3wm_realtime/bc_xfmr/layout7_style7_seed1"
+    },
+    {
+      "layout": 8,
+      "style": 8,
+      "seed": 1,
+      "episodes": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "run_dir": "/data/yjliu/robot/NWMM/runs/generalization_rgb_vjepa2_robot_delta_mixed5_official_5scene_1ep_medoid/CloseSingleDoor/world_mobi_v3wm_realtime/bc_xfmr/layout8_style8_seed1"
+    },
+    {
+      "layout": 9,
+      "style": 9,
+      "seed": 1,
+      "episodes": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "run_dir": "/data/yjliu/robot/NWMM/runs/generalization_rgb_vjepa2_robot_delta_mixed5_official_5scene_1ep_medoid/CloseSingleDoor/world_mobi_v3wm_realtime/bc_xfmr/layout9_style9_seed1"
+    }
+  ]
+}

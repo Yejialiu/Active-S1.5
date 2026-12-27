@@ -1,0 +1,81 @@
+{
+  "task": "CloseSingleDoor",
+  "policy": "bc_xfmr",
+  "layout_id": 8,
+  "n_trials": 5,
+  "sr_zero_s2": 0.4,
+  "mean_err_cm": 24.06202780543665,
+  "mean_cerr_cm": 40.79936505077861,
+  "trials": [
+    {
+      "layout_id": 8,
+      "regime": "small",
+      "arrival_idx": 0,
+      "init_err_cm": 21.213203435596427,
+      "sr_zero_s2": 0,
+      "final_err_cm": 24.82659772216378,
+      "cerr_cm": 42.167819483582505,
+      "coll_free": 1,
+      "sal_ms": 2030.6211756542325,
+      "plan_ms": 41.70871106907725,
+      "s1_coupling_ms": 0.2973203342407942,
+      "n_target_voxels": 723
+    },
+    {
+      "layout_id": 8,
+      "regime": "small",
+      "arrival_idx": 1,
+      "init_err_cm": 22.360679774997898,
+      "sr_zero_s2": 0,
+      "final_err_cm": 36.98205645701778,
+      "cerr_cm": 38.77015604817706,
+      "coll_free": 1,
+      "sal_ms": 163.73299015685916,
+      "plan_ms": 30.011627357453108,
+      "s1_coupling_ms": 0.32068484649062157,
+      "n_target_voxels": 560
+    },
+    {
+      "layout_id": 8,
+      "regime": "medium",
+      "arrival_idx": 0,
+      "init_err_cm": 39.05124837953327,
+      "sr_zero_s2": 1,
+      "final_err_cm": 8.358381352678892,
+      "cerr_cm": 40.31128874149275,
+      "coll_free": 1,
+      "sal_ms": 171.2449872866273,
+      "plan_ms": 31.598012894392014,
+      "s1_coupling_ms": 0.32153257491941356,
+      "n_target_voxels": 395
+    },
+    {
+      "layout_id": 8,
+      "regime": "large",
+      "arrival_idx": 0,
+      "init_err_cm": 57.008771254956905,
+      "sr_zero_s2": 1,
+      "final_err_cm": 18.842052912065732,
+      "cerr_cm": 46.67038675648622,
+      "coll_free": 1,
+      "sal_ms": 170.36864859983325,
+      "plan_ms": 27.62713609263301,
+      "s1_coupling_ms": 0.3261866053393067,
+      "n_target_voxels": 1434
+    },
+    {
+      "layout_id": 8,
+      "regime": "large",
+      "arrival_idx": 1,
+      "init_err_cm": 55.90169943749474,
+      "sr_zero_s2": 0,
+      "final_err_cm": 31.301050583257062,
+      "cerr_cm": 36.07717422415454,
+      "coll_free": 1,
+      "sal_ms": 171.0140216164291,
+      "plan_ms": 29.02910439297557,
+      "s1_coupling_ms": 0.34215088188648224,
+      "n_target_voxels": 1789
+    }
+  ]
+}

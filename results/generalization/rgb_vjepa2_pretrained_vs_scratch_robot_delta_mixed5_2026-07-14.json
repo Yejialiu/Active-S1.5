@@ -1,0 +1,52 @@
+{
+  "date": "2026-07-14",
+  "task": "CloseSingleDoor",
+  "scene_ids": [1, 4, 7, 8, 9],
+  "num_episodes_per_scene": 1,
+  "target_frame": "robot_delta",
+  "wm_select": "medoid",
+  "training_data": "runs/generalization_rgb_vjepa2_official_5scene_1ep_medoid",
+  "models": {
+    "scratch_rgb_robot_delta_mixed5_e5": {
+      "checkpoint": "/data/yjliu/robot/NWMM/checkpoints/close_single_door_scene1/scratch_rgb_image_pose_world_model_robot_delta_mixed5_e5.pt",
+      "log_root": "/data/yjliu/robot/NWMM/runs/generalization_rgb_scratch_robot_delta_mixed5_official_5scene_1ep_medoid",
+      "training_metrics": {
+        "loss": 0.6818274449789896,
+        "pose_loss": 0.5849840207723901,
+        "latent_loss": 1.7446886762976646,
+        "diversity_loss": 0.12011236700927838
+      },
+      "successes": 1,
+      "episodes": 5,
+      "success_rate": 0.2,
+      "per_scene": [
+        {"scene": "layout1_style1_seed1", "success": 1.0, "selected_pose": [0.539, -0.793, 1.835], "context_pose": [0.560, -3.441, 1.047]},
+        {"scene": "layout4_style4_seed1", "success": 0.0, "selected_pose": [1.385, -2.839, 1.543], "context_pose": [1.360, -4.840, 1.047]},
+        {"scene": "layout7_style7_seed1", "success": 0.0, "selected_pose": [0.206, -1.820, 2.138], "context_pose": [1.360, -3.840, 1.571]},
+        {"scene": "layout8_style8_seed1", "success": 0.0, "selected_pose": [2.601, -1.675, 0.936], "context_pose": [1.760, -3.040, 0.524]},
+        {"scene": "layout9_style9_seed1", "success": 0.0, "selected_pose": [2.129, -3.316, -1.153], "context_pose": [1.360, -1.890, -1.571]}
+      ]
+    },
+    "vjepa2_ac_droid_robot_delta_mixed5_e5": {
+      "checkpoint": "/data/yjliu/robot/NWMM/checkpoints/close_single_door_scene1/vjepa2_ac_droid_image_pose_world_model_robot_delta_mixed5_e5.pt",
+      "log_root": "/data/yjliu/robot/NWMM/runs/generalization_rgb_vjepa2_robot_delta_mixed5_official_5scene_1ep_medoid",
+      "training_metrics": {
+        "loss": 0.3990276540396735,
+        "pose_loss": 0.3499978499952704,
+        "latent_loss": 0.6993078195489943,
+        "diversity_loss": 0.1758051681565121
+      },
+      "successes": 0,
+      "episodes": 5,
+      "success_rate": 0.0,
+      "per_scene": [
+        {"scene": "layout1_style1_seed1", "success": 0.0, "selected_pose": [0.809, -1.381, 1.439], "context_pose": [0.560, -3.441, 1.047]},
+        {"scene": "layout4_style4_seed1", "success": 0.0, "selected_pose": [1.189, -1.061, 1.249], "context_pose": [1.360, -4.840, 1.047]},
+        {"scene": "layout7_style7_seed1", "success": 0.0, "selected_pose": [0.748, -1.245, 2.245], "context_pose": [1.360, -3.840, 1.571]},
+        {"scene": "layout8_style8_seed1", "success": 0.0, "selected_pose": [0.777, -1.360, 1.495], "context_pose": [1.760, -3.040, 0.524]},
+        {"scene": "layout9_style9_seed1", "success": 0.0, "selected_pose": [0.957, -1.358, 1.315], "context_pose": [1.360, -1.890, -1.571]}
+      ]
+    }
+  },
+  "conclusion": "Under the current 5 single-point RGB paired logs, V-JEPA2 pretrained RGB features reduce training loss but do not improve simulator generalization accuracy over a scratch RGB encoder."
+}

@@ -1,0 +1,267 @@
+{
+  "task_id": 9,
+  "task_name": "pick up the black bowl on the wooden cabinet and place it on the plate",
+  "episodes": [
+    {
+      "task_id": 9,
+      "task_name": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "regime": "small",
+      "trial": 0,
+      "init_idx": 0,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.7725416421890259,
+        -0.16304554045200348,
+        0.3302365243434906
+      ],
+      "s15_pose": [
+        -0.6759608387947083,
+        -0.027933480218052864,
+        0.034238219261169434
+      ],
+      "xy_err_init_cm": 19.81147825717926,
+      "yaw_err_init_deg": 18.92115908595128,
+      "xy_err_final_cm": 3.2171834260225296,
+      "yaw_err_final_deg": 1.9617054617085323,
+      "n_refine_steps": 1,
+      "refine_ms": 1385.76042605564,
+      "stop_reason": "gate"
+    },
+    {
+      "task_id": 9,
+      "task_name": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "regime": "small",
+      "trial": 1,
+      "init_idx": 1,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.8278281688690186,
+        -0.016415417194366455,
+        0.2706008553504944
+      ],
+      "s15_pose": [
+        -0.6672512292861938,
+        -0.011773915961384773,
+        -0.027714595198631287
+      ],
+      "xy_err_init_cm": 16.86290353536606,
+      "yaw_err_init_deg": 15.504286944213408,
+      "xy_err_final_cm": 1.3827690854668617,
+      "yaw_err_final_deg": 1.587929335795108,
+      "n_refine_steps": 2,
+      "refine_ms": 175.05418905057013,
+      "stop_reason": "gate"
+    },
+    {
+      "task_id": 9,
+      "task_name": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "regime": "small",
+      "trial": 2,
+      "init_idx": 2,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.7001470327377319,
+        -0.1653416007757187,
+        -0.0575883723795414
+      ],
+      "s15_pose": [
+        -0.6605750918388367,
+        -0.05761062353849411,
+        -0.032218482345342636
+      ],
+      "xy_err_init_cm": 17.01458990573883,
+      "yaw_err_init_deg": 3.2995706863754837,
+      "xy_err_final_cm": 5.761349201202393,
+      "yaw_err_final_deg": 1.845983060704887,
+      "n_refine_steps": 3,
+      "refine_ms": 349.0573321469128,
+      "stop_reason": "collision_blocked"
+    },
+    {
+      "task_id": 9,
+      "task_name": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "regime": "medium",
+      "trial": 0,
+      "init_idx": 0,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.9664973616600037,
+        0.10236400365829468,
+        -0.176277756690979
+      ],
+      "s15_pose": [
+        -0.6760068535804749,
+        -0.005040803458541632,
+        0.002493828535079956
+      ],
+      "xy_err_init_cm": 32.31393098831177,
+      "yaw_err_init_deg": 10.099971480427104,
+      "xy_err_final_cm": 1.6781782731413841,
+      "yaw_err_final_deg": 0.14288584988937425,
+      "n_refine_steps": 1,
+      "refine_ms": 109.60083198733628,
+      "stop_reason": "gate"
+    },
+    {
+      "task_id": 9,
+      "task_name": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "regime": "medium",
+      "trial": 1,
+      "init_idx": 1,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.8308189511299133,
+        -0.23753251135349274,
+        0.48520851135253906
+      ],
+      "s15_pose": [
+        -0.6648410558700562,
+        -0.013033123686909676,
+        -0.04052601754665375
+      ],
+      "xy_err_init_cm": 29.25761342048645,
+      "yaw_err_init_deg": 27.80039988432598,
+      "xy_err_final_cm": 1.3903160579502583,
+      "yaw_err_final_deg": 2.3219697658963785,
+      "n_refine_steps": 2,
+      "refine_ms": 176.10910604707897,
+      "stop_reason": "gate"
+    },
+    {
+      "task_id": 9,
+      "task_name": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "regime": "medium",
+      "trial": 2,
+      "init_idx": 2,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.9608831405639648,
+        0.07933793216943741,
+        -0.6911961436271667
+      ],
+      "s15_pose": [
+        -0.6605165004730225,
+        -0.021986117586493492,
+        -0.03539501130580902
+      ],
+      "xy_err_init_cm": 31.11673891544342,
+      "yaw_err_init_deg": 39.60262184555493,
+      "xy_err_final_cm": 2.199218235909939,
+      "yaw_err_final_deg": 2.02798476364069,
+      "n_refine_steps": 3,
+      "refine_ms": 308.9228190947324,
+      "stop_reason": "gate"
+    },
+    {
+      "task_id": 9,
+      "task_name": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "regime": "large",
+      "trial": 0,
+      "init_idx": 0,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.7566889524459839,
+        -0.4750206470489502,
+        1.5263692140579224
+      ],
+      "s15_pose": [
+        -0.6727209687232971,
+        -0.024224787950515747,
+        0.0038907378911972046
+      ],
+      "xy_err_init_cm": 48.47611486911774,
+      "yaw_err_init_deg": 87.45451394421947,
+      "xy_err_final_cm": 2.736170031130314,
+      "yaw_err_final_deg": 0.22292286035722989,
+      "n_refine_steps": 2,
+      "refine_ms": 161.49166808463633,
+      "stop_reason": "gate"
+    },
+    {
+      "task_id": 9,
+      "task_name": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "regime": "large",
+      "trial": 1,
+      "init_idx": 1,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.6685094237327576,
+        -0.32641488313674927,
+        -0.4666122794151306
+      ],
+      "s15_pose": [
+        -0.6600247621536255,
+        -0.0030295047909021378,
+        -0.07142780721187592
+      ],
+      "xy_err_init_cm": 32.65257775783539,
+      "yaw_err_init_deg": 26.734914279466086,
+      "xy_err_final_cm": 0.30296058394014835,
+      "yaw_err_final_deg": 4.092511893114594,
+      "n_refine_steps": 4,
+      "refine_ms": 294.07417797483504,
+      "stop_reason": "gate"
+    },
+    {
+      "task_id": 9,
+      "task_name": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "regime": "large",
+      "trial": 2,
+      "init_idx": 2,
+      "default_pose": [
+        -0.6600000262260437,
+        0.0,
+        0.0
+      ],
+      "s2_pose": [
+        -0.942240297794342,
+        -0.35469958186149597,
+        0.6370601058006287
+      ],
+      "s15_pose": [
+        -0.6631318926811218,
+        -0.014899976551532745,
+        0.015707917511463165
+      ],
+      "xy_err_init_cm": 45.32895088195801,
+      "yaw_err_init_deg": 36.50085535853372,
+      "xy_err_final_cm": 1.5225566923618317,
+      "yaw_err_final_deg": 0.8999973783464783,
+      "n_refine_steps": 2,
+      "refine_ms": 179.0881510823965,
+      "stop_reason": "gate"
+    }
+  ]
+}

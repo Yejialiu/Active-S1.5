@@ -1,0 +1,10 @@
+# Large artifacts / datasets / vendored runtimes
+checkpoints/
+runs/
+data/
+vendor/
+
+# Python / test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/

@@ -1,0 +1,463 @@
+{
+  "date": "2026-07-14",
+  "task": "CloseSingleDoor",
+  "scene_ids": [
+    1,
+    4,
+    7,
+    8,
+    9
+  ],
+  "seed": 1,
+  "episodes_per_scene": 1,
+  "bo_logs": {
+    "root": "/data/yjliu/robot/NWMM/runs/rich_rgb_bo_5scene_1ep_b25_i25_cuda126_fixedpaths",
+    "num_init_samples": 25,
+    "bo_num_samples": 25,
+    "total_candidates_per_scene": 50,
+    "success": "2/5",
+    "scenes": {
+      "layout1_style1_seed1": {
+        "score_range": [
+          -3.0,
+          0.1805475950241089
+        ],
+        "best_pose": [
+          2.657,
+          -0.81,
+          1.699
+        ],
+        "success": 0
+      },
+      "layout4_style4_seed1": {
+        "score_range": [
+          -3.0,
+          0.18644791841506958
+        ],
+        "best_pose": [
+          2.399,
+          -3.999,
+          -0.008
+        ],
+        "success": 0
+      },
+      "layout7_style7_seed1": {
+        "score_range": [
+          -3.0,
+          0.4295693337917328
+        ],
+        "best_pose": [
+          0.817,
+          -2.227,
+          3.042
+        ],
+        "success": 1
+      },
+      "layout8_style8_seed1": {
+        "score_range": [
+          -3.0,
+          0.1492728590965271
+        ],
+        "best_pose": [
+          3.418,
+          -2.524,
+          0.049
+        ],
+        "success": 0
+      },
+      "layout9_style9_seed1": {
+        "score_range": [
+          -3.0,
+          -2.0
+        ],
+        "best_pose": [
+          3.277,
+          -2.65,
+          -0.023
+        ],
+        "success": 1
+      }
+    }
+  },
+  "training": {
+    "target_frame": "robot_delta",
+    "input_modality": "image",
+    "top_k": 20,
+    "num_candidates": 64,
+    "diversity_loss_weight": 0.08,
+    "epochs": 3,
+    "repeat": 8,
+    "batch_size": 1,
+    "scratch_checkpoint": "/data/yjliu/robot/NWMM/checkpoints/close_single_door_scene1/scratch_rgb_robot_delta_rich_bo_b25_i25_mixed5_e3_r8.pt",
+    "vjepa2_checkpoint": "/data/yjliu/robot/NWMM/checkpoints/close_single_door_scene1/vjepa2_ac_droid_rgb_robot_delta_rich_bo_b25_i25_mixed5_e3_r8.pt",
+    "loss": {
+      "scratch": {
+        "epoch0": 1.40048,
+        "epoch2": 0.88691,
+        "epoch2_pose_loss": 0.71855
+      },
+      "vjepa2_ac_droid": {
+        "epoch0": 1.14789,
+        "epoch2": 0.75157,
+        "epoch2_pose_loss": 0.61651
+      }
+    }
+  },
+  "eval": {
+    "settings": {
+      "world_mobi_variant": "v3wm",
+      "wm_select": "medoid",
+      "num_episodes": 1
+    },
+    "scratch": {
+      "root": "/data/yjliu/robot/NWMM/runs/eval_scratch_rgb_robot_delta_rich_bo_b25_i25_mixed5_e3_r8",
+      "success": "0/5",
+      "poses": {
+        "layout1": [
+          0.988,
+          -2.557,
+          1.14
+        ],
+        "layout4": [
+          1.697,
+          -4.18,
+          1.117
+        ],
+        "layout7": [
+          1.299,
+          -2.916,
+          1.657
+        ],
+        "layout8": [
+          2.36,
+          -2.652,
+          0.59
+        ],
+        "layout9": [
+          1.399,
+          -2.649,
+          -1.499
+        ]
+      }
+    },
+    "vjepa2_ac_droid": {
+      "root": "/data/yjliu/robot/NWMM/runs/eval_vjepa2_ac_droid_rgb_robot_delta_rich_bo_b25_i25_mixed5_e3_r8",
+      "success": "0/5",
+      "poses": {
+        "layout1": [
+          0.984,
+          -2.213,
+          0.969
+        ],
+        "layout4": [
+          1.687,
+          -3.924,
+          0.966
+        ],
+        "layout7": [
+          1.164,
+          -2.826,
+          1.507
+        ],
+        "layout8": [
+          2.578,
+          -2.319,
+          0.433
+        ],
+        "layout9": [
+          1.58,
+          -3.004,
+          -1.654
+        ]
+      }
+    }
+  },
+  "conclusion": "vjepa2_ac_droid with score-weighted first-candidate training improves over the earlier medoid setup: 1/5 simulator success versus 0/5. nav_or_score fixes the layout9 pose label, but rollout-labeled fixed-pose tests show current layout9 BO candidates are not reliable positives; future accuracy needs repeated rollout-labeled teacher data.",
+  "follow_up_score_weighted_first_candidate": {
+    "checkpoint": "/data/yjliu/robot/NWMM/checkpoints/close_single_door_scene1/vjepa2_ac_droid_rgb_robot_delta_rich_bo_scorewt_first_b25_i25_mixed5_e10_r16.pt",
+    "training": {
+      "score_weight_temperature": 0.05,
+      "theta_weight": 0.75,
+      "best_pose_loss_weight": 0.5,
+      "first_pose_loss_weight": 2.0,
+      "diversity_loss_weight": 0.02,
+      "epochs": 10,
+      "repeat": 16,
+      "freeze_pretrained_image_encoder": true,
+      "loss": {
+        "epoch0": {
+          "total": 4.77297,
+          "pose": 1.22496,
+          "best_pose": 0.63789,
+          "first_pose": 1.53241
+        },
+        "epoch9": {
+          "total": 1.02781,
+          "pose": 0.48019,
+          "best_pose": 0.17301,
+          "first_pose": 0.19467
+        }
+      }
+    },
+    "offline_first_candidate_pose_errors": {
+      "layout1": {
+        "xy": 0.062,
+        "heading": 0.145
+      },
+      "layout4": {
+        "xy": 0.121,
+        "heading": 0.073
+      },
+      "layout7": {
+        "xy": 0.043,
+        "heading": 0.08
+      },
+      "layout8": {
+        "xy": 0.097,
+        "heading": 0.063
+      },
+      "layout9": {
+        "xy": 2.752,
+        "heading": 2.731
+      }
+    },
+    "eval": {
+      "root": "/data/yjliu/robot/NWMM/runs/eval_vjepa2_ac_droid_rgb_robot_delta_rich_bo_scorewt_first_b25_i25_mixed5_e10_r16",
+      "world_mobi_wm_select": "first",
+      "success": "1/5",
+      "poses": {
+        "layout1": [
+          2.743,
+          -0.784,
+          1.603
+        ],
+        "layout4": [
+          2.334,
+          -4.078,
+          -0.053
+        ],
+        "layout7": [
+          0.835,
+          -2.222,
+          2.997
+        ],
+        "layout8": [
+          3.357,
+          -2.489,
+          0.027
+        ],
+        "layout9": [
+          0.546,
+          -2.455,
+          -2.734
+        ]
+      },
+      "success_by_scene": {
+        "layout1": 0,
+        "layout4": 0,
+        "layout7": 1,
+        "layout8": 0,
+        "layout9": 0
+      }
+    },
+    "conclusion": "Score-weighted first-candidate training improved simulator success from 0/5 to 1/5 and reproduced BO teacher poses for 4/5 scenes; layout9 remains the main model failure."
+  },
+  "follow_up_nav_or_score_teacher": {
+    "checkpoint": "/data/yjliu/robot/NWMM/checkpoints/close_single_door_scene1/vjepa2_ac_droid_rgb_robot_delta_rich_bo_navfirst_b25_i25_mixed5_e10_r16.pt",
+    "code_change": {
+      "teacher_pose_source": "nav_or_score",
+      "rule": "Use base_vec_history[-1] as target0 when final navigation error is small; otherwise fall back to score-top target."
+    },
+    "training": {
+      "score_weight_temperature": 0.05,
+      "theta_weight": 0.75,
+      "best_pose_loss_weight": 0.5,
+      "first_pose_loss_weight": 2.0,
+      "diversity_loss_weight": 0.02,
+      "epochs": 10,
+      "repeat": 16,
+      "freeze_pretrained_image_encoder": true,
+      "loss": {
+        "epoch0": {
+          "total": 4.9721,
+          "pose": 1.12151,
+          "best_pose": 0.77935,
+          "first_pose": 1.64991
+        },
+        "epoch9": {
+          "total": 0.96026,
+          "pose": 0.31528,
+          "best_pose": 0.15245,
+          "first_pose": 0.24549
+        }
+      }
+    },
+    "offline_first_candidate_pose_errors": {
+      "layout1": {
+        "xy": 0.243,
+        "heading": 0.079
+      },
+      "layout4": {
+        "xy": 0.157,
+        "heading": 0.11
+      },
+      "layout7": {
+        "xy": 0.031,
+        "heading": 0.087
+      },
+      "layout8": {
+        "xy": 0.344,
+        "heading": 0.239
+      },
+      "layout9": {
+        "xy": 0.058,
+        "heading": 0.025
+      }
+    },
+    "eval": {
+      "root": "/data/yjliu/robot/NWMM/runs/eval_vjepa2_ac_droid_rgb_robot_delta_rich_bo_navfirst_b25_i25_mixed5_e10_r16",
+      "world_mobi_wm_select": "first",
+      "success": "1/5",
+      "poses": {
+        "layout1": [
+          2.476,
+          -0.843,
+          1.829
+        ],
+        "layout4": [
+          2.277,
+          -3.891,
+          0.144
+        ],
+        "layout7": [
+          0.914,
+          -2.341,
+          3.004
+        ],
+        "layout8": [
+          3.118,
+          -2.431,
+          0.319
+        ],
+        "layout9": [
+          3.251,
+          -2.367,
+          -0.434
+        ]
+      },
+      "success_by_scene": {
+        "layout1": 0,
+        "layout4": 0,
+        "layout7": 1,
+        "layout8": 0,
+        "layout9": 0
+      }
+    },
+    "conclusion": "nav_or_score fixed the layout9 teacher-label bug and reproduced the intended layout9 pose, but simulator success stayed at 1/5; remaining gains require multiple rollout-labeled teacher attempts per scene."
+  },
+  "follow_up_fixed_pose_layout9_robustness": {
+    "pose": [
+      3.251,
+      -2.367,
+      -0.434
+    ],
+    "run_root": "/data/yjliu/robot/NWMM/runs/fixed_pose_layout9_navfirst_pose_3ep",
+    "success": "0/3",
+    "episodes": {
+      "ep0": {
+        "success": 0,
+        "final_nav_error": [
+          1.454,
+          0.001,
+          0.002
+        ]
+      },
+      "ep1": {
+        "success": 0,
+        "final_nav_error": [
+          0.0,
+          0.001,
+          0.0
+        ]
+      },
+      "ep2": {
+        "success": 0,
+        "final_nav_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "conclusion": "The navfirst layout9 pose failed 0/3 fixed-pose trials, including two with near-zero navigation error. The remaining layout9 bottleneck is policy/teacher-label reliability, not RGB WM pose regression."
+  },
+  "helper_scripts": {
+    "export_fixed_pose_candidates": "/data/yjliu/robot/NWMM/scripts/export_fixed_pose_candidates.py",
+    "layout9_history_top5_repeat2": "/data/yjliu/robot/NWMM/runs/fixed_pose_candidates/layout9_history_top5_repeat2.json",
+    "layout9_score_top5_repeat2": "/data/yjliu/robot/NWMM/runs/fixed_pose_candidates/layout9_score_top5_repeat2.json"
+  },
+  "follow_up_rollout_labeled_layout9_history_top5": {
+    "pose_file": "/data/yjliu/robot/NWMM/runs/fixed_pose_candidates/layout9_history_top5_repeat2.json",
+    "run_root": "/data/yjliu/robot/NWMM/runs/fixed_pose_label_layout9_history_top5_repeat2",
+    "label_summary": "/data/yjliu/robot/NWMM/runs/fixed_pose_label_layout9_history_top5_repeat2/layout9_history_top5_repeat2_labels.json",
+    "overall_success": "0/10",
+    "candidates": [
+      {
+        "candidate_index": 0,
+        "pose": [
+          3.221911,
+          -2.386435,
+          -0.462029
+        ],
+        "bo_score": -3.0,
+        "success": "0/2",
+        "nav_success_trials": "1/2"
+      },
+      {
+        "candidate_index": 1,
+        "pose": [
+          1.037736,
+          -1.165109,
+          -2.762167
+        ],
+        "bo_score": -3.0,
+        "success": "0/2",
+        "nav_success_trials": "2/2"
+      },
+      {
+        "candidate_index": 2,
+        "pose": [
+          3.277098,
+          -2.649663,
+          -0.022918
+        ],
+        "bo_score": -2.0,
+        "success": "0/2",
+        "nav_success_trials": "2/2"
+      },
+      {
+        "candidate_index": 3,
+        "pose": [
+          1.471261,
+          -1.328427,
+          -0.338855
+        ],
+        "bo_score": -3.0,
+        "success": "0/2",
+        "nav_success_trials": "2/2"
+      },
+      {
+        "candidate_index": 4,
+        "pose": [
+          1.40772,
+          -1.666371,
+          -0.414862
+        ],
+        "bo_score": -3.0,
+        "success": "0/2",
+        "nav_success_trials": "2/2"
+      }
+    ],
+    "conclusion": "The first five layout9 BO-history candidates all failed repeated fixed-pose rollout labels, so layout9 current BO log should be treated as negative or ambiguous rather than a positive teacher target."
+  }
+}
