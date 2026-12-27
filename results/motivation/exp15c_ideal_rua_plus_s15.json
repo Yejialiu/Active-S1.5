@@ -1,0 +1,362 @@
+{
+  "elapsed_sec": 639.8,
+  "close_single_door_5kitchens": {
+    "n_trials": 29,
+    "sr_ideal_rua_plus_s15": 0.06896551724137931,
+    "sr_ideal_rua_at_0cm": 0.0,
+    "mean_final_err_cm": 10.753103448275864,
+    "mean_dmin_cm": 2.683448275862069,
+    "fail_breakdown": {
+      "articulated_contact_slip_or_jam": 27,
+      "success": 2
+    },
+    "per_layout": [
+      {
+        "task": "CloseSingleDoor",
+        "layout_id": 1,
+        "n_trials": 6,
+        "sr_ideal_rua_plus_s15": 0.0,
+        "sr_ideal_rua_at_0cm": 0,
+        "dmin_at_0cm_cm": 1.86,
+        "fail_at_0cm": "articulated_contact_slip_or_jam",
+        "trials": [
+          {
+            "regime": "small",
+            "arrival_idx": 0,
+            "final_err_cm": 21.17,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 3.5,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "small",
+            "arrival_idx": 1,
+            "final_err_cm": 12.14,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 6.2,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "medium",
+            "arrival_idx": 0,
+            "final_err_cm": 8.36,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 6.38,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "medium",
+            "arrival_idx": 1,
+            "final_err_cm": 8.31,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 6.11,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "large",
+            "arrival_idx": 0,
+            "final_err_cm": 8.57,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 6.56,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "large",
+            "arrival_idx": 1,
+            "final_err_cm": 8.48,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 6.32,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          }
+        ]
+      },
+      {
+        "task": "CloseSingleDoor",
+        "layout_id": 4,
+        "n_trials": 6,
+        "sr_ideal_rua_plus_s15": 0.0,
+        "sr_ideal_rua_at_0cm": 0,
+        "dmin_at_0cm_cm": 2.64,
+        "fail_at_0cm": "articulated_contact_slip_or_jam",
+        "trials": [
+          {
+            "regime": "small",
+            "arrival_idx": 0,
+            "final_err_cm": 12.62,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 1.54,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "small",
+            "arrival_idx": 1,
+            "final_err_cm": 14.67,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 1.68,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "medium",
+            "arrival_idx": 0,
+            "final_err_cm": 18.46,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 2.06,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "medium",
+            "arrival_idx": 1,
+            "final_err_cm": 18.45,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 2.1,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "large",
+            "arrival_idx": 0,
+            "final_err_cm": 18.63,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 1.88,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "large",
+            "arrival_idx": 1,
+            "final_err_cm": 18.58,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 1.97,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          }
+        ]
+      },
+      {
+        "task": "CloseSingleDoor",
+        "layout_id": 7,
+        "n_trials": 6,
+        "sr_ideal_rua_plus_s15": 0.0,
+        "sr_ideal_rua_at_0cm": 0,
+        "dmin_at_0cm_cm": 2.34,
+        "fail_at_0cm": "articulated_contact_slip_or_jam",
+        "trials": [
+          {
+            "regime": "small",
+            "arrival_idx": 0,
+            "final_err_cm": 8.39,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 0.7,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "small",
+            "arrival_idx": 1,
+            "final_err_cm": 8.19,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 1.19,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "medium",
+            "arrival_idx": 0,
+            "final_err_cm": 8.56,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 0.79,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "medium",
+            "arrival_idx": 1,
+            "final_err_cm": 8.51,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 0.8,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "large",
+            "arrival_idx": 0,
+            "final_err_cm": 8.71,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 0.43,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "large",
+            "arrival_idx": 1,
+            "final_err_cm": 8.64,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 0.21,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          }
+        ]
+      },
+      {
+        "task": "CloseSingleDoor",
+        "layout_id": 8,
+        "n_trials": 5,
+        "sr_ideal_rua_plus_s15": 0.4,
+        "sr_ideal_rua_at_0cm": 0,
+        "dmin_at_0cm_cm": 0.76,
+        "fail_at_0cm": "articulated_contact_slip_or_jam",
+        "trials": [
+          {
+            "regime": "small",
+            "arrival_idx": 0,
+            "final_err_cm": 8.39,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 0.73,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "small",
+            "arrival_idx": 1,
+            "final_err_cm": 8.19,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 0.66,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "medium",
+            "arrival_idx": 0,
+            "final_err_cm": 8.57,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 1.09,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "large",
+            "arrival_idx": 0,
+            "final_err_cm": 8.79,
+            "sr_ideal_rua_plus_s15": 1,
+            "dmin_cm": 0.61,
+            "fail_mode": "success"
+          },
+          {
+            "regime": "large",
+            "arrival_idx": 1,
+            "final_err_cm": 8.7,
+            "sr_ideal_rua_plus_s15": 1,
+            "dmin_cm": 0.8,
+            "fail_mode": "success"
+          }
+        ]
+      },
+      {
+        "task": "CloseSingleDoor",
+        "layout_id": 9,
+        "n_trials": 6,
+        "sr_ideal_rua_plus_s15": 0.0,
+        "sr_ideal_rua_at_0cm": 0,
+        "dmin_at_0cm_cm": 1.75,
+        "fail_at_0cm": "articulated_contact_slip_or_jam",
+        "trials": [
+          {
+            "regime": "small",
+            "arrival_idx": 0,
+            "final_err_cm": 7.91,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 4.25,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "small",
+            "arrival_idx": 1,
+            "final_err_cm": 7.97,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 4.59,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "medium",
+            "arrival_idx": 0,
+            "final_err_cm": 8.36,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 3.82,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "medium",
+            "arrival_idx": 1,
+            "final_err_cm": 8.31,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 3.94,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "large",
+            "arrival_idx": 0,
+            "final_err_cm": 8.57,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 4.62,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          },
+          {
+            "regime": "large",
+            "arrival_idx": 1,
+            "final_err_cm": 8.64,
+            "sr_ideal_rua_plus_s15": 0,
+            "dmin_cm": 2.29,
+            "fail_mode": "articulated_contact_slip_or_jam"
+          }
+        ]
+      }
+    ]
+  },
+  "turn_on_microwave_L7": {
+    "task": "TurnOnMicrowave",
+    "layout_id": 7,
+    "n_trials": 6,
+    "sr_ideal_rua_plus_s15": 0.0,
+    "sr_ideal_rua_at_0cm": 0,
+    "dmin_at_0cm_cm": 3.52,
+    "fail_at_0cm": "articulated_contact_slip_or_jam",
+    "trials": [
+      {
+        "regime": "small",
+        "arrival_idx": 0,
+        "final_err_cm": 8.39,
+        "sr_ideal_rua_plus_s15": 0,
+        "dmin_cm": 3.59,
+        "fail_mode": "articulated_contact_slip_or_jam"
+      },
+      {
+        "regime": "small",
+        "arrival_idx": 1,
+        "final_err_cm": 8.19,
+        "sr_ideal_rua_plus_s15": 0,
+        "dmin_cm": 3.56,
+        "fail_mode": "articulated_contact_slip_or_jam"
+      },
+      {
+        "regime": "medium",
+        "arrival_idx": 0,
+        "final_err_cm": 8.56,
+        "sr_ideal_rua_plus_s15": 0,
+        "dmin_cm": 3.58,
+        "fail_mode": "articulated_contact_slip_or_jam"
+      },
+      {
+        "regime": "medium",
+        "arrival_idx": 1,
+        "final_err_cm": 8.51,
+        "sr_ideal_rua_plus_s15": 0,
+        "dmin_cm": 3.58,
+        "fail_mode": "articulated_contact_slip_or_jam"
+      },
+      {
+        "regime": "large",
+        "arrival_idx": 0,
+        "final_err_cm": 8.71,
+        "sr_ideal_rua_plus_s15": 0,
+        "dmin_cm": 3.58,
+        "fail_mode": "articulated_contact_slip_or_jam"
+      },
+      {
+        "regime": "large",
+        "arrival_idx": 1,
+        "final_err_cm": 8.64,
+        "sr_ideal_rua_plus_s15": 0,
+        "dmin_cm": 3.58,
+        "fail_mode": "articulated_contact_slip_or_jam"
+      }
+    ]
+  }
+}
