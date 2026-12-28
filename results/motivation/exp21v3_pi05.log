@@ -1,0 +1,86 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /data/yjliu/dllm/.conda_libero_py38/lib/python3.8/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+/data/yjliu/dllm/.conda_libero_py38/lib/python3.8/site-packages/numba/np/arraymath.py:3845: DeprecationWarning: `np.MachAr` is deprecated (NumPy 1.22).
+  @overload(np.MachAr)
+[Exp21 pi0.5 T1 small  #0] err 14.7cm ->  4.0cm | Direct=1 -> ZeroTrain-D3=1 (108st, d3d 0.36->0.36)
+[Exp21 pi0.5 T1 small  #1] err 18.2cm ->  0.0cm | Direct=1 -> ZeroTrain-D3=1 (97st, d3d 0.34->0.32)
+[Exp21 pi0.5 T1 medium #0] err 35.0cm ->  8.9cm | Direct=0 -> ZeroTrain-D3=1 (110st, d3d 0.42->0.36)
+[Exp21 pi0.5 T1 medium #1] err 34.8cm ->  7.2cm | Direct=0 -> ZeroTrain-D3=1 (113st, d3d 0.46->0.34)
+[Exp21 pi0.5 T1 large  #0] err 39.0cm ->  7.2cm | Direct=1 -> ZeroTrain-D3=1 (124st, d3d 0.48->0.36)
+[Exp21 pi0.5 T1 large  #1] err 40.4cm ->  0.0cm | Direct=0 -> ZeroTrain-D3=1 (96st, d3d 0.55->0.31)
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Exp21 pi0.5 T3 small  #0] err 18.8cm ->  8.0cm | Direct=1 -> ZeroTrain-D3=1 (83st, d3d 0.38->0.32)
+[Exp21 pi0.5 T3 small  #1] err 16.1cm ->  8.9cm | Direct=0 -> ZeroTrain-D3=1 (93st, d3d 0.44->0.21)
+[Exp21 pi0.5 T3 medium #0] err 26.6cm ->  4.0cm | Direct=1 -> ZeroTrain-D3=1 (98st, d3d 0.19->0.30)
+[Exp21 pi0.5 T3 medium #1] err 25.2cm ->  0.0cm | Direct=0 -> ZeroTrain-D3=1 (82st, d3d 0.47->0.26)
+[Exp21 pi0.5 T3 large  #0] err 36.7cm ->  7.2cm | Direct=0 -> ZeroTrain-D3=1 (86st, d3d 0.73->0.35)
+[Exp21 pi0.5 T3 large  #1] err 39.3cm ->  8.9cm | Direct=0 -> ZeroTrain-D3=1 (91st, d3d 0.41->0.23)
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Exp21 pi0.5 T5 small  #0] err 19.7cm ->  8.0cm | Direct=0 -> ZeroTrain-D3=1 (95st, d3d 0.36->0.27)
+[Exp21 pi0.5 T5 small  #1] err 13.7cm ->  7.2cm | Direct=1 -> ZeroTrain-D3=1 (97st, d3d 0.27->0.29)
+[Exp21 pi0.5 T5 medium #0] err 30.3cm ->  7.2cm | Direct=0 -> ZeroTrain-D3=0 (220st, d3d 0.34->0.27)
+[Exp21 pi0.5 T5 medium #1] err 31.0cm ->  4.0cm | Direct=1 -> ZeroTrain-D3=1 (93st, d3d 0.14->0.27)
+[Exp21 pi0.5 T5 large  #0] err 49.8cm ->  8.0cm | Direct=0 -> ZeroTrain-D3=1 (95st, d3d 0.61->0.27)
+[Exp21 pi0.5 T5 large  #1] err 35.2cm ->  8.0cm | Direct=0 -> ZeroTrain-D3=1 (99st, d3d 0.36->0.31)
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Exp21 pi0.5 T7 small  #0] err 17.0cm ->  7.2cm | Direct=1 -> ZeroTrain-D3=1 (122st, d3d 0.22->0.16)
+[Exp21 pi0.5 T7 small  #1] err 12.7cm ->  0.0cm | Direct=1 -> ZeroTrain-D3=1 (130st, d3d 0.21->0.11)
+[Exp21 pi0.5 T7 medium #0] err 24.8cm ->  7.2cm | Direct=1 -> ZeroTrain-D3=1 (120st, d3d 0.32->0.19)
+[Exp21 pi0.5 T7 medium #1] err 20.2cm ->  8.9cm | Direct=1 -> ZeroTrain-D3=1 (100st, d3d 0.09->0.14)
+[Exp21 pi0.5 T7 large  #0] err 46.8cm ->  7.2cm | Direct=0 -> ZeroTrain-D3=1 (120st, d3d 0.62->0.18)
+[Exp21 pi0.5 T7 large  #1] err 43.0cm ->  8.0cm | Direct=0 -> ZeroTrain-D3=1 (109st, d3d 0.76->0.16)
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Exp21 pi0.5 T9 small  #0] err 19.8cm ->  7.2cm | Direct=1 -> ZeroTrain-D3=1 (136st, d3d 0.28->0.26)
+[Exp21 pi0.5 T9 small  #1] err 16.9cm ->  8.9cm | Direct=1 -> ZeroTrain-D3=1 (123st, d3d 0.36->0.25)
+[Exp21 pi0.5 T9 medium #0] err 32.3cm ->  8.0cm | Direct=0 -> ZeroTrain-D3=1 (134st, d3d 0.41->0.30)
+[Exp21 pi0.5 T9 medium #1] err 29.3cm ->  7.2cm | Direct=0 -> ZeroTrain-D3=1 (141st, d3d 0.31->0.31)
+[Exp21 pi0.5 T9 large  #0] err 48.5cm ->  8.0cm | Direct=0 -> ZeroTrain-D3=1 (122st, d3d 0.40->0.30)
+[Exp21 pi0.5 T9 large  #1] err 32.7cm ->  8.9cm | Direct=0 -> ZeroTrain-D3=1 (130st, d3d 0.34->0.25)
+
+=== EXP 21 (OpenPI pi0.5 3B VLA, 100% ZERO-TRAINING E2E) ===
+{
+  "policy": "pi05_libero",
+  "method": "100% Zero-Training Design 1+2+3 (Flow Var + 3D Target Coverage)",
+  "n_episodes": 30,
+  "elapsed_sec": 973.5,
+  "direct_sr": 0.43333333333333335,
+  "zt_d3_sr": 0.9666666666666667,
+  "direct_hits": 13,
+  "zt_d3_hits": 29,
+  "mean_err_init_cm": 28.9,
+  "mean_err_zt_cm": 6.4,
+  "by_regime": {
+    "small": {
+      "n": 10,
+      "direct_sr": 0.8,
+      "zt_d3_sr": 1.0,
+      "mean_err_init_cm": 16.8,
+      "mean_err_zt_cm": 5.9
+    },
+    "medium": {
+      "n": 10,
+      "direct_sr": 0.4,
+      "zt_d3_sr": 0.9,
+      "mean_err_init_cm": 28.9,
+      "mean_err_zt_cm": 6.3
+    },
+    "large": {
+      "n": 10,
+      "direct_sr": 0.1,
+      "zt_d3_sr": 1.0,
+      "mean_err_init_cm": 41.1,
+      "mean_err_zt_cm": 7.1
+    }
+  }
+}

@@ -26,6 +26,8 @@ import exp7_p0_vectorized_basin_prior as E7
 import exp8b_p1_nbv_and_real_s0_drive as E8
 import exp9_zero_privilege_s2_vlm_s15_s0_e2e as E9
 import exp15_s1_free_rua_comparison as E15
+import exp19b_cross_view_equivariance_robocasa as E19B
+import exp20_zero_train_policy_response_e2e as E20
 from render_s2s1_vs_s15_demo import render_2d_plan_panel
 
 from robosuite.utils.camera_utils import (
@@ -150,7 +152,8 @@ def project_world_to_pixel(uenv, cam_name, pt_w, w=580, h=580):
 def render_clean_3d_panel(
     panel_w, panel_h, center_xy, span_m,
     t_pts_3d, o_pts_3d, robot_xy, robot_yaw, mode_tag,
-    centroid_3d=None, normal_2d=None, ray_origins_3d=None, best_xy=None, eef_3d=None, eef_goal_3d=None
+    centroid_3d=None, normal_2d=None, ray_origins_3d=None, best_xy=None, eef_3d=None, eef_goal_3d=None,
+    s1_rays_3d=None, affordance_3d=None
 ):
     dpi = 105
     fig = plt.figure(figsize=(panel_w / dpi, panel_h / dpi), dpi=dpi)
@@ -191,6 +194,21 @@ def render_clean_3d_panel(
             color="#0F766E", linewidth=2.2, arrow_length_ratio=0.30
         )
 
+    if s1_rays_3d is not None:
+        for ri, (o_r, d_r) in enumerate(s1_rays_3d):
+            ax.quiver(
+                o_r[0], o_r[1], o_r[2],
+                d_r[0] * 0.42, d_r[1] * 0.42, d_r[2] * 0.42,
+                color="#D97706", linewidth=2.3, arrow_length_ratio=0.28,
+                label="S1 Action Ray" if ri == 0 else None
+            )
+
+    if affordance_3d is not None:
+        ax.scatter(
+            [affordance_3d[0]], [affordance_3d[1]], [affordance_3d[2]],
+            s=115, c="#0F766E", edgecolors="#FFFFFF", lw=1.2, zorder=13, label="3D Affordance"
+        )
+
     if eef_3d is not None:
         ax.scatter([eef_3d[0]], [eef_3d[1]], [eef_3d[2]], s=54, c="#EC4899", edgecolors="#0F172A", lw=0.8, label="Arm EEF")
         if eef_goal_3d is not None:
@@ -212,7 +230,7 @@ def render_clean_3d_panel(
     title_map = {
         "s2s1": ("3D Map: None (Blind S1)", "#DC2626"),
         "rua": ("Single-View 3D (No Base Move)", "#6D28D9"),
-        "ours": ("Online 2 cm 3D Map + Guidance", "#0F766E"),
+        "ours": ("Policy-Grounded 3D Spatial Memory", "#0F766E"),
     }
     t_str, t_col = title_map[mode_tag]
     ax.set_title(t_str, fontsize=9.2, fontweight="bold", color=t_col, pad=6)
@@ -267,7 +285,7 @@ def compose_clean_frame(
 
     # Optional 3D guidance arrow overlay
     if eef_px is not None and tgt_px is not None:
-        vcol = COL_PURPLE if stage_idx == 2 else (16, 185, 129)
+        vcol = (16, 185, 129)
         cv2.arrowedLine(sim_sq, eef_px, tgt_px, vcol, 4, cv2.LINE_AA, tipLength=0.24)
         cv2.circle(sim_sq, eef_px, 6, (236, 72, 153), -1)
         cv2.circle(sim_sq, tgt_px, 7, (250, 204, 21), -1)
@@ -294,14 +312,13 @@ def compose_clean_frame(
     img = Image.fromarray(canvas)
     draw = ImageDraw.Draw(img)
 
-    # 3 clean stage tabs in header
+    # 2 clean stage tabs in header (Standard S2+S1 vs. Ours 0-Train)
     tabs = [
         (1, "1. Standard S2 + S1", COL_RED),
-        (2, "2. S1-Free RUA (No S1)", COL_PURPLE),
-        (3, "3. Ours: Coupled Edge S1.5", COL_TEAL),
+        (2, "2. Ours: S1.5 Shared Spatial Intelligence (0-Train)", COL_TEAL),
     ]
-    tw_box, tgap = 380, 22
-    tx0 = (W - (3 * tw_box + 2 * tgap)) // 2
+    tw_box, tgap = 560, 28
+    tx0 = (W - (2 * tw_box + tgap)) // 2
     for sid, label, acol in tabs:
         bx = tx0 + (sid - 1) * (tw_box + tgap)
         if sid == stage_idx:
@@ -434,80 +451,7 @@ def main():
         frames.append(fr_f1)
 
     # =========================================================================
-    # STAGE 2: S1-FREE RUA DIRECT (FAIL)
-    # =========================================================================
-    arr_pos, arr_yaw = reset_to_p0()
-    C.sync_frame_stack(env)
-    vmap_rua = E7.OnlineSparseVoxelMapP0()
-    tv_r, ov_r, _ = E9.observe_zero_privilege_voxels(uenv, C.ONBOARD_CAMERAS, prompt_phrase, vlm_port=vlm_port)[:3]
-    vmap_rua.update(tv_r, ov_r)
-    t3d_r = vmap_rua.target_centers_world()
-    o3d_r = np.array([[k[0]*C.VOXEL_SIZE, k[1]*C.VOXEL_SIZE, k[2]*C.VOXEL_SIZE] for k in vmap_rua.obstacle_voxels if 0.05 <= k[2]*C.VOXEL_SIZE <= 0.70])
-    c3_r = vmap_rua.estimated_target_centroid()
-    n2_r = vmap_rua.estimate_target_surface_normal(p0_xy) if c3_r is not None else np.array([0.0, 1.0])
-
-    phase_r = "approach"
-    c_step_r = 0
-    for si in range(96):
-        eef_w = E15.get_eef_world_pos(uenv)
-        bpos, byaw = C.get_base_world_pose(uenv)
-        cy, sy_r = np.cos(byaw), np.sin(byaw)
-        act = np.zeros(12, dtype=np.float32)
-        act[6] = 1.0
-        act[11] = -1.0
-        goal_w = eef_w.copy()
-        if c3_r is not None:
-            if phase_r == "approach":
-                goal_w = c3_r.copy()
-                goal_w[:2] = c3_r[:2] + 0.07 * n2_r
-                if np.linalg.norm(goal_w - eef_w) < 0.05 or si >= 54:
-                    phase_r = "actuate"
-                    c_step_r = si
-            else:
-                prog = min(1.0, (si - c_step_r) / 45.0)
-                goal_w = c3_r.copy()
-                goal_w[:2] = c3_r[:2] - (-0.04 + 0.28 * prog) * n2_r
-            vec_w = goal_w - eef_w
-            act[0] = float(np.clip(3.6 * (cy * vec_w[0] + sy_r * vec_w[1]), -0.9, 0.9))
-            act[1] = float(np.clip(3.6 * (-sy_r * vec_w[0] + cy * vec_w[1]), -0.9, 0.9))
-            act[2] = float(np.clip(3.6 * vec_w[2], -0.9, 0.9))
-        env.step(act)
-
-        if si % 2 == 0:
-            sf = render_cam_rgb(uenv, ext_cam)
-            inf = render_cam_rgb(uenv, "robot0_eye_in_hand", 256, 256)
-            epx = project_world_to_pixel(uenv, ext_cam, eef_w)
-            gpx = project_world_to_pixel(uenv, ext_cam, goal_w)
-            p3_r = render_clean_3d_panel(
-                324, 580, center_xy, span_m, t3d_r, o3d_r, bpos[:2], byaw, "rua",
-                centroid_3d=c3_r, normal_2d=n2_r, eef_3d=eef_w, eef_goal_3d=goal_w
-            )
-            p2_r = render_2d_plan_panel(
-                320, 580, center_xy, span_m, t3d_r[:, :2] if len(t3d_r) else None,
-                o3d_r[:, :2] if len(o3d_r) else None, bpos[:2], byaw, p0_xy, [p0_xy], 1,
-                err_cm=init_err_cm, basin_xy=p0_world[:2], alert_style=True,
-                status_text="No Base Move — Reach Limit"
-            )
-            frames.append(compose_clean_frame(
-                sf, inf, p3_r, p2_r, 2,
-                "S1-Free RUA drives 3D arm waypoints directly from p0 → hits reach & hinge limit",
-                f"Base Gap: {init_err_cm:.1f} cm",
-                eef_px=epx, tgt_px=gpx,
-            ))
-
-    fr_f2 = compose_clean_frame(
-        sf, inf, p3_r, p2_r, 2,
-        "S1-Free RUA FAILS — removing S1 does not fix base reach or hinge contact",
-        f"Base Gap: {init_err_cm:.1f} cm",
-        status_pill=("FAIL · Reach/Hinge Limit", COL_PURPLE),
-        eef_px=epx, tgt_px=gpx,
-    )
-    cv2.imwrite(os.path.join(KEYFRAME_DIR, "stage2_rua_fail.png"), cv2.cvtColor(fr_f2, cv2.COLOR_RGB2BGR))
-    for _ in range(30):
-        frames.append(fr_f2)
-
-    # =========================================================================
-    # STAGE 3: OURS — COUPLED EDGE S2 <-> S1.5 <-> S1/S0 (PASS!)
+    # STAGE 2: OURS — S1.5 SHARED SPATIAL INTELLIGENCE (100% ZERO-TRAINING!)
     # =========================================================================
     arr_pos, arr_yaw = reset_to_p0()
     traj_xy = [p0_xy.copy()]
@@ -517,37 +461,43 @@ def main():
         uenv, C.ONBOARD_CAMERAS, prompt_phrase, vlm_port=vlm_port
     )
     vmap.update(tv1, ov1)
+    # Query frozen S1 Action Intent ray at View 1 (0 training!)
+    obs_v1 = C.sync_frame_stack(env)
+    rollout_model.start_episode(lang=lang_str)
+    o_ray1, d_ray1, _, _ = E19B.query_s1_world_ray(model, rollout_model, obs_v1, uenv)
+    scan_rays = [(o_ray1, d_ray1)]
+
     t3d_1 = vmap.target_centers_world()
     o3d_1 = np.array([[k[0]*C.VOXEL_SIZE, k[1]*C.VOXEL_SIZE, k[2]*C.VOXEL_SIZE] for k in vmap.obstacle_voxels if 0.05 <= k[2]*C.VOXEL_SIZE <= 0.70])
     cam_ro_1 = np.array([p0_xy[0], p0_xy[1], 1.25])
 
-    # Step 3a: Progressive View-1 3D voxel build (voxels grow point-by-point 0 -> len(t3d_1)!)
+    # Step 3a (Design 1): Progressive View-1 3D voxel build + S1 Action Intent ray
     sf_v1 = render_cam_rgb(uenv, ext_cam)
     inf_v1 = render_cam_rgb(uenv, "robot0_eye_in_hand", 256, 256)
     fr_v1 = None
-    for step_v1 in range(1, 19):
-        frac = step_v1 / 18.0
+    for step_v1 in range(1, 17):
+        frac = step_v1 / 16.0
         nt = max(1, int(len(t3d_1) * frac))
         no = max(1, int(len(o3d_1) * frac)) if len(o3d_1) > 0 else 0
         p3_v1 = render_clean_3d_panel(
             324, 580, center_xy, span_m, t3d_1[:nt], o3d_1[:no], p0_xy, arr_yaw, "ours",
-            ray_origins_3d=[cam_ro_1]
+            ray_origins_3d=[cam_ro_1], s1_rays_3d=scan_rays if step_v1 >= 10 else None
         )
         p2_v1 = render_2d_plan_panel(
             320, 580, center_xy, span_m, t3d_1[:nt, :2], o3d_1[:no, :2],
             p0_xy, arr_yaw, p0_xy, traj_xy, 2,
-            err_cm=init_err_cm, basin_xy=p0_world[:2], status_text=f"View 1: {nt} Target + {no} Obs"
+            err_cm=init_err_cm, basin_xy=p0_world[:2], status_text=f"View 1: {nt} Voxels + S1 Ray"
         )
         fr_v1 = compose_clean_frame(
-            sf_v1, inf_v1, p3_v1, p2_v1, 3,
-            f"Ours (3D Map Step 1): Back-project View 1 depth into 2 cm 3D voxels ({nt} target voxels)",
+            sf_v1, inf_v1, p3_v1, p2_v1, 2,
+            f"Design 1 (Memory): Project View 1 depth + frozen S1 action ray into 2 cm 3D map ({nt} voxels)",
             f"3D Voxels: {nt}",
-            status_pill=("Building 3D Map", COL_NAVY),
+            status_pill=("D1: 3D Memory", COL_NAVY),
         )
         frames.append(fr_v1)
         frames.append(fr_v1)
     cv2.imwrite(os.path.join(KEYFRAME_DIR, "stage3a_view1_raycast.png"), cv2.cvtColor(fr_v1, cv2.COLOR_RGB2BGR))
-    for _ in range(10):
+    for _ in range(8):
         frames.append(fr_v1)
 
     # Active parallax scan to View 2
@@ -578,23 +528,23 @@ def main():
             cerr = float(np.linalg.norm(cxy - p0_world[:2]) * 100.0)
             p3 = render_clean_3d_panel(
                 324, 580, center_xy, span_m, t3d_1, o3d_1, cxy, cyaw, "ours",
-                ray_origins_3d=[cam_ro_1]
+                ray_origins_3d=[cam_ro_1], s1_rays_3d=scan_rays
             )
             p2 = render_2d_plan_panel(
                 320, 580, center_xy, span_m, t3d_1[:, :2] if len(t3d_1) else None,
                 o3d_1[:, :2] if len(o3d_1) else None, cxy, cyaw, p0_xy, traj_xy, 2,
-                err_cm=cerr, basin_xy=p0_world[:2], status_text="Active Parallax Scan → View 2"
+                err_cm=cerr, basin_xy=p0_world[:2], status_text="Active View Shift → View 2"
             )
             frames.append(compose_clean_frame(
-                sf, inf, p3, p2, 3,
-                "Ours (3D Map Step 2): 20 Hz active base shift adds parallax to complete occluded 3D voxels",
+                sf, inf, p3, p2, 2,
+                "Design 2 (Cross-View): 20 Hz base shift probes frozen S1 from a second physical viewpoint",
                 f"3D Voxels: {len(t3d_1)}",
-                status_pill=("Active 3D Scan", COL_NAVY),
+                status_pill=("D2: Active Shift", COL_NAVY),
             ))
         if np.linalg.norm(dxy) < 0.03 and abs(dyaw) < np.deg2rad(3.0):
             break
 
-    # Fuse View 2 & Show Multi-View Ray Fusion + 3D Centroid + PCA Normal!
+    # Fuse View 2 + Query S1 Action Intent Ray 2 + Compute Policy-Induced 3D Affordance!
     tv2, ov2, _, _, _, _, _ = E15.observe_voxels_and_stats(uenv, C.ONBOARD_CAMERAS, prompt_phrase, vlm_port=vlm_port)
     c_prev = vmap.estimated_target_centroid()
     if c_prev is not None and len(tv2) >= 20:
@@ -606,31 +556,40 @@ def main():
     else:
         vmap.update(tv2, ov2)
 
+    obs_v2 = C.sync_frame_stack(env)
+    rollout_model.start_episode(lang=lang_str)
+    o_ray2, d_ray2, _, _ = E19B.query_s1_world_ray(model, rollout_model, obs_v2, uenv)
+    scan_rays.append((o_ray2, d_ray2))
+
     t3d_2 = vmap.target_centers_world()
     o3d_2 = np.array([[k[0]*C.VOXEL_SIZE, k[1]*C.VOXEL_SIZE, k[2]*C.VOXEL_SIZE] for k in vmap.obstacle_voxels if 0.05 <= k[2]*C.VOXEL_SIZE <= 0.70])
     est_c3 = vmap.estimated_target_centroid()
+    aff_c3 = E20.compute_policy_induced_affordance_anchor(vmap, scan_rays)
     scan_pos, scan_yaw = C.get_base_world_pose(uenv)
     scan_xy = scan_pos[:2].copy()
     normal_2d = vmap.estimate_target_surface_normal(scan_xy)
     cam_ro_2 = np.array([scan_xy[0], scan_xy[1], 1.25])
 
-    # Step 3b: Progressive View-2 Multi-View Fusion (grow newly added voxels point-by-point!)
+    # Cross-View Consistency score (0-training!)
+    ray_spread, _ = E19B.multi_ray_convergence([r[0] for r in scan_rays], [r[1] for r in scan_rays])
+    c_view_init = float(np.exp(-((ray_spread / 0.10) ** 2)))
+
+    # Step 3b: Progressive View-2 Multi-View Fusion + Policy-Induced 3D Affordance
     sf_v2 = render_cam_rgb(uenv, ext_cam)
     inf_v2 = render_cam_rgb(uenv, "robot0_eye_in_hand", 256, 256)
-    # Identify newly added target & obstacle voxels so they visibly grow on top of View 1
     set_t1 = set(map(tuple, np.round(t3d_1, 3)))
     t3d_new = np.array([p for p in t3d_2 if tuple(np.round(p, 3)) not in set_t1])
     set_o1 = set(map(tuple, np.round(o3d_1, 3)))
     o3d_new = np.array([p for p in o3d_2 if tuple(np.round(p, 3)) not in set_o1])
-    for step_v2 in range(1, 13):
-        frac = step_v2 / 12.0
+    for step_v2 in range(1, 11):
+        frac = step_v2 / 10.0
         nt_add = int(len(t3d_new) * frac)
         no_add = int(len(o3d_new) * frac)
         t_cur = np.vstack([t3d_1, t3d_new[:nt_add]]) if nt_add > 0 and len(t3d_new) > 0 else t3d_1
         o_cur = np.vstack([o3d_1, o3d_new[:no_add]]) if no_add > 0 and len(o3d_new) > 0 else o3d_1
         p3_m = render_clean_3d_panel(
             324, 580, center_xy, span_m, t_cur, o_cur, scan_xy, scan_yaw, "ours",
-            ray_origins_3d=[cam_ro_1, cam_ro_2]
+            ray_origins_3d=[cam_ro_1, cam_ro_2], s1_rays_3d=scan_rays
         )
         p2_m = render_2d_plan_panel(
             320, 580, center_xy, span_m, t_cur[:, :2], o_cur[:, :2], scan_xy, scan_yaw, p0_xy, traj_xy, 2,
@@ -638,38 +597,39 @@ def main():
             status_text=f"Fusing View 2: {len(t_cur)} Voxels"
         )
         fr_m = compose_clean_frame(
-            sf_v2, inf_v2, p3_m, p2_m, 3,
-            f"Ours (3D Map Step 3): View 2 rays progressively fuse occluded voxels ({len(t3d_1)} → {len(t_cur)})",
+            sf_v2, inf_v2, p3_m, p2_m, 2,
+            f"Design 1+2: Multi-view 3D voxels ({len(t3d_1)} → {len(t_cur)}) + S1 action rays reveal 3D affordance",
             f"3D Voxels: {len(t_cur)}",
-            status_pill=("Fusing View 2", COL_TEAL),
+            status_pill=("D1+2: Fusing 3D", COL_TEAL),
         )
         frames.append(fr_m)
         frames.append(fr_m)
 
-    # Hold briefly on completed 3D Map + Yellow 3D Centroid + Teal PCA Normal
+    # Hold briefly on completed Policy-Grounded 3D Map + Teal 3D Affordance + Cross-View Check
     p3_v2 = render_clean_3d_panel(
         324, 580, center_xy, span_m, t3d_2, o3d_2, scan_xy, scan_yaw, "ours",
-        centroid_3d=est_c3, normal_2d=normal_2d, ray_origins_3d=[cam_ro_1, cam_ro_2]
+        centroid_3d=est_c3, normal_2d=normal_2d, s1_rays_3d=scan_rays, affordance_3d=aff_c3
     )
     p2_v2 = render_2d_plan_panel(
         320, 580, center_xy, span_m, t3d_2[:, :2], o3d_2[:, :2], scan_xy, scan_yaw, p0_xy, traj_xy, 2,
-        centroid_xy=est_c3[:2], normal_2d=normal_2d,
+        centroid_xy=aff_c3[:2], normal_2d=normal_2d,
         err_cm=float(np.linalg.norm(scan_xy - p0_world[:2]) * 100.0), basin_xy=p0_world[:2],
-        status_text=f"Fused 3D ({len(t3d_2)}) + PCA Normal"
+        status_text=f"Off-Basin Shift (C_view={c_view_init:.2f})"
     )
     fr_v2 = compose_clean_frame(
-        sf_v2, inf_v2, p3_v2, p2_v2, 3,
-        f"Ours (3D Map Complete): {len(t3d_2)} target voxels + online 3D centroid & PCA surface normal",
-        f"3D Voxels: {len(t3d_2)}",
-        status_pill=("3D Map Complete", COL_TEAL),
+        sf_v2, inf_v2, p3_v2, p2_v2, 2,
+        f"Design 2 (Consistency): Multi-view S1 rays detect off-basin shift → trigger zero-train mobilization",
+        f"C_view: {c_view_init:.2f} (Shift)",
+        status_pill=("D2: Shift Detected", COL_NAVY),
     )
     cv2.imwrite(os.path.join(KEYFRAME_DIR, "stage3b_multiview_fusion.png"), cv2.cvtColor(fr_v2, cv2.COLOR_RGB2BGR))
     for _ in range(20):
         frames.append(fr_v2)
 
+    # 100% ZERO-TRAINING GPU Pose Optimization (NO 4D LOSO probe!)
     saved_q, saved_v = uenv.sim.data.qpos.copy(), uenv.sim.data.qvel.copy()
-    cand, plan_ms, _ = E7.select_best_pose_p0(
-        uenv, init_state, base_bounds, floor_bounds, rsize, vmap, cam_rel_poses, readiness_clf, scan_xy
+    cand, plan_ms = E20.select_best_pose_zero_train_gpu(
+        uenv, init_state, base_bounds, floor_bounds, rsize, vmap, cam_rel_poses, scan_xy, affordance_anchor=aff_c3
     )
     uenv.sim.data.qpos[:], uenv.sim.data.qvel[:] = saved_q, saved_v
     uenv.sim.forward()
@@ -687,8 +647,8 @@ def main():
             if min_d < 0.22:
                 cands_coll.append(xy)
             else:
-                dist_c = float(np.linalg.norm(xy - est_c3[:2]))
-                v_to_r = (xy - est_c3[:2]) / (dist_c + 1e-6)
+                dist_c = float(np.linalg.norm(xy - aff_c3[:2]))
+                v_to_r = (xy - aff_c3[:2]) / (dist_c + 1e-6)
                 n_align = float(np.dot(v_to_r, normal_2d))
                 cands_feas.append(xy)
                 cands_scores.append(np.exp(-max(0.0, dist_c - 0.45) / 0.25) + 0.55 * n_align)
@@ -700,23 +660,23 @@ def main():
     inf_opt = render_cam_rgb(uenv, "robot0_eye_in_hand", 256, 256)
     p3_opt = render_clean_3d_panel(
         324, 580, center_xy, span_m, t3d_2, o3d_2, scan_xy, scan_yaw, "ours",
-        centroid_3d=est_c3, normal_2d=normal_2d, best_xy=best_xy
+        centroid_3d=est_c3, normal_2d=normal_2d, best_xy=best_xy, affordance_3d=aff_c3
     )
     p2_opt = render_2d_plan_panel(
         320, 580, center_xy, span_m, t3d_2[:, :2], o2d_2, scan_xy, scan_yaw, p0_xy, traj_xy, 3,
-        centroid_xy=est_c3[:2], normal_2d=normal_2d, cands_feas=cands_feas, cands_scores=cands_scores,
+        centroid_xy=aff_c3[:2], normal_2d=normal_2d, cands_feas=cands_feas, cands_scores=cands_scores,
         cands_coll=cands_coll, best_xy=best_xy, best_yaw=best_yaw,
         err_cm=float(np.linalg.norm(scan_xy - p0_world[:2]) * 100.0), basin_xy=p0_world[:2],
-        status_text=f"GPU Pose Opt ({plan_ms:.1f} ms) → p*"
+        status_text=f"0-Train GPU Opt ({plan_ms:.1f} ms) → p*"
     )
     fr_opt = compose_clean_frame(
-        sf_opt, inf_opt, p3_opt, p2_opt, 3,
-        f"Ours (Step 2): Zero-render GPU optimizer picks safe target pose p* in {plan_ms:.1f} ms",
-        f"GPU Opt: {plan_ms:.1f} ms",
-        status_pill=("Target p* Locked", COL_NAVY),
+        sf_opt, inf_opt, p3_opt, p2_opt, 2,
+        f"Design 3 (Mobilization): Zero-train GPU opt locks p* on 3D affordance in {plan_ms:.1f} ms (0 probe)",
+        f"0-Train Opt: {plan_ms:.1f} ms",
+        status_pill=("D3: Target p* Locked", COL_NAVY),
     )
     cv2.imwrite(os.path.join(KEYFRAME_DIR, "stage3a_gpu_opt.png"), cv2.cvtColor(fr_opt, cv2.COLOR_RGB2BGR))
-    for _ in range(26):
+    for _ in range(24):
         frames.append(fr_opt)
 
     # Real 20 Hz S0 drive to p*
@@ -741,18 +701,18 @@ def main():
             cerr = float(np.linalg.norm(cxy - p0_world[:2]) * 100.0)
             p3 = render_clean_3d_panel(
                 324, 580, center_xy, span_m, t3d_2, o3d_2, cxy, cyaw, "ours",
-                centroid_3d=est_c3, normal_2d=normal_2d, best_xy=best_xy
+                centroid_3d=est_c3, normal_2d=normal_2d, best_xy=best_xy, affordance_3d=aff_c3
             )
             p2 = render_2d_plan_panel(
                 320, 580, center_xy, span_m, t3d_2[:, :2], o2d_2, cxy, cyaw, p0_xy, traj_xy, 4,
-                centroid_xy=est_c3[:2], normal_2d=normal_2d, best_xy=best_xy, best_yaw=best_yaw,
+                centroid_xy=aff_c3[:2], normal_2d=normal_2d, best_xy=best_xy, best_yaw=best_yaw,
                 err_cm=cerr, basin_xy=p0_world[:2], status_text=f"20 Hz S0 Drive ({cerr:.1f} cm)"
             )
             frames.append(compose_clean_frame(
-                sf, inf, p3, p2, 3,
-                f"Ours (Step 3): Real 20 Hz wheel base drives into S1 basin ({init_err_cm:.0f} → {cerr:.1f} cm)",
+                sf, inf, p3, p2, 2,
+                f"Design 3 (Mobilization): Real 20 Hz wheel base drives into S1 basin ({init_err_cm:.0f} → {cerr:.1f} cm)",
                 f"Base Gap: {cerr:.1f} cm",
-                status_pill=("Driving to p*", COL_TEAL),
+                status_pill=("D3: Driving to p*", COL_TEAL),
             ))
         if np.linalg.norm(dxy) < 0.025 and abs(dyaw) < np.deg2rad(3.0):
             break
@@ -765,8 +725,8 @@ def main():
     final_err = float(np.linalg.norm(cur_xy - p0_world[:2]) * 100.0)
     p2_s1 = render_2d_plan_panel(
         320, 580, center_xy, span_m, t3d_2[:, :2], o2d_2, cur_xy, cur_yaw, p0_xy, traj_xy, 4,
-        centroid_xy=est_c3[:2], normal_2d=normal_2d, best_xy=best_xy, best_yaw=best_yaw,
-        err_cm=final_err, basin_xy=p0_world[:2], status_text=f"In Basin ({final_err:.1f} cm)"
+        centroid_xy=aff_c3[:2], normal_2d=normal_2d, best_xy=best_xy, best_yaw=best_yaw,
+        err_cm=final_err, basin_xy=p0_world[:2], status_text=f"3D Consensus ✓ ({final_err:.1f} cm)"
     )
 
     o_arm = np.array([[k[0]*C.VOXEL_SIZE, k[1]*C.VOXEL_SIZE, k[2]*C.VOXEL_SIZE] for k in vmap.obstacle_voxels if 0.35 <= k[2]*C.VOXEL_SIZE <= 1.85])
@@ -819,7 +779,7 @@ def main():
                 else "Ours (Step 4): 0.37 ms 3D residual guides approach → decays to 0 in contact"
             )
             fr = compose_clean_frame(
-                sf, inf, p3_live, p2_s1, 3,
+                sf, inf, p3_live, p2_s1, 2,
                 cap,
                 f"Base Gap: {final_err:.1f} cm",
                 status_pill=st_pill,

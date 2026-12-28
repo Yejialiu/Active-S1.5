@@ -37,226 +37,255 @@ def _num_badge(ax, x, y, num_str, col="#0F172A"):
 
 def draw_clean_system_overview():
     """
-    Ultra-clean borderless soft-tint Input | Design (S1.5 Shared 3D Map Substrate) | Output (S1 -> S0),
-    showing coupling cleanly inside the Design modules with ZERO external numbered loop clutter.
+    Ultra-minimal, visual-first MoViD-style System Overview (Borderless Soft-Tint, Zero Formulas):
+      - Left   : Input (S2 RGB-D/Box, Frozen S1, S0 Odometry)
+      - Center : 3 clean horizontal borderless modules, EACH explicitly showing its own
+                 [Module Input] -> [Module Design] -> [Module Output] left-to-right via visuals!
+      - Right  : Output (Shift View | S1: Frozen Policy -> S0: 20 Hz Control)
     """
     plt.rcParams["font.family"] = "DejaVu Sans"
-    fig, ax = plt.subplots(figsize=(13.0, 5.45), dpi=260)
+    fig, ax = plt.subplots(figsize=(13.2, 5.55), dpi=260)
     fig.patch.set_facecolor("#FFFFFF")
     ax.set_facecolor("#FFFFFF")
-    ax.set_xlim(0, 13.0)
-    ax.set_ylim(0, 5.45)
+    ax.set_xlim(0, 13.2)
+    ax.set_ylim(0.0, 5.45)
     ax.axis("off")
 
-    def soft_box(x, y, w, h, fc, r=0.16, z=1):
+    def soft_box(x, y, w, h, fc, r=0.14, z=1):
         ax.add_patch(FancyBboxPatch(
             (x, y), w, h,
-            boxstyle=f"round,pad=0.03,rounding_size={r}",
+            boxstyle=f"round,pad=0.02,rounding_size={r}",
             fc=fc, ec="none", zorder=z
         ))
 
-    def arrow(p1, p2, col="#1E293B", lw=1.9, ls="-", rad=0.0, z=8):
+    def arrow(p1, p2, col="#1E293B", lw=1.8, ls="-", rad=0.0, z=8):
         ax.add_patch(FancyArrowPatch(
             p1, p2, connectionstyle=f"arc3,rad={rad}",
-            arrowstyle="-|>,head_length=6.5,head_width=4.2",
+            arrowstyle="-|>,head_length=6.0,head_width=3.8",
             color=col, lw=lw, linestyle=ls, zorder=z
         ))
 
     # Top Column Headers
-    ax.text(1.08, 5.18, "Input", ha="center", va="center", fontsize=12.2, fontweight="bold", color="#0F172A")
-    ax.text(6.62, 5.18, "Design  (S1.5 Shared Persistent 3D Map Substrate)", ha="center", va="center", fontsize=12.0, fontweight="bold", color="#0F172A")
-    ax.text(11.96, 5.18, "Output", ha="center", va="center", fontsize=12.2, fontweight="bold", color="#0F172A")
+    ax.text(1.02, 5.20, "Input", ha="center", va="center", fontsize=12.0, fontweight="bold", color="#0F172A")
+    ax.text(6.62, 5.20, "Design  (S1.5 Shared Spatial Intelligence)", ha="center", va="center", fontsize=12.0, fontweight="bold", color="#0F172A")
+    ax.text(12.18, 5.20, "Output", ha="center", va="center", fontsize=12.0, fontweight="bold", color="#0F172A")
+
+    # Subtle sub-column guide headers inside Design: Input -> Design -> Output
+    ax.text(3.38, 4.92, "Module Input", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#64748B")
+    ax.text(6.62, 4.92, "Mechanism", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#64748B")
+    ax.text(9.86, 4.92, "Module Output", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#64748B")
 
     # =========================================================================
-    # LEFT COLUMN: INPUT (Soft Slate, Borderless)
+    # LEFT COLUMN: INPUT (Soft Slate, Borderless, Minimal Text)
     # =========================================================================
-    soft_box(0.18, 0.28, 1.80, 4.62, "#F1F5F9")
+    soft_box(0.16, 0.28, 1.72, 4.50, "#F1F5F9")
 
-    # 1) S2 Coarse Arrival
-    ax.text(1.08, 4.66, "S2 Coarse Arrival", ha="center", va="center", fontsize=8.6, fontweight="bold", color="#0F172A", zorder=3)
-    ax.plot([0.62, 1.50], [4.26, 4.26], color="#B45309", ls="--", lw=1.5, zorder=3)
-    ax.add_patch(Circle((0.58, 4.26), 0.14, fc="#93C5FD", ec="#1D4E89", lw=1.1, zorder=4))
-    ax.text(0.58, 4.26, "R", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#0F172A", zorder=5)
-    ax.add_patch(Rectangle((1.42, 4.13), 0.25, 0.25, fc="#1D4E89", ec="none", zorder=4))
-    ax.text(1.08, 3.92, "34–40 cm off", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#B91C1C", zorder=3)
+    # 1) RGB-D + S2 2D Box
+    ax.add_patch(Rectangle((0.46, 3.82), 1.12, 0.68, fc="#E2E8F0", ec="#94A3B8", lw=0.9, zorder=3))
+    ax.add_patch(Rectangle((0.92, 3.94), 0.48, 0.42, fc="#DBEAFE", ec="#1D4E89", lw=1.2, ls="--", zorder=4))
+    ax.text(1.16, 4.15, "2D Box", ha="center", va="center", fontsize=6.8, fontweight="bold", color="#1D4E89", zorder=5)
+    ax.text(1.02, 3.58, "S2 + RGB-D", ha="center", va="center", fontsize=8.3, fontweight="bold", color="#0F172A", zorder=3)
 
-    # 2) RGB-D + Edge VLM Box
-    ax.add_patch(Rectangle((0.50, 2.86), 1.16, 0.72, fc="#E2E8F0", ec="#94A3B8", lw=0.9, zorder=3))
-    ax.add_patch(Rectangle((0.98, 2.98), 0.50, 0.46, fc="#DBEAFE", ec="#1D4E89", lw=1.2, ls="--", zorder=4))
-    ax.text(1.23, 3.21, "2D Box", ha="center", va="center", fontsize=7.0, fontweight="bold", color="#1D4E89", zorder=5)
-    ax.text(1.08, 2.66, "RGB-D + Edge VLM", ha="center", va="center", fontsize=8.2, fontweight="bold", color="#0F172A", zorder=3)
-    ax.text(1.08, 2.44, "(Local / Zero-S2)", ha="center", va="center", fontsize=7.2, color="#64748B", zorder=3)
+    ax.plot([0.42, 1.62], [3.26, 3.26], color="#CBD5E1", lw=0.8, zorder=3)
 
-    # Divider
-    ax.plot([0.42, 1.74], [2.22, 2.22], color="#CBD5E1", lw=0.9, zorder=3)
-    ax.text(1.08, 1.98, "Base & Arm Pose", ha="center", va="center", fontsize=8.2, fontweight="bold", color="#0F172A", zorder=3)
-    ax.text(1.08, 1.76, "Onboard Odometry", ha="center", va="center", fontsize=7.2, color="#64748B", zorder=3)
-
-    # Divider
-    ax.plot([0.42, 1.74], [1.52, 1.52], color="#CBD5E1", lw=0.9, zorder=3)
-    pts_trap = [(0.52, 0.80), (1.64, 0.90), (1.64, 1.32), (0.52, 1.42)]
+    # 2) Frozen S1 Trapezoid
+    pts_trap = [(0.48, 2.22), (1.56, 2.32), (1.56, 2.74), (0.48, 2.84)]
     ax.add_patch(Polygon(pts_trap, closed=True, fc="#1D4E89", ec="none", zorder=4))
-    ax.text(1.08, 1.11, "Frozen S1", ha="center", va="center", fontsize=8.2, fontweight="bold", color="#FFFFFF", zorder=5)
-    ax.text(1.08, 0.56, "π0.5 / GAM / BC\n(Zero Retrain)", ha="center", va="center", fontsize=7.4, fontweight="semibold", color="#1D4E89", zorder=3)
+    ax.text(1.02, 2.53, "Frozen S1", ha="center", va="center", fontsize=8.2, fontweight="bold", color="#FFFFFF", zorder=5)
+    ax.text(1.02, 1.98, "Zero Retrain", ha="center", va="center", fontsize=7.6, fontweight="semibold", color="#475569", zorder=3)
+
+    ax.plot([0.42, 1.62], [1.66, 1.66], color="#CBD5E1", lw=0.8, zorder=3)
+
+    # 3) S0 Odometry
+    ax.add_patch(Circle((0.72, 1.06), 0.14, fc="#93C5FD", ec="#1D4E89", lw=1.0, zorder=4))
+    ax.text(0.72, 1.06, "R", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#0F172A", zorder=5)
+    arrow((0.88, 1.06), (1.42, 1.06), col="#0F766E", lw=1.6)
+    ax.text(1.02, 0.68, "S0 Odometry", ha="center", va="center", fontsize=8.2, fontweight="bold", color="#0F766E", zorder=3)
 
     # =========================================================================
-    # CENTER DESIGN — MODULE 1 (TOP): Shared Persistent 3D Map & S2 Audit (Soft Cream)
+    # CENTER DESIGN — 3 HORIZONTAL MODULES (Each: Input -> Mechanism -> Output)
     # =========================================================================
-    soft_box(2.38, 2.68, 8.48, 2.22, "#FAF5EE")
-    _num_badge(ax, 2.68, 4.62, "1")
-    ax.text(2.94, 4.62, "Shared Persistent 3D Map & S2 Semantic Audit", ha="left", va="center", fontsize=10.0, fontweight="bold", color="#0F172A", zorder=4)
 
-    # 1a) Foreground Depth Filter
-    ax.add_patch(Rectangle((2.70, 3.22), 0.52, 0.86, fc="#E2E8F0", ec="none", zorder=3))
-    ax.text(2.96, 3.65, "Wall\n×", ha="center", va="center", fontsize=8.0, fontweight="bold", color="#B91C1C", zorder=4)
-    ax.add_patch(Rectangle((3.28, 3.22), 0.66, 0.86, fc="#1D4E89", ec="none", zorder=3))
-    ax.text(3.61, 3.65, "FG\nTarget", ha="center", va="center", fontsize=8.0, fontweight="bold", color="#FFFFFF", zorder=4)
-    ax.text(3.32, 2.94, "Fg Depth Filter", ha="center", va="center", fontsize=8.2, fontweight="bold", color="#0F172A", zorder=4)
+    # -------------------------------------------------------------------------
+    # MODULE 1 (TOP): Policy-Grounded 3D Memory (Soft Cream)
+    # -------------------------------------------------------------------------
+    soft_box(2.26, 3.38, 8.72, 1.40, "#FAF5EE")
+    _num_badge(ax, 2.52, 4.56, "1", col="#1D4E89")
+    ax.text(2.74, 4.56, "Policy-Grounded 3D Memory", ha="left", va="center", fontsize=9.2, fontweight="bold", color="#0F172A", zorder=4)
 
-    arrow((4.02, 3.65), (4.42, 3.65))
+    # M1 Input: Depth Filter (Wall x | FG Target) + S1 Ray
+    ax.add_patch(Rectangle((2.76, 3.68), 0.44, 0.56, fc="#E2E8F0", ec="none", zorder=3))
+    ax.text(2.98, 3.96, "Wall\n×", ha="center", va="center", fontsize=7.2, fontweight="bold", color="#B91C1C", zorder=4)
+    ax.add_patch(Rectangle((3.24, 3.68), 0.52, 0.56, fc="#1D4E89", ec="none", zorder=3))
+    ax.text(3.50, 3.96, "FG", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#FFFFFF", zorder=4)
+    ax.text(3.38, 3.50, "Filtered Depth + Box", ha="center", va="center", fontsize=7.3, fontweight="semibold", color="#475569")
 
-    # 1b) Multi-View 3D Voxel Fusion + Rays
-    bx, by = 4.54, 3.18
-    ax.plot([bx, bx + 0.72, bx + 1.56, bx + 0.84, bx], [by + 0.24, by, by + 0.24, by + 0.48, by + 0.24], color="#CBD5E1", lw=1.0, zorder=2)
-    ax.plot([bx, bx], [by + 0.24, by + 0.96], color="#CBD5E1", lw=1.0, zorder=2)
-    ax.plot([bx + 0.84, bx + 0.84], [by + 0.48, by + 1.20], color="#CBD5E1", lw=1.0, zorder=2)
-    ax.plot([bx + 1.56, bx + 1.56], [by + 0.24, by + 0.96], color="#CBD5E1", lw=1.0, zorder=2)
-    for ox, oy in [(4.78, 3.36), (4.96, 3.30), (5.14, 3.24)]:
-        _iso_cube(ax, ox, oy, dx=0.08, dy=0.045, dz=0.08, fc="#94A3B8", z=4)
-    for vx, vy in [(4.98, 3.74), (5.14, 3.68), (4.98, 3.90), (5.14, 3.84), (4.98, 4.06)]:
-        _iso_cube(ax, vx, vy, dx=0.08, dy=0.045, dz=0.08, fc="#1D4E89", z=5)
-    r1 = (5.68, 3.72)
-    r2 = (5.86, 3.60)
-    for ro in (r1, r2):
-        ax.scatter([ro[0]], [ro[1]], s=26, c="#D97706", ec="#0F172A", lw=0.6, zorder=7)
-        for tp in [(5.06, 4.08), (5.06, 3.88), (5.20, 3.76)]:
-            ax.plot([ro[0], tp[0]], [ro[1], tp[1]], color="#D97706", ls=":", lw=0.9, alpha=0.85, zorder=6)
-    ax.plot([5.54, 5.54], [3.18, 3.50], color="#1D4E89", lw=3.6, zorder=6)
-    ax.scatter([5.54], [3.50], s=26, c="#1D4E89", zorder=7)
+    arrow((4.18, 3.98), (4.62, 3.98))
 
-    lx0 = 6.26
-    for ly0, fc_l, txt_l in [
-        (4.02, "#1D4E89", "3D Object Slot"),
-        (3.74, "#94A3B8", "Chassis Obs (≤0.7m)"),
-        (3.46, "#D97706", "Multi-View Rays"),
-    ]:
-        ax.add_patch(Rectangle((lx0, ly0 - 0.06), 0.24, 0.13, fc=fc_l, ec="none", zorder=4))
-        ax.text(lx0 + 0.32, ly0, txt_l, ha="left", va="center", fontsize=7.6, color="#334155", fontweight="semibold", zorder=4)
-    ax.text(5.76, 2.94, "Persistent 2 cm 3D Voxel Memory", ha="center", va="center", fontsize=8.2, fontweight="bold", color="#0F172A", zorder=4)
+    # M1 Mechanism: Isometric 3D Voxel Fusion + S1 Action Rays
+    bx, by = 5.42, 3.62
+    ax.plot([bx, bx + 0.64, bx + 1.40, bx + 0.76, bx], [by + 0.20, by, by + 0.20, by + 0.40, by + 0.20], color="#CBD5E1", lw=0.9, zorder=2)
+    for ox, oy in [(5.66, 3.74), (5.84, 3.69), (6.02, 3.64)]:
+        _iso_cube(ax, ox, oy, dx=0.072, dy=0.04, dz=0.072, fc="#94A3B8", z=4)
+    for vx, vy in [(5.84, 4.00), (6.00, 3.95), (5.84, 4.15), (6.00, 4.10)]:
+        _iso_cube(ax, vx, vy, dx=0.072, dy=0.04, dz=0.072, fc="#1D4E89", z=5)
+    for ro in [(6.62, 4.10), (6.72, 3.90)]:
+        ax.scatter([ro[0]], [ro[1]], s=20, c="#D97706", ec="#0F172A", lw=0.5, zorder=7)
+        arrow(ro, (6.08, 4.08), col="#D97706", lw=1.3, ls="--", z=7)
+    ax.text(6.62, 3.50, "2 cm Voxel Fusion + S2 Audit", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#0F172A")
 
-    arrow((7.78, 3.65), (8.16, 3.65))
+    arrow((8.32, 3.98), (8.76, 3.98))
 
-    # 1c) Online 3D Geometry + Cross-View S2 Audit
-    ax.add_patch(Rectangle((8.42, 3.96), 1.98, 0.18, fc="#1D4E89", ec="none", zorder=4))
-    ax.scatter([9.41], [4.05], s=54, c="#FACC15", ec="#0F172A", lw=0.9, zorder=6)
-    arrow((9.41, 3.96), (9.41, 3.36), col="#0F766E", lw=2.2)
-    ax.text(8.84, 3.64, "3D Slot", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#1D4E89", zorder=5)
-    ax.text(10.02, 3.64, "PCA Surface\nNormal", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#0F766E", zorder=5)
-    ax.text(9.41, 2.94, "3D Sanity Audit (-60% S2 Err)", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#0F766E", zorder=4)
+    # M1 Output: 3D Affordance Slot + PCA Normal
+    ax.add_patch(Rectangle((9.18, 4.18), 1.36, 0.16, fc="#1D4E89", ec="none", zorder=4))
+    ax.add_patch(Circle((9.86, 4.26), 0.14, fc="#0F766E", ec="none", alpha=0.25, zorder=5))
+    ax.scatter([9.86], [4.26], s=44, c="#0F766E", ec="#FFFFFF", lw=0.8, zorder=6)
+    arrow((9.86, 4.16), (9.86, 3.72), col="#0F766E", lw=2.0)
+    ax.text(9.86, 3.50, "3D Affordance & Normal", ha="center", va="center", fontsize=7.5, fontweight="bold", color="#0F766E")
 
-    # =========================================================================
-    # CENTER DESIGN — MODULE 2 (BOTTOM-LEFT): Policy-Aware Base Pose Opt (Soft Mint)
-    # =========================================================================
-    soft_box(2.38, 0.28, 5.26, 2.18, "#EEF7F5")
-    _num_badge(ax, 2.68, 2.18, "2")
-    ax.text(2.94, 2.18, "Policy-Aware Base Pose Opt (20.5 ms)", ha="left", va="center", fontsize=9.6, fontweight="bold", color="#0F172A", zorder=4)
+    # -------------------------------------------------------------------------
+    # MODULE 2 (MIDDLE): Cross-View Policy Consistency (Soft Blue)
+    # -------------------------------------------------------------------------
+    soft_box(2.26, 1.83, 8.72, 1.40, "#EFF5FB")
+    _num_badge(ax, 2.52, 3.01, "2", col="#1D4E89")
+    ax.text(2.74, 3.01, "Cross-View Policy Consistency", ha="left", va="center", fontsize=9.2, fontweight="bold", color="#0F172A", zorder=4)
 
-    gx, gy = 2.68, 0.72
-    ax.add_patch(Rectangle((gx, gy + 1.06), 2.50, 0.12, fc="#CBD5E1", ec="none", zorder=3))
-    ax.add_patch(Rectangle((gx + 0.56, gy + 0.44), 0.16, 0.68, fc="#94A3B8", ec="none", zorder=4))
-    ax.add_patch(Rectangle((gx + 1.44, gy + 0.96), 0.64, 0.14, fc="#1D4E89", ec="none", zorder=4))
-    ax.scatter([gx + 1.76], [gy + 1.03], s=36, c="#FACC15", ec="#0F172A", lw=0.7, zorder=5)
-    for cx0, cy0 in [(gx + 0.24, gy + 0.80), (gx + 0.64, gy + 0.80), (gx + 0.24, gy + 0.52), (gx + 0.64, gy + 0.52), (gx + 1.32, gy + 0.80), (gx + 2.12, gy + 0.80)]:
-        ax.scatter([cx0], [cy0], s=26, marker="x", c="#B91C1C", lw=1.4, zorder=5)
-    for fx0, fy0 in [(gx + 0.98, gy + 0.80), (gx + 0.98, gy + 0.52), (gx + 1.32, gy + 0.52), (gx + 2.12, gy + 0.52), (gx + 0.58, gy + 0.22), (gx + 0.98, gy + 0.22), (gx + 1.32, gy + 0.22), (gx + 1.76, gy + 0.22), (gx + 2.12, gy + 0.22)]:
-        ax.scatter([fx0], [fy0], s=34, c="#93C5FD", ec="#1D4E89", lw=0.8, zorder=5)
-    ax.add_patch(Circle((gx + 0.22, gy + 0.22), 0.13, fc="#93C5FD", ec="#1D4E89", lw=1.0, zorder=6))
-    ax.text(gx + 0.22, gy + 0.22, "R", ha="center", va="center", fontsize=7.4, fontweight="bold", color="#0F172A", zorder=7)
-    ax.add_patch(Circle((gx + 1.76, gy + 0.52), 0.14, fc="#0F766E", ec="#0F172A", lw=0.9, zorder=6))
-    ax.text(gx + 1.76, gy + 0.52, "p*", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#FFFFFF", zorder=7)
-    arrow((gx + 0.36, gy + 0.18), (gx + 1.62, gy + 0.48), col="#0F172A", lw=1.6, rad=0.22)
-    arrow((gx + 1.76, gy + 0.66), (gx + 1.76, gy + 0.94), col="#0F766E", lw=1.7)
-    ax.text(gx + 1.25, 0.52, "Prune (×) · Score · Align → p*", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#0F172A", zorder=4)
+    # M2 Input: Multi-View Poses + Frozen S1
+    for vx, vy in [(2.90, 2.38), (3.38, 2.30), (3.86, 2.38)]:
+        ax.add_patch(Circle((vx, vy), 0.10, fc="#93C5FD", ec="#1D4E89", lw=0.9, zorder=4))
+        ax.plot([vx, vx], [vy + 0.10, vy + 0.28], color="#D97706", lw=1.3, ls=":", zorder=4)
+    ax.text(3.38, 1.97, "Multi-View S1 Queries", ha="center", va="center", fontsize=7.3, fontweight="semibold", color="#475569")
 
-    arrow((5.32, 1.32), (5.66, 1.32))
+    arrow((4.18, 2.48), (4.62, 2.48))
 
-    ax.text(5.78, 1.76, "Zero-Render GPU Score", ha="left", va="center", fontsize=8.4, fontweight="bold", color="#0F172A", zorder=4)
-    for yi, lbl in enumerate([
-        "• Unoccluded Visibility",
-        "• Chassis Margin & Reach",
-        "• S1 Cam + 4D Probe (0.81)",
-        "• 20.8 ms Slip Replan",
-    ]):
-        ax.text(5.80, 1.46 - yi * 0.25, lbl, ha="left", va="center", fontsize=7.7, color="#334155", fontweight="semibold", zorder=4)
+    # M2 Mechanism: World-Frame Convergence (In-Basin ✓ vs Shift ×)
+    # Left mini-scene: Converging ✓
+    ax.add_patch(Rectangle((5.18, 2.86), 0.80, 0.12, fc="#1D4E89", ec="none", zorder=4))
+    ax.scatter([5.58], [2.92], s=30, c="#0F766E", ec="#FFFFFF", lw=0.7, zorder=6)
+    for vx, vy, rad in [(5.04, 2.30, -0.18), (5.58, 2.26, 0.0), (6.12, 2.30, 0.18)]:
+        ax.add_patch(Circle((vx, vy), 0.08, fc="#93C5FD", ec="#1D4E89", lw=0.8, zorder=5))
+        arrow((vx, vy + 0.08), (5.58, 2.83), col="#0F766E", lw=1.3, rad=rad, z=6)
+    ax.text(5.58, 2.04, "Consensus ✓", ha="center", va="center", fontsize=7.2, fontweight="bold", color="#0F766E")
 
-    # =========================================================================
-    # CENTER DESIGN — MODULE 3 (BOTTOM-RIGHT): Basin Gate & 3D Control (Soft Amber)
-    # =========================================================================
-    soft_box(7.82, 0.28, 3.04, 2.18, "#FDF8EC")
-    _num_badge(ax, 8.10, 2.18, "3")
-    ax.text(8.34, 2.18, "Basin Gate & 3D Control", ha="left", va="center", fontsize=9.2, fontweight="bold", color="#0F172A", zorder=4)
+    # Right mini-scene: Diverging ×
+    ax.add_patch(Rectangle((7.12, 2.86), 0.80, 0.12, fc="#1D4E89", ec="none", zorder=4))
+    for vx, vy, tx, ty in [(6.98, 2.30, 7.08, 2.78), (7.52, 2.26, 7.36, 2.74), (8.06, 2.30, 8.10, 2.78)]:
+        ax.add_patch(Circle((vx, vy), 0.08, fc="#E2E8F0", ec="#64748B", lw=0.8, zorder=5))
+        arrow((vx, vy + 0.08), (tx, ty), col="#B91C1C", lw=1.3, ls="--", z=6)
+    ax.text(7.52, 2.04, "OOD Shift ×", ha="center", va="center", fontsize=7.2, fontweight="bold", color="#B91C1C")
 
-    ax.add_patch(Circle((8.56, 1.42), 0.36, fc="#E0F2FE", ec="#1D4E89", ls="--", lw=1.2, zorder=3))
-    ax.scatter([8.56], [1.42], s=32, c="#0F766E", zorder=5)
-    arrow((8.02, 1.18), (8.46, 1.38), col="#0F172A", lw=1.5, rad=-0.2)
-    ax.text(8.56, 0.88, "S1 Basin", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#0F172A", zorder=4)
+    arrow((8.32, 2.48), (8.76, 2.48))
 
-    arrow((8.96, 1.42), (9.32, 1.42))
-
-    dx, dy = 9.86, 1.42
-    diamond = [(dx - 0.50, dy), (dx, dy + 0.36), (dx + 0.50, dy), (dx, dy - 0.36)]
+    # M2 Output: Ready? Diamond
+    dx, dy = 9.86, 2.52
+    diamond = [(dx - 0.56, dy), (dx, dy + 0.34), (dx + 0.56, dy), (dx, dy - 0.34)]
     ax.add_patch(Polygon(diamond, closed=True, fc="#FFFFFF", ec="#0F172A", lw=1.4, zorder=4))
-    ax.text(dx, dy, "Ready?", ha="center", va="center", fontsize=8.4, fontweight="bold", color="#0F172A", zorder=5)
+    ax.text(dx, dy, "Ready?", ha="center", va="center", fontsize=8.3, fontweight="bold", color="#0F172A", zorder=5)
+    ax.text(9.86, 1.97, "Zero-Train Gate", ha="center", va="center", fontsize=7.5, fontweight="bold", color="#1D4E89")
 
-    ax.text(9.34, 0.54, "0.37 ms/step Residual + Shield", ha="center", va="center", fontsize=8.0, fontweight="bold", color="#0F766E", zorder=5)
+    # -------------------------------------------------------------------------
+    # MODULE 3 (BOTTOM): Policy-Responsive Mobilization (Soft Mint)
+    # -------------------------------------------------------------------------
+    soft_box(2.26, 0.28, 8.72, 1.40, "#EEF7F5")
+    _num_badge(ax, 2.52, 1.46, "3", col="#0F766E")
+    ax.text(2.74, 1.46, "Policy-Responsive Mobilization", ha="left", va="center", fontsize=9.2, fontweight="bold", color="#0F172A", zorder=4)
+
+    # M3 Input: 3D Map + Obstacles + Affordance
+    ax.add_patch(Rectangle((2.80, 1.12), 1.16, 0.10, fc="#CBD5E1", ec="none", zorder=3))
+    ax.add_patch(Rectangle((3.04, 0.72), 0.14, 0.44, fc="#94A3B8", ec="none", zorder=4))
+    ax.add_patch(Rectangle((3.38, 1.06), 0.44, 0.10, fc="#1D4E89", ec="none", zorder=4))
+    ax.scatter([3.60], [1.11], s=26, c="#0F766E", ec="#FFFFFF", lw=0.6, zorder=5)
+    ax.text(3.38, 0.44, "3D Map + Affordance", ha="center", va="center", fontsize=7.3, fontweight="semibold", color="#475569")
+
+    arrow((4.18, 0.94), (4.62, 0.94))
+
+    # M3 Mechanism: Top-down Collision Prune (x) + Zero-Render GPU Score + Curved Detour -> p*
+    gx, gy = 5.38, 0.56
+    ax.add_patch(Rectangle((gx, gy + 0.78), 2.48, 0.10, fc="#CBD5E1", ec="none", zorder=3))
+    ax.add_patch(Rectangle((gx + 0.52, gy + 0.34), 0.14, 0.48, fc="#94A3B8", ec="none", zorder=4))
+    ax.add_patch(Rectangle((gx + 1.40, gy + 0.72), 0.64, 0.11, fc="#1D4E89", ec="none", zorder=4))
+    ax.scatter([gx + 1.72], [gy + 0.77], s=30, c="#0F766E", ec="#FFFFFF", lw=0.6, zorder=5)
+    for cx0, cy0 in [(gx + 0.22, gy + 0.58), (gx + 0.58, gy + 0.58), (gx + 1.24, gy + 0.58), (gx + 2.14, gy + 0.58)]:
+        ax.scatter([cx0], [cy0], s=22, marker="x", c="#B91C1C", lw=1.3, zorder=5)
+    for fx0, fy0 in [(gx + 0.92, gy + 0.58), (gx + 0.92, gy + 0.24), (gx + 1.32, gy + 0.24), (gx + 2.14, gy + 0.24)]:
+        ax.scatter([fx0], [fy0], s=26, c="#93C5FD", ec="#1D4E89", lw=0.7, zorder=5)
+    ax.add_patch(Circle((gx + 0.22, gy + 0.24), 0.11, fc="#93C5FD", ec="#1D4E89", lw=0.9, zorder=6))
+    ax.text(gx + 0.22, gy + 0.24, "R", ha="center", va="center", fontsize=6.8, fontweight="bold", color="#0F172A", zorder=7)
+    ax.add_patch(Circle((gx + 1.72, gy + 0.38), 0.12, fc="#0F766E", ec="#0F172A", lw=0.8, zorder=6))
+    ax.text(gx + 1.72, gy + 0.38, "p*", ha="center", va="center", fontsize=7.0, fontweight="bold", color="#FFFFFF", zorder=7)
+    arrow((gx + 0.34, gy + 0.22), (gx + 1.58, gy + 0.35), col="#0F172A", lw=1.5, rad=0.18)
+    arrow((gx + 1.72, gy + 0.50), (gx + 1.72, gy + 0.70), col="#0F766E", lw=1.5)
+    ax.text(6.62, 0.44, "Prune (×) · GPU Opt · Policy-Response Step", ha="center", va="center", fontsize=7.5, fontweight="bold", color="#0F172A")
+
+    arrow((8.32, 0.94), (8.76, 0.94))
+
+    # M3 Output: Target Base Pose p* + 3D Arm Guide
+    ax.add_patch(Circle((9.46, 0.98), 0.20, fc="#E0F2FE", ec="#0F766E", ls="--", lw=1.1, zorder=4))
+    ax.add_patch(Circle((9.46, 0.98), 0.11, fc="#0F766E", ec="none", zorder=5))
+    ax.text(9.46, 0.98, "p*", ha="center", va="center", fontsize=7.0, fontweight="bold", color="#FFFFFF", zorder=6)
+    arrow((9.72, 0.98), (10.34, 0.98), col="#0F766E", lw=2.0)
+    ax.text(9.86, 0.44, "Base Pose p* + 3D Guide", ha="center", va="center", fontsize=7.5, fontweight="bold", color="#0F766E")
 
     # =========================================================================
-    # RIGHT COLUMN: OUTPUT (Soft Blue-Slate, Borderless) — S1 BEFORE S0!
+    # RIGHT COLUMN: OUTPUT (Soft Slate, Borderless) — S1 BEFORE S0!
     # =========================================================================
-    soft_box(11.12, 0.28, 1.70, 4.62, "#F1F5F9")
+    soft_box(11.34, 0.28, 1.70, 4.50, "#F1F5F9")
 
-    # Top: Next Scan (if Ready? = No)
-    ax.text(11.97, 4.66, "Next Scan", ha="center", va="center", fontsize=8.6, fontweight="bold", color="#0F172A", zorder=3)
-    ax.add_patch(Circle((11.56, 4.24), 0.14, fc="#93C5FD", ec="#1D4E89", lw=1.0, zorder=4))
-    ax.text(11.56, 4.24, "R", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#0F172A", zorder=5)
-    arrow((11.72, 4.28), (12.38, 4.38), col="#B45309", lw=1.7, rad=-0.22)
-    ax.text(11.97, 3.88, "20 Hz Base Shift", ha="center", va="center", fontsize=7.6, color="#64748B", fontweight="semibold", zorder=3)
+    # Top: Shift View (if Ready? = ×)
+    ax.text(12.19, 4.54, "Shift View", ha="center", va="center", fontsize=8.5, fontweight="bold", color="#0F172A", zorder=3)
+    ax.add_patch(Circle((11.80, 4.12), 0.13, fc="#93C5FD", ec="#1D4E89", lw=1.0, zorder=4))
+    ax.text(11.80, 4.12, "R", ha="center", va="center", fontsize=7.4, fontweight="bold", color="#0F172A", zorder=5)
+    arrow((11.96, 4.16), (12.56, 4.24), col="#D97706", lw=1.6, rad=-0.22)
+    ax.text(12.19, 3.76, "Active Scan", ha="center", va="center", fontsize=7.4, color="#64748B", fontweight="semibold", zorder=3)
 
-    ax.plot([11.34, 12.60], [3.58, 3.58], color="#CBD5E1", lw=0.9, zorder=3)
+    ax.plot([11.56, 12.82], [3.50, 3.50], color="#CBD5E1", lw=0.8, zorder=3)
 
-    # Middle: S1 Frozen Policy (COMES BEFORE S0!)
-    ax.text(11.97, 3.30, "S1: Run Policy", ha="center", va="center", fontsize=9.0, fontweight="bold", color="#1D4E89", zorder=3)
-    pts_s1 = [(11.38, 2.48), (12.56, 2.58), (12.56, 3.00), (11.38, 3.10)]
+    # Middle: S1: Frozen Policy
+    ax.text(12.19, 3.22, "S1: Run Policy", ha="center", va="center", fontsize=8.8, fontweight="bold", color="#1D4E89", zorder=3)
+    pts_s1 = [(11.62, 2.42), (12.76, 2.52), (12.76, 2.92), (11.62, 3.02)]
     ax.add_patch(Polygon(pts_s1, closed=True, fc="#1D4E89", ec="none", zorder=4))
-    ax.text(11.97, 2.79, "Frozen S1\n+ 3D Guide", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#FFFFFF", zorder=5)
-    ax.text(11.97, 2.24, "π0.5 / GAM / BC", ha="center", va="center", fontsize=7.5, color="#475569", fontweight="semibold", zorder=3)
+    ax.text(12.19, 2.72, "Frozen S1\n+ 3D Guide", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#FFFFFF", zorder=5)
 
-    arrow((11.97, 2.08), (11.97, 1.66), col="#0F172A", lw=2.0)
+    arrow((12.19, 2.26), (12.19, 1.78), col="#0F172A", lw=2.0)
 
-    # Bottom: S0 Low-Level Control (AFTER S1!)
-    ax.text(11.97, 1.46, "S0: 20 Hz Control", ha="center", va="center", fontsize=8.8, fontweight="bold", color="#0F766E", zorder=3)
-    ax.text(11.97, 1.12, "Real Wheel Drive\n& Arm Compliance", ha="center", va="center", fontsize=7.6, color="#334155", fontweight="semibold", zorder=3)
-    ax.text(11.97, 0.62, "Zero Teleport\n100% Collision-Free", ha="center", va="center", fontsize=7.3, fontweight="bold", color="#0F766E", zorder=3)
+    # Bottom: S0: 20 Hz Control
+    ax.text(12.19, 1.54, "S0: 20 Hz Control", ha="center", va="center", fontsize=8.6, fontweight="bold", color="#0F766E", zorder=3)
+    ax.text(12.19, 1.14, "Real Wheel Drive\n& Arm Motion", ha="center", va="center", fontsize=7.5, color="#334155", fontweight="semibold", zorder=3)
+    ax.text(12.19, 0.62, "Zero Teleport\nCollision-Free", ha="center", va="center", fontsize=7.3, fontweight="bold", color="#0F766E", zorder=3)
 
     # =========================================================================
-    # CLEAN MINIMAL CONNECTING ARROWS (ZERO EXTERNAL TEXT CLUTTER)
+    # CLEAN MINIMAL CONNECTING ARROWS
     # =========================================================================
-    arrow((2.00, 3.65), (2.36, 3.65), col="#0F172A", lw=2.0)
-    arrow((5.00, 2.66), (5.00, 2.48), col="#0F172A", lw=2.0)
-    arrow((7.64, 1.42), (7.82, 1.42), col="#0F172A", lw=2.0)
+    # Input -> Modules
+    arrow((1.90, 4.08), (2.24, 4.08), col="#0F172A", lw=1.9)
+    arrow((1.90, 2.53), (2.24, 2.53), col="#0F172A", lw=1.9)
+    arrow((1.90, 0.98), (2.24, 0.98), col="#0F172A", lw=1.9)
 
-    # Ready? = No -> Next Scan -> Module 1
-    ax.plot([9.86, 9.86, 10.96, 10.96], [1.78, 2.04, 2.04, 4.24], color="#B45309", ls="--", lw=1.6, zorder=7)
-    arrow((10.96, 4.24), (11.12, 4.24), col="#B45309", lw=1.6, ls="--")
-    ax.text(10.16, 1.92, "×", ha="center", va="center", fontsize=10.5, fontweight="bold", color="#B45309", zorder=8)
-    arrow((11.12, 4.56), (10.88, 4.56), col="#B45309", lw=1.6, ls="--")
+    # Vertical Module Handoffs (M1 -> M2 -> M3)
+    arrow((6.62, 3.36), (6.62, 3.24), col="#0F172A", lw=1.8)
+    arrow((6.62, 1.81), (6.62, 1.69), col="#0F172A", lw=1.8)
 
-    # Ready? = Yes -> S1: Run Policy
-    ax.plot([10.36, 10.96, 10.96], [1.42, 1.42, 2.79], color="#0F766E", lw=2.1, zorder=7)
-    arrow((10.96, 2.79), (11.12, 2.79), col="#0F766E", lw=2.1)
-    ax.text(10.64, 1.24, "✓", ha="center", va="center", fontsize=11.0, fontweight="bold", color="#0F766E", zorder=8)
+    # M2 Ready? = × -> Shift View -> M1
+    ax.plot([10.42, 11.14, 11.14], [2.52, 2.52, 4.12], color="#D97706", ls="--", lw=1.6, zorder=7)
+    arrow((11.14, 4.12), (11.32, 4.12), col="#D97706", lw=1.6, ls="--")
+    ax.text(10.68, 2.66, "×", ha="center", va="center", fontsize=10.0, fontweight="bold", color="#D97706", zorder=8)
+    arrow((11.32, 4.44), (11.00, 4.44), col="#D97706", lw=1.6, ls="--")
 
-    plt.tight_layout(pad=0.10)
+    # M3 -> S1: Run Policy (via M2 ✓)
+    ax.plot([11.00, 11.14, 11.14], [0.98, 0.98, 2.72], color="#0F766E", lw=2.1, zorder=7)
+    arrow((11.14, 2.72), (11.32, 2.72), col="#0F766E", lw=2.1)
+    ax.text(10.68, 2.34, "✓", ha="center", va="center", fontsize=10.0, fontweight="bold", color="#0F766E", zorder=8)
+
+    # Single clean bottom feedback line (S0 -> M1/M3)
+    ax.plot([12.19, 12.19, 1.02, 1.02], [0.26, 0.08, 0.08, 0.26], color="#64748B", ls="--", lw=1.4, zorder=7)
+    arrow((1.02, 0.16), (1.02, 0.28), col="#64748B", lw=1.4, ls="--")
+    ax.text(
+        6.62, 0.08, "  Physical Feedback  ",
+        ha="center", va="center", fontsize=7.4, fontweight="semibold", color="#475569", zorder=9,
+        bbox=dict(boxstyle="square,pad=0.06", fc="#FFFFFF", ec="none")
+    )
+
+    plt.tight_layout(pad=0.06)
     out = os.path.join(FIG_DIR, "system_overview_v5_clean.png")
     plt.savefig(out, dpi=260, facecolor="#FFFFFF")
     plt.close(fig)
@@ -315,31 +344,31 @@ def draw_clean_coupling_figure():
 
 
 def draw_clean_rua_resilience_figure():
-    """Pure, clean 2-panel RUA vs. Edge S1.5 & Drift Recovery — ZERO extra text callouts inside plots."""
+    """Pure, clean 2-panel On-Device Autonomy & Offline Resilience — NO unfair S1-free OSC bars."""
     plt.rcParams["font.family"] = "DejaVu Serif"
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 4.15), dpi=240)
     fig.patch.set_facecolor("#FFFFFF")
 
-    labels_a = ["Standard\nS2 → S1", "S1-Free\nRUA", "Ideal 5Hz\nRUA Bound", "Zero-S2\n(0 VLM)", "Edge S1.5\n(Ours)"]
-    vals_a = [0.0, 0.0, 7.1, 6.9, 28.6]
-    cols_a = ["#CBD5E1", "#94A3B8", "#64748B", "#1D4E89", "#0F766E"]
-    b_a = ax1.bar(labels_a, vals_a, color=cols_a, width=0.54, edgecolor="#1E293B", lw=0.8)
-    ax1.set_ylim(0, 36)
+    labels_a = ["Standard\nS2 → S1", "Zero-S2\n(0 VLM, All)", "Zero-S2\n(0 VLM, L8)", "Edge S1.5\n(Qwen-3B)"]
+    vals_a = [0.0, 6.9, 40.0, 28.6]
+    cols_a = ["#CBD5E1", "#64748B", "#1D4E89", "#0F766E"]
+    b_a = ax1.bar(labels_a, vals_a, color=cols_a, width=0.50, edgecolor="#1E293B", lw=0.8)
+    ax1.set_ylim(0, 48)
     ax1.set_ylabel("Unseen Kitchen SR (%)", fontsize=10.5, fontweight="bold")
-    ax1.set_title("(a) S1-Free RUA vs. Zero-S2 vs. Edge S1.5", fontsize=11.0, fontweight="bold", color="#1D4E89", pad=10)
+    ax1.set_title("(a) 100% On-Device & Zero-S2 Autonomy", fontsize=11.0, fontweight="bold", color="#1D4E89", pad=10)
     ax1.tick_params(axis="x", labelsize=8.8)
     ax1.grid(axis="y", ls="--", alpha=0.30)
     for b, v in zip(b_a, vals_a):
-        ax1.text(b.get_x() + b.get_width() / 2, v + 0.8, f"{v:.1f}%", ha="center", va="bottom", fontsize=9.2, fontweight="bold", color="#0F172A")
+        ax1.text(b.get_x() + b.get_width() / 2, v + 1.0, f"{v:.1f}%", ha="center", va="bottom", fontsize=9.2, fontweight="bold", color="#0F172A")
 
-    labels_b = ["Cloud\nOffline", "S2 Dropout\n(0 Query)", "61 cm Slip\nNo Rec.", "61 cm Slip\n+ S1.5 Rec."]
-    vals_b = [0.0, 21.4, 0.0, 28.6]
-    cols_b = ["#DC2626", "#1D4E89", "#DC2626", "#0F766E"]
-    b_b = ax2.bar(labels_b, vals_b, color=cols_b, width=0.50, edgecolor="#1E293B", lw=0.8)
+    labels_b = ["Cloud VLM\n(Offline)", "S2 Dropout\n(0 Query)", "Edge S1.5\n(Local VLM)"]
+    vals_b = [0.0, 21.4, 28.6]
+    cols_b = ["#DC2626", "#1D4E89", "#0F766E"]
+    b_b = ax2.bar(labels_b, vals_b, color=cols_b, width=0.46, edgecolor="#1E293B", lw=0.8)
     ax2.set_ylim(0, 36)
     ax2.set_ylabel("Unseen Kitchen SR (%)", fontsize=10.5, fontweight="bold")
-    ax2.set_title("(b) Offline Survival & 61 cm Slip Recovery", fontsize=11.0, fontweight="bold", color="#1D4E89", pad=10)
-    ax2.tick_params(axis="x", labelsize=8.8)
+    ax2.set_title("(b) Offline & S2-Dropout Survival", fontsize=11.0, fontweight="bold", color="#1D4E89", pad=10)
+    ax2.tick_params(axis="x", labelsize=9.0)
     ax2.grid(axis="y", ls="--", alpha=0.30)
     for b, v in zip(b_b, vals_b):
         ax2.text(b.get_x() + b.get_width() / 2, v + 0.8, f"{v:.1f}%", ha="center", va="bottom", fontsize=9.2, fontweight="bold", color="#0F172A")
@@ -355,37 +384,227 @@ def draw_clean_rua_resilience_figure():
 
 
 def draw_clean_exp17_shift_figure():
-    """Clean 1-panel empirical comparison: Zero-Training S1 Shift Signals vs. 4D Explicit 3D Probe."""
+    """
+    Clean 2-panel Zero-Training Cross-View & Flow-Matching Spatial Grounding chart
+    (Exp 17 + Exp 19A/19B) — ZERO extra floating callout boxes inside plots.
+    """
     plt.rcParams["font.family"] = "DejaVu Serif"
-    fig, ax = plt.subplots(figsize=(6.8, 4.35), dpi=240)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 4.15), dpi=240)
     fig.patch.set_facecolor("#FFFFFF")
 
-    labels = [
-        "S1 GMM\nEntropy\n(0-Train)",
-        "S1 GMM\nVariance\n(0-Train)",
-        "Map–Policy\nCosine\n(0-Train)",
-        "4D 3D Probe\n(Ours,\nUnseen)",
+    # Panel (a): RoboCasa bc_xfmr (5 Unseen Kitchens, In-Basin AUROC)
+    labels_a = [
+        "GMM Ent\n(0-Train)",
+        "Map–Pol\nCos",
+        "Cross-View\nEquiv",
+        "3D Target\nCoverage",
+        "Cross-View\n+ 3D (Ours)",
     ]
-    vals = [0.38, 0.53, 0.61, 0.81]
-    cols = ["#CBD5E1", "#94A3B8", "#1D4E89", "#0F766E"]
-    bars = ax.bar(labels, vals, color=cols, width=0.52, edgecolor="#1E293B", lw=0.8)
-    ax.axhline(0.50, color="#DC2626", ls="--", lw=1.3, label="Random Chance (0.50)")
-    ax.set_ylim(0, 0.96)
-    ax.set_ylabel("Cross-Kitchen AUROC", fontsize=10.8, fontweight="bold")
-    ax.set_title("Basin Shift Detection (5 Unseen Kitchens)", fontsize=11.5, fontweight="bold", color="#1D4E89", pad=10)
-    ax.tick_params(axis="x", labelsize=9.0)
-    ax.grid(axis="y", ls="--", alpha=0.30)
-    ax.legend(loc="upper left", fontsize=8.8, frameon=False)
-    for b, v in zip(bars, vals):
-        ax.text(
-            b.get_x() + b.get_width() / 2, v + 0.02, f"{v:.2f}",
-            ha="center", va="bottom", fontsize=9.8, fontweight="bold", color="#0F172A"
+    vals_a = [0.380, 0.553, 0.698, 0.753, 0.812]
+    cols_a = ["#CBD5E1", "#94A3B8", "#3B82F6", "#1D4E89", "#0F766E"]
+    bars_a = ax1.bar(labels_a, vals_a, color=cols_a, width=0.54, edgecolor="#1E293B", lw=0.8)
+    ax1.axhline(0.810, color="#0F766E", ls="--", lw=1.35, label="Trained 4D Probe (0.810)")
+    ax1.axhline(0.500, color="#DC2626", ls=":", lw=1.15, label="Random Chance (0.50)")
+    ax1.set_ylim(0, 1.00)
+    ax1.set_ylabel("Unseen-Kitchen AUROC", fontsize=10.5, fontweight="bold")
+    ax1.set_title("(a) RoboCasa bc_xfmr (5 Unseen Kitchens)", fontsize=11.0, fontweight="bold", color="#1D4E89", pad=10)
+    ax1.tick_params(axis="x", labelsize=8.6)
+    ax1.grid(axis="y", ls="--", alpha=0.28)
+    ax1.legend(loc="upper left", fontsize=8.3, frameon=False)
+    for b, v in zip(bars_a, vals_a):
+        ax1.text(
+            b.get_x() + b.get_width() / 2, v + 0.022, f"{v:.3f}",
+            ha="center", va="bottom", fontsize=9.0, fontweight="bold", color="#0F172A",
+            bbox=dict(boxstyle="square,pad=0.05", fc="#FFFFFF", ec="none", alpha=0.85)
         )
 
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    plt.tight_layout(pad=1.1)
+    # Panel (b): OpenPI pi0.5 (LIBERO-Spatial, Real Closed-Loop Success AUROC, 30 eps)
+    labels_b = [
+        "Map–Pol\nCos (0-Tr)",
+        "Flow Chunk\nVar (0-Tr)",
+        "3D Target\nCov (0-Tr)",
+    ]
+    vals_b = [0.468, 0.861, 0.912]
+    cols_b = ["#CBD5E1", "#1D4E89", "#0F766E"]
+    bars_b = ax2.bar(labels_b, vals_b, color=cols_b, width=0.46, edgecolor="#1E293B", lw=0.8)
+    ax2.axhline(0.500, color="#DC2626", ls=":", lw=1.15, label="Random Chance (0.50)")
+    ax2.set_ylim(0, 1.04)
+    ax2.set_ylabel("Real Task-Success AUROC", fontsize=10.5, fontweight="bold")
+    ax2.set_title("(b) OpenPI π0.5 (LIBERO, 30 Real Rollouts)", fontsize=11.0, fontweight="bold", color="#1D4E89", pad=10)
+    ax2.tick_params(axis="x", labelsize=9.2)
+    ax2.grid(axis="y", ls="--", alpha=0.28)
+    ax2.legend(loc="upper left", fontsize=8.5, frameon=False)
+    for b, v in zip(bars_b, vals_b):
+        ax2.text(
+            b.get_x() + b.get_width() / 2, v + 0.022, f"{v:.3f}",
+            ha="center", va="bottom", fontsize=9.5, fontweight="bold", color="#0F172A"
+        )
+
+    for ax in (ax1, ax2):
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+    plt.tight_layout(pad=1.3)
     out = os.path.join(FIG_DIR, "fig_1227_exp17_shift_clean.png")
+    plt.savefig(out, dpi=240, facecolor="#FFFFFF")
+    plt.close(fig)
+    return out
+
+
+def draw_pi05_e2e_figure():
+    """Slide 13: OpenPI pi0.5 (3B VLA) End-to-End SR & Base Error (Exp 6B, 45 unseen episodes)."""
+    plt.rcParams["font.family"] = "DejaVu Serif"
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 4.15), dpi=240)
+    fig.patch.set_facecolor("#FFFFFF")
+
+    regimes = ["Small\n(~17 cm)", "Medium\n(~30 cm)", "Large\n(~42 cm)", "Overall\n(45 eps)"]
+    x = np.arange(len(regimes))
+    w = 0.35
+
+    dir_sr = [86.7, 26.7, 0.0, 37.8]
+    s15_sr = [100.0, 93.3, 100.0, 97.8]
+    b1 = ax1.bar(x - w / 2, dir_sr, width=w, color="#94A3B8", edgecolor="#1E293B", lw=0.8, label="S2 Direct → π0.5")
+    b2 = ax1.bar(x + w / 2, s15_sr, width=w, color="#0F766E", edgecolor="#1E293B", lw=0.8, label="S1.5 + Frozen π0.5 (Ours)")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(regimes, fontsize=9.0)
+    ax1.set_ylim(0, 128)
+    ax1.set_ylabel("Closed-Loop Success (%)", fontsize=10.5, fontweight="bold")
+    ax1.set_title("(a) Frozen π0.5 Success Rate (5 Unseen Tasks)", fontsize=11.0, fontweight="bold", color="#1D4E89", pad=10)
+    ax1.grid(axis="y", ls="--", alpha=0.28)
+    ax1.legend(loc="upper center", ncol=2, fontsize=8.3, frameon=False)
+    for b in list(b1) + list(b2):
+        v = b.get_height()
+        ax1.text(b.get_x() + b.get_width() / 2, v + 2.0, f"{v:.1f}%", ha="center", va="bottom", fontsize=8.4, fontweight="bold", color="#0F172A")
+
+    err_init = [16.8, 29.8, 42.4, 29.7]
+    err_fin = [4.5, 3.4, 2.1, 3.3]
+    e1 = ax2.bar(x - w / 2, err_init, width=w, color="#DC2626", alpha=0.78, edgecolor="#1E293B", lw=0.8, label="S2 Coarse Arrival")
+    e2 = ax2.bar(x + w / 2, err_fin, width=w, color="#1D4E89", edgecolor="#1E293B", lw=0.8, label="After S1.5 Alignment")
+    ax2.axhline(15.0, color="#0F766E", ls="--", lw=1.35, label="π0.5 Basin (~15 cm)")
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(regimes, fontsize=9.0)
+    ax2.set_ylim(0, 52)
+    ax2.set_ylabel("Base Position Error (cm)", fontsize=10.5, fontweight="bold")
+    ax2.set_title("(b) Base Alignment Error Reduction", fontsize=11.0, fontweight="bold", color="#1D4E89", pad=10)
+    ax2.grid(axis="y", ls="--", alpha=0.28)
+    ax2.legend(loc="upper left", fontsize=8.4, frameon=False)
+    for b in list(e1) + list(e2):
+        v = b.get_height()
+        ax2.text(
+            b.get_x() + b.get_width() / 2, v + 1.0, f"{v:.1f}",
+            ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#0F172A",
+            bbox=dict(boxstyle="square,pad=0.05", fc="#FFFFFF", ec="none", alpha=0.88)
+        )
+
+    for ax in (ax1, ax2):
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+    plt.tight_layout(pad=1.3)
+    out = os.path.join(FIG_DIR, "fig_pi05_e2e_clean.png")
+    plt.savefig(out, dpi=240, facecolor="#FFFFFF")
+    plt.close(fig)
+    return out
+
+
+def draw_pi05_shift_figure():
+    """Slide 14: OpenPI pi0.5 Zero-Training Shift Detection (Exp 19A, 30 real rollouts)."""
+    plt.rcParams["font.family"] = "DejaVu Serif"
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 4.15), dpi=240)
+    fig.patch.set_facecolor("#FFFFFF")
+
+    sigs = ["Map–Policy\nCosine", "Flow Chunk\nVariance", "3D Target\nCoverage"]
+    x = np.arange(len(sigs))
+    w = 0.34
+    auc_b = [0.530, 0.850, 0.925]
+    auc_s = [0.468, 0.861, 0.912]
+    b1 = ax1.bar(x - w / 2, auc_b, width=w, color="#1D4E89", edgecolor="#1E293B", lw=0.8, label="In-Basin AUROC")
+    b2 = ax1.bar(x + w / 2, auc_s, width=w, color="#0F766E", edgecolor="#1E293B", lw=0.8, label="Real Task-Success AUROC")
+    ax1.axhline(0.500, color="#DC2626", ls=":", lw=1.2, label="Random Chance (0.50)")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(sigs, fontsize=9.2)
+    ax1.set_ylim(0, 1.08)
+    ax1.set_ylabel("Zero-Training AUROC", fontsize=10.5, fontweight="bold")
+    ax1.set_title("(a) Zero-Train Readiness Signals on π0.5", fontsize=11.0, fontweight="bold", color="#1D4E89", pad=10)
+    ax1.grid(axis="y", ls="--", alpha=0.28)
+    ax1.legend(loc="upper left", fontsize=8.2, frameon=False)
+    for b in list(b1) + list(b2):
+        v = b.get_height()
+        ax1.text(b.get_x() + b.get_width() / 2, v + 0.02, f"{v:.3f}", ha="center", va="bottom", fontsize=8.6, fontweight="bold", color="#0F172A")
+
+    # Panel (b): Flow-Matching Chunk Variance vs. Base Shift (and SR drop)
+    offs = ["0 cm", "8 cm", "20 cm", "30 cm", "40 cm", "47 cm"]
+    x2 = np.arange(len(offs))
+    sv_vars = [11.8, 7.7, 15.1, 24.7, 43.5, 24.2]
+    cols2 = ["#0F766E", "#0F766E", "#64748B", "#B91C1C", "#B91C1C", "#B91C1C"]
+    bv = ax2.bar(x2, sv_vars, width=0.52, color=cols2, edgecolor="#1E293B", lw=0.8)
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels(offs, fontsize=9.0)
+    ax2.set_ylim(0, 52)
+    ax2.set_ylabel("Flow Chunk Variance (×10⁻⁵)", fontsize=10.2, fontweight="bold")
+    ax2.set_title("(b) π0.5 Flow Variance Spikes Off-Basin", fontsize=11.0, fontweight="bold", color="#1D4E89", pad=10)
+    ax2.grid(axis="y", ls="--", alpha=0.28)
+    for b, v in zip(bv, sv_vars):
+        ax2.text(b.get_x() + b.get_width() / 2, v + 1.1, f"{v:.1f}", ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#0F172A")
+
+    for ax in (ax1, ax2):
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+    plt.tight_layout(pad=1.3)
+    out = os.path.join(FIG_DIR, "fig_pi05_shift_clean.png")
+    plt.savefig(out, dpi=240, facecolor="#FFFFFF")
+    plt.close(fig)
+    return out
+
+
+def draw_pi05_zt_d3_figure():
+    """Slide 15: OpenPI pi0.5 100% Zero-Training Design 3 E2E (Exp 21 v3, 30 real rollouts -> 96.7%!)."""
+    plt.rcParams["font.family"] = "DejaVu Serif"
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 4.15), dpi=240)
+    fig.patch.set_facecolor("#FFFFFF")
+
+    regimes = ["Small\n(~17 cm)", "Medium\n(~29 cm)", "Large\n(~41 cm)", "Overall\n(30 eps)"]
+    x = np.arange(len(regimes))
+    w = 0.35
+
+    dir_sr = [80.0, 40.0, 10.0, 43.3]
+    zt_sr = [100.0, 90.0, 100.0, 96.7]
+    b1 = ax1.bar(x - w / 2, dir_sr, width=w, color="#94A3B8", edgecolor="#1E293B", lw=0.8, label="S2 Direct → π0.5")
+    b2 = ax1.bar(x + w / 2, zt_sr, width=w, color="#0F766E", edgecolor="#1E293B", lw=0.8, label="Zero-Train Design 3 (Ours)")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(regimes, fontsize=9.0)
+    ax1.set_ylim(0, 128)
+    ax1.set_ylabel("Closed-Loop Success (%)", fontsize=10.5, fontweight="bold")
+    ax1.set_title("(a) 100% Zero-Train E2E SR on π0.5 (0 Probe)", fontsize=11.0, fontweight="bold", color="#1D4E89", pad=10)
+    ax1.grid(axis="y", ls="--", alpha=0.28)
+    ax1.legend(loc="upper center", ncol=2, fontsize=8.3, frameon=False)
+    for b in list(b1) + list(b2):
+        v = b.get_height()
+        ax1.text(b.get_x() + b.get_width() / 2, v + 2.0, f"{v:.1f}%", ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#0F172A")
+
+    err_init = [16.8, 28.9, 41.1, 28.9]
+    err_zt = [5.9, 6.3, 7.1, 6.4]
+    e1 = ax2.bar(x - w / 2, err_init, width=w, color="#DC2626", alpha=0.78, edgecolor="#1E293B", lw=0.8, label="S2 Coarse Arrival")
+    e2 = ax2.bar(x + w / 2, err_zt, width=w, color="#1D4E89", edgecolor="#1E293B", lw=0.8, label="After Zero-Train D3")
+    ax2.axhline(15.0, color="#0F766E", ls="--", lw=1.35, label="π0.5 Basin (~15 cm)")
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(regimes, fontsize=9.0)
+    ax2.set_ylim(0, 50)
+    ax2.set_ylabel("Base Position Error (cm)", fontsize=10.5, fontweight="bold")
+    ax2.set_title("(b) Zero-Train Base Alignment (0 Oracle)", fontsize=11.0, fontweight="bold", color="#1D4E89", pad=10)
+    ax2.grid(axis="y", ls="--", alpha=0.28)
+    ax2.legend(loc="upper left", fontsize=8.4, frameon=False)
+    for b in list(e1) + list(e2):
+        v = b.get_height()
+        ax2.text(
+            b.get_x() + b.get_width() / 2, v + 1.0, f"{v:.1f}",
+            ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#0F172A",
+            bbox=dict(boxstyle="square,pad=0.05", fc="#FFFFFF", ec="none", alpha=0.88)
+        )
+
+    for ax in (ax1, ax2):
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+    plt.tight_layout(pad=1.3)
+    out = os.path.join(FIG_DIR, "fig_pi05_zt_d3_clean.png")
     plt.savefig(out, dpi=240, facecolor="#FFFFFF")
     plt.close(fig)
     return out
@@ -393,7 +612,7 @@ def draw_clean_exp17_shift_figure():
 
 if __name__ == "__main__":
     p1 = draw_clean_system_overview()
-    p2 = draw_clean_coupling_figure()
-    p3 = draw_clean_rua_resilience_figure()
-    p4 = draw_clean_exp17_shift_figure()
+    p2 = draw_pi05_e2e_figure()
+    p3 = draw_pi05_shift_figure()
+    p4 = draw_pi05_zt_d3_figure()
     print("Generated:", p1, p2, p3, p4)

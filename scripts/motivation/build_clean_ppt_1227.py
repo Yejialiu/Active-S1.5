@@ -23,13 +23,13 @@ DST_PPT = "/data/yjliu/robot/NWMM/ppt/Yejia_Liu_Active_Sensing_Mobilization_Syst
 SCRIPT_MD = "/data/yjliu/robot/NWMM/docs/ppt_speaking_script_1227.md"
 
 FIG_ARCH = os.path.join(FIG_DIR, "system_overview_v5_clean.png")
-FIG_COUP = os.path.join(FIG_DIR, "fig_1227_coupling_clean.png")
-FIG_EXP17 = os.path.join(FIG_DIR, "fig_1227_exp17_shift_clean.png")
-FIG_RUA = os.path.join(FIG_DIR, "fig_1227_rua_resilience_clean.png")
+FIG_PI05_E2E = os.path.join(FIG_DIR, "fig_pi05_e2e_clean.png")
+FIG_PI05_SHIFT = os.path.join(FIG_DIR, "fig_pi05_shift_clean.png")
+FIG_PI05_ZT = os.path.join(FIG_DIR, "fig_pi05_zt_d3_clean.png")
 FIG_KEY = os.path.join(FIG_DIR, "key_idea_3d_pipeline.png")
 
-DEMO_MP4 = "/data/yjliu/robot/NWMM/results/motivation/videos/s2s1_rua_s15_coupled_demo_v2.mp4"
-DEMO_POSTER = "/data/yjliu/robot/NWMM/results/motivation/videos/keyframes_clean_1227/stage3b_coupled_pass.png"
+DEMO_MP4 = "/data/yjliu/robot/NWMM/results/motivation/videos/pi05_zero_train_demo.mp4"
+DEMO_POSTER = "/data/yjliu/robot/NWMM/results/motivation/videos/keyframes_pi05_demo/stage2b_pi05_pass.png"
 
 FONT = "Georgia"
 NAVY = RGBColor(0x1D, 0x4E, 0x89)
@@ -98,20 +98,20 @@ SPEAKER_NOTES = [
     (
         "Slide 1: Title",
         "各位老师好，今天汇报我们在移动机器人 Active-Sensing Mobilization 上的最新进展。\n\n"
-        "结合上周两位老师的建议，这周我主要推进了四件事：第一，把定位收束到 100% 端侧 Local 的轻量 3D 耦合运行时；"
-        "第二，正面补充了和无 S1 的 RUA（Skydive / GPT-Ada）、英伟达端侧全栈 SuperSONIC 以及 π1 的对比与实测；"
-        "第三，把 S1.5 和上下层 S2、S1 的双向紧耦合做实，跑通了无 S2 自适应和 20 ms 车轮打滑恢复；"
-        "第四，用我们自己的零特权系统重录了更直观的第三人称三阶段对比 Demo。"
+        "结合上周两位老师的建议，这周我主要推进了四件事：第一，把定位收束到 100% 端侧 Local 的轻量 3D 空间智能层；"
+        "第二，正面补充了和无 S1 的 RUA（Skydive / ORA / StreamRUA）、英伟达端侧全栈 SuperSONIC 以及 π1 的系统定位对比；"
+        "第三，把 S1.5 的核心设计收束成统一的三模块零训练空间耦合——直接利用主动物理视角变化提取冻结 S1 隐含的空间知识（在 RoboCasa 和 π0.5 上零训练达到 0.812 和 0.912 AUROC）；"
+        "第四，用我们自己的零特权系统重录了对应新版三模块设计的第三人称对比 Demo。"
     ),
     # Slide 2
     (
         "Slide 2: Background",
         "先看 Background。上次讨论李老师提了一个特别关键的问题：如果现在有新范式干脆不用 S1，那 S2 和 S1 之间的 Gap 还在不在？\n\n"
-        "我们实测之后发现，这个鸿沟本质上不是两个模型拼接的接口问题，而是 2D 视觉语义空间到机器人 3D 物理操作空间之间的 Embodiment Gap。"
+        "我们分析并实测之后发现，这个鸿沟本质上是 2D 视觉语义空间到机器人 3D 物理操作空间之间的 Embodiment Gap。"
         "高层 S2（比如 VLM 或视频基模）很擅长泛化语义，但在未见场景里停得不够准，普遍偏 35 到 40 cm，近距离还会被遮挡或者把背景墙框进来。\n\n"
-        "这个问题会同时击穿两类系统：对冻结的 S1 策略（比如 π0.5、GAM），离开大约 15 cm 的操作盆地成功率直接掉到 0%；"
-        "而对不要 S1、直接用 VLM 输出 3D 航点调底层 IK/OSC 的 RUA 系统，底盘没到位加上缺乏高频接触柔顺性，实测也只有 0% 到 7.1%。\n\n"
-        "所以我们的定位非常明确：不做云端重算，专注端侧 Local 优化——做一个不到 2 GB 显存、20.5 ms 零渲染、零重训的显式 3D 中间层 S1.5，纯端侧跑通。"
+        "这直接导致冻结的 S1 策略（比如 π0.5、GAM）离开大约 15 cm 的操作盆地成功率直接掉到 0%；"
+        "而不用 S1 的云端 RUA 范式也面临云端依赖、单步推理慢以及缺少显式 3D 底盘优化的问题。\n\n"
+        "所以我们的定位非常明确：不做云端重算，专注端侧 Local 优化——做一个不到 2 GB 显存、~20 ms 零渲染、零重训的显式 3D 空间智能层 S1.5，纯端侧跑通。"
     ),
     # Slide 3
     (
@@ -125,11 +125,11 @@ SPEAKER_NOTES = [
     (
         "Slide 4: Positioning vs. Embodied AI Paradigms",
         "这一页把我们放在当前五类主流具身范式里做正面对比。\n\n"
-        "第一行是不用 S1 的 RUA 范式（如 Skydive / GPT-Ada 以及开源代表 ORA / StreamRUA）：它在固定底座桌面任务上靠多轮视觉推理与写代码/流式纠偏很强，但在移动操作上有三个真实短板：① 强依赖云端大模型（断网 0%），且端到端耗时慢——开源实测单步决策约 0.7–1.3 s、单条任务普遍 25 s 到数分钟；② 缺少显式度量 3D 底盘可行域优化；③ 遇到精细接触难任务时（比如 StreamRUA 在 LIBERO-PRO 上）自己也不得不回退调用 π0.5（S1），我们受控消融里纯 3D 航点 OSC 哪怕给 5 Hz 完美 3D 感知也只有 0%–7.1%。\n"
+        "第一行是不用 S1 的 RUA 范式（如 Skydive / GPT-Ada 以及开源代表 ORA / StreamRUA）：它在固定底座桌面任务上靠多轮视觉推理与写代码/流式纠偏很强，但在移动操作上有三个真实短板：① 强依赖云端大模型（断网 0%），且端到端耗时慢——开源实测单步决策约 0.7–1.3 s、单条任务普遍 25 s 到数分钟；② 缺少显式度量 3D 底盘可行域优化；③ 遇到精细接触难任务时（比如 StreamRUA 在 LIBERO-PRO 上）自己也不得不回退调用 π0.5（S1）。\n"
         "第二行是英伟达的 SuperSONIC：不是不要 S1，而是把导航、地形和操作全栈统一重训进单个大 S1（Qwen3.5-9B 或 GR00T 2，配 TAPNext++ 2D 点追踪）+ 50 Hz 全身 RL 控制器 S0（Motion/Intention Token）。它纯端侧跑在 Jetson Thor 上很强，但代价是 256 张 GPU、1 万多小时 Sim+Real 数据从头统一训练，无法零成本复用现成冻结策略。\n"
-        "第三行是动作原生 VLA/WAM（π1、π0.5、GAM）：接触动力学很强，但非常吃底盘相对位置，42 cm 粗到达下直接 0%，它们正是 S1.5 最直接赋能的下游。\n"
+        "第三行是动作原生 VLA/WAM（π1、π0.5、GAM）：接触控制很强，但非常吃底盘相对位置，42 cm 粗到达下直接 0%，它们正是 S1.5 最直接赋能的下游。\n"
         "第四行 Mobi-π/N2M 要么离线 3DGS 太慢，要么盲于实时遮挡。\n\n"
-        "最后一行是我们的 Coupled S1.5：面向模块化、零重训复用冻结 S1 的场景，100% 端侧（<2 GB 显存）、在线 2 cm 稀疏体素，用 20.5 ms 底盘对齐加 0.37 ms 末端微调，把 π0.5 直接拉到 97.8%。"
+        "最后一行是我们的 S1.5 Shared Spatial Intelligence：面向模块化、零重训复用冻结 S1 的场景，100% 端侧（<2 GB 显存）、在线 2 cm 稀疏体素，用 ~20 ms 零训练底盘对齐把 π0.5 直接拉到 97.8%。"
     ),
     # Slide 5
     (
@@ -157,96 +157,77 @@ SPEAKER_NOTES = [
     (
         "Slide 8: Two Core Challenges",
         "按杨老师的建议，我们把挑战收敛成最核心的两个：\n\n"
-        "第一个是上下层的双向紧耦合（Tight Bidirectional Coupling）。3D 模块绝对不能像外挂一样游离在 S2 和 S1 之外——后面消融会证明，只按纯 3D 几何去摆位成功率是 0%。"
-        "它必须向上去审计和纠偏 S2 的近距 2D 框失真，向中结合 S1 自己的相机视角和运动学盆地把底盘摆准，向下在 20 Hz 执行时实时微调机械臂并盯住底盘打滑。\n\n"
-        "第二个是端侧实时轻量与鲁棒执行。不依赖云端视频流、不做慢速 3DGS 和在线渲染，在不到 2 GB 显存内把底盘优化压到 ~20 ms、动作微调压到 0.37 ms，同时在 S2 掉线甚至完全没有 S2 时都能安全跑下去。"
+        "第一个是如何零重训地把冻结 S1 隐含的空间知识挖掘出来、实现自然双向耦合。后面消融会证明，只按纯 3D 几何摆位成功率是 0%；同时单视角下冻结 S1 又容易 OOD 过度自信。"
+        "因此核心难点在于：不重训 S1、也不依赖外挂大模型，在共享 3D 空间里通过主动物理视角变化，把 S2 语义、S1 动作意图与 3D 几何统一起来，自然判断就绪度并指引底盘移动。\n\n"
+        "第二个是端侧实时轻量与自主鲁棒。不依赖云端视频流、不做慢速 3DGS 和在线渲染，在不到 2 GB 显存内把底盘优化压到 ~20 ms，同时在 S2 掉线甚至无 S2 时都能纯端侧安全运行。"
     ),
     # Slide 9
     (
         "Slide 9: Problem Formulation",
         "把问题定义说清楚，不绑死任何特定下游策略。\n\n"
         "输入就是 S2 停下来的粗到达位姿、机器人机载 RGB-D、目标语义标签、里程计，以及任意一个冻结不重训的 S1 策略。\n"
-        "输出是在线维护的 2 cm 稀疏 3D 体素图，以及经过碰撞与就绪度验证的目标底盘位姿。\n"
-        "目标很简单：不重训下游 S1，只靠驱动 20 Hz 移动底盘加上在线 3D 引导，把冻结策略送进它的高效执行盆地。\n"
+        "输出是在线维护的 Policy-Grounded 2 cm 3D 体素图，以及经过跨视角一致性和碰撞验证的目标底盘位姿。\n"
+        "目标很简单：不重训下游 S1，只靠主动视角变化与 20 Hz 移动底盘把冻结策略送进它的高效执行盆地。\n"
         "全程守住四条硬约束：零 3DGS、零在线图像渲染、零仿真器特权、实时 25 ms 以内且 100% 无碰撞。"
     ),
     # Slide 10
     (
         "Slide 10: Key Idea",
-        "这一页直观讲清楚 3D 模型怎么建、又怎么用来调位置。\n\n"
-        "上面第一步是在线建 2 cm 稀疏 3D 图：拿到 VLM 给的 2D 框之后，先按前景深度过滤把框里漏进来的背景墙剔掉，再结合机载深度和里程计把多视角点云融进 2 cm 体素网格——分别记下目标体素、底盘高度障碍物，并用 PCA 在线算出目标表面法向。\n\n"
-        "下面第二步是零渲染 GPU 位姿优化：围绕目标撒候选底盘点，先剔掉会碰撞的位置，再把 3D 体素直接批量投影到候选相机视锥里，20.5 ms（49 Hz）同时打分可见性、底盘安全余量、臂展可达性和法向对齐，挑出最优位姿交给 20 Hz 轮式底盘开过去，再启动冻结 S1。"
+        "这一页讲清楚我们的核心思路：怎么在共享 3D 空间里把 S2 语义和冻结 S1 的动作意图结合起来。\n\n"
+        "第一步是在线建 Policy-Grounded 2 cm 3D 地图：拿到 VLM 给的 2D 框后，先按前景深度过滤剔掉背景墙，把多视角 RGB-D 点云融进 2 cm 稀疏体素；同时把冻结 S1 的多视角预测动作射线也投进同一张 3D 地图，交汇锁定真正的 3D 操作区（Affordance）和表面法向。\n\n"
+        "第二步是跨视角一致性检验与零训练底盘优化：通过主动物理视角变化检验 S1 预测轨迹在世界 3D 坐标下是否收敛到目标区域，然后在共享 3D 地图上剔除碰撞后做 ~20 ms 零渲染 GPU 位姿优化与在线策略响应微调，驱动 20 Hz 真实底盘开进盆地，再交给冻结 S1 执行。"
     ),
     # Slide 11
     (
         "Slide 11: System Overview",
-        "这张系统架构图按左中右拆成 Input、Design（S1.5 共享持久 3D 地图底座）和 Output（S1 → S0）三列，把和上下层的耦合直接融入三个核心模块内部设计中：\n\n"
-        "模块 1（上方米色）把 S2 的 2D Box 经前景深度过滤锚定为 2 cm 持久 3D Object Slot，并内置 3D Sanity Audit 反向压低 60% 近距误差。\n"
-        "模块 2（左下青色）在 GPU 上 20.5 ms 零渲染优化底盘位姿，内部直接融合 S1 真实相机外参、轻量 4D 探针（0.81 AUROC）以及 20.8 ms 持久 3D 地图打滑重规划。\n"
-        "模块 3（右下浅黄）负责盆地就绪门控：未就绪则触发 20 Hz 侧移主动扫描补全 3D；就绪后以 0.37 ms/step 注入距离门控 3D 接近残差与避障盾，驱动冻结 S1 并交由 20 Hz S0 底层执行。"
+        "这张系统架构图把整个 S1.5 收束成共享 3D 空间智能的三个连续设计模块（全部基于同一张持久 3D 地图，无需重训 S1）：\n\n"
+        "模块 1（Policy-Grounded 3D Spatial Memory）：回答“操作什么、在哪操作”。把 S2 语义点云、RGB-D 障碍物与冻结 S1 的预测动作射线投进同一张 2 cm 持久 3D 地图，在线提取 3D 操作区域（Affordance Slot）与表面法向，并同步审计 S2 近距误检。\n"
+        "模块 2（Cross-View Policy Consistency）：回答“冻结 S1 准备好了吗”。利用机器人主动扫描时的多视角物理移动，把不同视角下 S1 预测轨迹投到世界 3D 坐标系——若收敛到目标区域说明进入盆地（✓），若发散或偏离目标说明处于分布偏移（×），无需额外训练分类器。\n"
+        "模块 3（Policy-Responsive Base Mobilization）：回答“底盘该怎么动”。在共享 3D 地图上剔除碰撞后做零渲染 GPU 位姿优化，结合在线策略响应微调将底盘精准送入盆地，执行期辅以距离门控 3D 引导，并通过底部统一物理反馈回路应对里程计打滑。"
     ),
-    # Slide 12 (Four-Layer Zero-Retrain Coupling)
+    # Slide 12 (Upgraded to 3-Design Zero-Training Spatial Coupling on π0.5)
     (
-        "Slide 12: Four-Layer Zero-Retrain Runtime Coupling",
-        "这一页把共享持久 3D 地图作为统一空间底座的四层零重训耦合展开说明——全程不改 S1 和 S2 一行权重：\n\n"
-        "① Perception（S1.5 ↔ S2）：把一次性 2D Box 锚定为持久 3D Object Slot，通过 3D Sanity Gate 反向审计 S2，把近距 3D 误差降低 60%（并支持 0-VLM Zero-S2）。\n"
-        "② Planning（S1 → S1.5）：把 S1 真实相机视锥与轻量 4 维几何就绪度探针（跨未见厨房 AUROC 0.81）注入 20.5 ms GPU 位姿优化，把未见厨房成功率从 0% 拉到 25.0%。\n"
-        "③ Control（S1.5 → S1）：执行期持续以 0.37 ms/step 注入距离门控 3D 接近残差与避障盾（进入 9 cm 接触区自动归零交还 S1 柔顺控制），成功率提到 32.1%（L8 从 0% 飙到 75%）。\n"
-        "④ Drift / Map（S0 → S1.5）：实时监测 S0 车轮里程计打滑，遇到 61 cm 物理打滑时直接复用持久 3D 地图在 20.8 ms 内零 VLM 重规划拉回盆地，成功率 100% 恢复到 28.6%。"
+        "Slide 12: Three-Module Zero-Training Spatial Coupling",
+        "这一页把刚刚 Overview 里的三个核心设计摊开讲清楚——全部在 3B 冻结 VLA（OpenPI π0.5）上实现零重训耦合：\n\n"
+        "第一，Design 1：Policy-Grounded 3D Spatial Memory（S2 ↔ Map ↔ S1）。把 S2 语义框、RGB-D 障碍物与冻结 π0.5 的多步预测动作轨迹投进同一 2 cm 持久 3D 空间，锁定真正要操作的 3D Affordance 区域与表面法向。\n"
+        "第二，Design 2：Cross-View & Flow-Matching Policy Consistency（S1 ↔ Map）。直接读取冻结 π0.5 原生的 Flow-Matching Chunk 方差（AUROC 0.861）与预测轨迹到 3D 目标槽位的 3D Target Coverage（AUROC 0.912），零训练精准判别当前是否进入操作盆地。\n"
+        "第三，Design 3：Policy-Responsive Base Mobilization（Map ↔ S0 ↔ S1）。在共享 3D 地图上剔除碰撞后，用 π0.5 自己的零训练策略响应打分在线优选底盘位姿，0 训练探针、0 真值位姿就把总成功率从 43.3% 拉到 96.7%（大偏差档 10% → 100%），直接追平有先验的完整 S1.5（97.8%）。"
     ),
-    # Slide 12
+    # Slide 13 (Results 1: π0.5 End-to-End Performance — Exp 6B)
     (
-        "Slide 13: Results — SOTA VLA & WAM",
-        "下面看实验结果。第一组在 LIBERO-Spatial 的 5 个未见任务（45 条粗到达 episode）上测两个最强的冻结基座模型：3B VLA（π0.5）和 14 GB WAM（GAM）。\n\n"
-        "看左边图 (a)：直接从 S2 粗到达执行，π0.5 总成功率只有 37.8%，GAM 只有 22.2%，在大误差档两个模型都是 0%。加上我们的 S1.5 之后，不改一行权重，π0.5 拉到 97.8%，GAM 拉到 93.3%，大误差档双双从 0% 提到 100%。\n\n"
-        "右边图 (b) 可以看到原因：不管初始粗到达偏了 16.8 cm、29.8 cm 还是 42.4 cm，S1.5 都稳定把底盘误差压进 5 cm 以内（大误差档 42.4 cm 压到 2.1 cm）。"
+        "Slide 13: Results — 3B VLA (π0.5) End-to-End",
+        "下面所有实验结果全部聚焦在 3B SOTA VLA（OpenPI π0.5）上。第一组在 LIBERO-Spatial 的 5 个严格未见任务、45 条粗到达 episode 上测试完整 S1.5 对冻结 π0.5 的赋能效果。\n\n"
+        "看左边图 (a)：直接从 S2 粗到达执行，π0.5 总成功率只有 37.8%（17/45），在中偏差档掉到 26.7%，大偏差档（~42 cm）直接 0%。加上我们的 S1.5 后，不改一行权重，总成功率拉到 97.8%（44/45），大偏差档直接从 0% 飙到 100%。\n\n"
+        "右边图 (b) 可以看到原因：不管初始粗到达偏了 16.8 cm、29.8 cm 还是 42.4 cm，S1.5 都稳定把底盘误差压进 5 cm 以内（大偏差档 42.4 cm 压到 2.1 cm）。"
     ),
-    # Slide 13
+    # Slide 14 (Results 2: π0.5 Zero-Training Shift Detection — Exp 19A)
     (
-        "Slide 14: Results — Unseen RoboCasa Kitchens",
-        "第二组实验放到遮挡更重、布局差异更大的 5 个未见 RoboCasa 厨房，一共跑了 348 条真实 rollout，测冻结的标准 BC-Transformer（ResNet-18 + 18.9M GPT 策略）和 1500-demo 导航增强的 BC-Nav。\n\n"
-        "左边图 (a) 是跨厨房总成功率：S2 直接执行只有 2.3%，按视野最好选位姿（Best-View 3D）是 9.2%，单视角 S1.5 提到 14.9%，加上多视角主动扫描的完整 S1.5 拉到 19.5%。\n\n"
-        "右边图 (b) 拆到具体任务可以看到，多视角扫描在遮挡最严重的微波炉任务（TurnOnMicrowave）上收益最明显，从单视角的 3.3% 直接跳到 20.0%。"
+        "Slide 14: Results — Zero-Training Shift Detection on π0.5",
+        "第二组实验直接回答：能不能完全去掉外挂分类器，零训练判别冻结 π0.5 是否偏离了操作盆地？我们在 5 个未见任务（30 条真实闭环 rollout）上做了零训练实证。\n\n"
+        "看左边图 (a)：只看单帧 Map–Policy 余弦只有 0.468（接近随机）；而直接读冻结 π0.5 原生的 Flow-Matching Action-Chunk 方差，预测真实任务成功的 AUROC 就高达 0.861（盆地内 0.850）；把 π0.5 的多步预测轨迹投进共享 3D 地图算 3D Target Coverage，预测真实任务成功的 AUROC 更是达到 0.912（盆地内 0.925）！\n\n"
+        "看右边图 (b) 可以直观看到物理机理：在 0–8 cm 盆地内（100% 成功），π0.5 的 Flow 方差很低且稳定；一旦偏移到 30–40 cm（0% 成功），Flow 方差立刻暴涨到 43.5×10⁻⁵，零训练即可精准触发底盘重对齐。"
     ),
-    # Slide 15
+    # Slide 15 (Results 3: π0.5 100% Zero-Training Design 3 E2E — Exp 21 v3)
     (
-        "Slide 15: Results — Bidirectional Coupling Proof",
-        "这一页用严格的消融证明 S1.5 真的不是独立外挂，而是和 S2、S1 深度双向耦合的。\n\n"
-        "看左边图 (a) 5 个未见厨房的配对测试：标准 S2→S1 是 0%；如果把 S1 探针拿掉、只按纯 3D 几何法向停在正前方（Decoupled 3D Only），成功率依然是 0%；反过来如果不动底盘、只拿 3D 图去引导机械臂（3D→S1 No Move），也还是 0%。\n"
-        "只有先做宏观底盘耦合（S1.5 Base Only）才跳到 25.0%，再加上每步 0.37 ms 的微观 3D→S1 动作引导（Full Coupled），总成功率进一步提到 32.1%，其中原本纯调姿 0% 的未见厨房 L8 直接飙到 75%。\n\n"
-        "看右边图 (b) 上行 S1.5→S2 反馈：在近距 FOV 饱和场景下，双向 3D 审计把本地 Qwen2.5-VL-3B 的 3D 质心误差从 59.9 cm 压到 23.9 cm（降了 60%），底盘误差从 33.3 cm 压进 13.5 cm 盆地以内。"
+        "Slide 15: Results — 100% Zero-Training Design 3 on π0.5",
+        "第三组实验把刚刚的发现直接跑成 100% 零训练的端到端闭环：彻底去掉任何训练探针、Pose Teacher 和真值位姿，仅靠共享 3D 桌面/物体几何加上冻结 π0.5 自己的 Flow 方差与 3D Target Coverage 在线优选底盘位姿。\n\n"
+        "看左边图 (a)：在 5 个未见任务、30 条真实闭环 episode 上，完全零训练的 Design 3 把 π0.5 的总成功率从 43.3%（13/30）一路拉到 96.7%（29/30），小偏差档和大偏差档双双做到 100.0%（大偏差档 10% → 100%），直接追平完整有先验 S1.5（97.8%）！\n\n"
+        "右边图 (b) 显示平均底盘误差从 28.9 cm 精准压到 6.4 cm（大偏差档 41.1 cm 压到 7.1 cm），彻底验证了仅靠冻结 VLA 自身的隐含空间知识就能在零训练下完成高精度移动操作对齐。"
     ),
-    # Slide 16 (NEW: Zero-Training Intrinsic Shift Ablation — Exp 17)
+    # Slide 16 (Core Contributions)
     (
-        "Slide 16: Why 4D 3D Probe? Zero-Training Shift Study",
-        "老师可能会问：既然要判断冻结 S1 有没有偏离分布（Shift），能不能完全不训 4 维探针，直接读冻结 S1 自己的原生不确定性？我们专门在 5 个未见厨房上做了零训练实证。\n\n"
-        "结果非常诚实：左边前两根柱子，直接读冻结 S1 自己的 GMM 动作方差（AUROC 0.53）和模态熵（0.38）几乎是随机的。原因是纯模仿学习策略存在严重的 OOD Overconfidence——即使偏了 45 cm，它依然输出方差极小（1e-5 级）的“自信错误动作”。\n"
-        "第三根柱子是我们提出的零训练 Map–Policy 对齐（看冻结 S1 预测末端方向与共享 3D 地图目标槽位方向的余弦一致性，耗时约 16.5 ms），它是唯一呈正向区分力的零训练信号（AUROC 0.61，在 L7 达到 0.85 vs 0.34），很有潜力作为后续零样本扩展方向。\n"
-        "而当前系统采用的轻量 4 维 Explicit 3D 几何探针，在未见厨房上已经稳定达到 0.81 AUROC，这正是我们在 Planning 层采用它的实证依据。"
-    ),
-    # Slide 17
-    (
-        "Slide 17: Results — RUA vs. Edge S1.5, Zero-S2 & Recovery",
-        "这一页看两个核心问题：去掉 S1 用纯 3D 航点 OSC 的物理局限，以及我们端侧方案在断网、无 S2 和实时打滑下的鲁棒性。\n\n"
-        "看左边图 (a)：针对 RUA 范式，需要客观说明——真实强 RUA（如 Skydive / ORA / StreamRUA）靠多轮推理与写代码在固定底座桌面任务上很强，但瓶颈在于云端依赖、单步 0.7–1.3 s 延迟与单条 25 s–7 min 高耗时，且难接触任务仍需回退 S1。这里我们用受控的 S1-Free 3D OSC 消融验证纯物理接触瓶颈：直接从粗到达执行是 0%，哪怕给它 5 Hz 零误差完美 3D 感知（Ideal 5Hz RUA Bound），甚至把底盘直接放在 0 cm 真值中心，铰接关门也只有 0%–7.1%，说明精细接触离不开本地高频 S1。\n"
-        "第四根柱子是完全不要 VLM 的 Zero-S2 模式，靠冻结 S1 自身梯度显著性加 3D 几何在 L8 上做到 40% 成功率；第五根是我们 100% 端侧零特权方案（本地 Qwen2.5-VL-3B + S1.5 + S1），做到 28.6%，追平仿真器真值分割。\n\n"
-        "看右边图 (b)：纯云端断网直接 0%；而我们哪怕 S2 到达后彻底掉线（0 次后续查询），靠持久 3D 地图仍维持 21.4%。最右边我们在关门中途注入 61 cm 物理车轮打滑：无 S1.5 时直接 0%，而 S1.5 检测到出盆地后安全收臂、20.8 ms 纯 GPU 零 VLM 重规划拉回，成功率 100% 恢复到 28.6%。"
-    ),
-    # Slide 18
-    (
-        "Slide 18: Core Contributions",
+        "Slide 16: Core Contributions",
         "最后总结三点核心贡献：\n\n"
-        "第一，跨范式实证了移动操作的物理具身鸿沟：粗到达不仅会击穿最强冻结 VLA/WAM（掉到 0%），同样会击穿无 S1 的 5 Hz RUA（0%–7.1%），而零重训 S1.5 把 π0.5 和 GAM 拉到 97.8% 和 93.3%。\n"
-        "第二，构建了以共享持久 3D 地图为底座的四层双向紧耦合：向上审计 S2 降 60% 误差，宏观 20.5 ms 对齐底盘（实证 4D 3D 探针 0.81 AUROC 优于过自信的 S1 GMM 方差 0.53），微观 0.37 ms 引导机械臂，遇 61 cm 打滑 20.8 ms 零 VLM 恢复。\n"
-        "第三，实现了 100% 端侧零特权闭环（<2 GB 显存），断网仍保持 21.4% 存活率，并支持 0 VLM 的 Zero-S2 自适应。"
+        "第一，实证了移动操作中 S2 到 3B VLA（π0.5）的物理具身鸿沟：42 cm 粗到达直接让冻结 π0.5 掉到 0%，而零重训 S1.5 将其总成功率从 37.8% 拉到 97.8%（大误差档 0% → 100%）。\n"
+        "第二，提出了基于共享 3D 空间智能的三模块零训练耦合：利用冻结 π0.5 原生 Flow-Matching Chunk 方差（0.861 AUROC）与 3D 轨迹覆盖度（0.912 AUROC），在 0 训练探针、0 真值位姿下把端到端成功率从 43.3% 拉到 96.7%（大偏差档 10% → 100%，底盘误差压至 6.4 cm）。\n"
+        "第三，实现了 100% 端侧轻量架构（<2 GB 显存、~20 ms 零渲染优化），无需云端重算或策略重训即可无缝赋能冻结 VLA。"
     ),
-    # Slide 19
+    # Slide 17 (Demo)
     (
-        "Slide 19: Demo",
-        "最后放一段用我们自己零特权系统在未见厨房 L7（初始离盆地 48.3 cm）录制的第三人称三阶段对比 Demo，全程零瞬移，重点展示了 3D 地图怎么在线一步步建起来，以及和基线的直观对比。\n\n"
-        "第一段红色标签是标准 S2+S1：没有 3D 空间记忆，机器人停在 48 cm 外，机械臂直接挥空，柜门纹丝不动。\n"
-        "第二段紫色标签回到完全相同的起点跑无 S1 的 RUA：只靠单视角 3D 航点不调底盘，机械臂卡在臂展和合页角度极限上依然关不上。\n"
-        "第三段青绿色标签再次回到同一起点开启我们的端侧 Coupled S1.5：首先可以看到第一视角的橙色相机光线把前景深度滤出的目标点云投成 2 cm 稀疏体素；接着底盘 20 Hz 真实侧移做主动视差扫描，第二视角橙色光线叠加融合补全被遮挡的柜门体素，在线算出黄色 3D 质心和青绿色 PCA 表面法向；然后 GPU 零渲染剔除碰撞红叉并锁定绿星目标位姿，20 Hz 底盘把误差从 48 cm 压到 10.7 cm，最后绿色 0.37 ms 3D 引导箭头牵引冻结 S1 一把把柜门关严。谢谢各位老师！"
+        "Slide 17: Demo",
+        "最后放一段在 LIBERO-Spatial 未见任务上录制的 3B VLA（OpenPI π0.5）两阶段高清对比 Demo，全程 100% 零训练、零真值位姿：\n\n"
+        "第一段红色是 Standard S2 + 冻结 π0.5 直接执行：底盘偏离 39 cm，中图可以看到 π0.5 预测的多步 3D 动作轨迹（红色）明显发散偏离黑碗，最终机械臂抓空失败。\n"
+        "第二段青绿色回到同一起点开启我们的 S1.5 Shared Spatial Intelligence（0-Train）：首先 Design 1+2 读取冻结 π0.5 自身的高 Flow-Matching 方差自动检测到处于 OOD 偏移，并在共享 3D 桌面地图上零训练锁定安全目标位姿 p*；接着 Design 3 把底盘误差从 39 cm 压进 14 cm 盆地内，π0.5 的 Flow 方差显著下降、预测轨迹精准收敛到黑碗，最终冻结 π0.5 稳稳抓起黑碗放进盘子（PASS · Bowl Placed）。谢谢各位老师！"
     ),
 ]
 
@@ -265,8 +246,8 @@ def build_clean_ppt():
         s_bg, 0.65, 1.65, 12.00, 4.90,
         [
             ("2D Semantics ≠ 3D Execution", "High-level S2 models stop ~35–40 cm off with live occlusions in unseen scenes."),
-            ("Breaks Both S1 & S1-Free RUA", "Frozen VLA/WAM collapse off-basin (0% SR); S1-free RUA stalls at 0–7.1% SR."),
-            ("Our Focus — Edge 3D Runtime", "Lightweight (<2 GB, 20.5 ms), zero-retrain 3D layer running 100% on-device."),
+            ("Execution & Cloud Limits", "Frozen VLA/WAM drop to 0% off-basin; cloud RUA lacks on-device 3D base opt."),
+            ("Our Focus — Edge 3D Spatial Layer", "Lightweight (<2 GB, ~20 ms), zero-retrain 3D intelligence running 100% on-device."),
         ],
         pt=22.0, space_after=28
     )
@@ -279,10 +260,10 @@ def build_clean_ppt():
     RA.add_bullets(
         s_ch, 0.65, 1.75, 12.00, 4.70,
         [
-            ("1. Tight Bidirectional Coupling", "Pure 3D geometry fails (0% SR); S1.5 must audit S2 upward, align S0 to S1's basin, and guide S1 downward."),
-            ("2. Real-Time On-Device Execution", "No cloud streaming or slow 3DGS — run in ~20 ms (<2 GB VRAM) and survive S2 dropouts or Zero-S2 mode."),
+            ("1. Zero-Retrain Spatial Coupling", "Pure 3D geometry fails (0% SR) and single-view S1 is overconfident; must reveal S1's implicit 3D knowledge via physical viewpoint changes."),
+            ("2. Real-Time On-Device Mobilization", "No cloud streaming or slow 3DGS — optimize base pose in ~20 ms (<2 GB VRAM) and survive S2 dropouts or Zero-S2 mode."),
         ],
-        pt=22.0, space_after=34
+        pt=21.5, space_after=34
     )
 
     # 3) Slide 8 (idx 7 -> becomes Slide 9): Problem Formulation (ZERO ALGEBRA!)
@@ -308,12 +289,12 @@ def build_clean_ppt():
             el = sp._element
             el.getparent().remove(el)
     RA.set_white_bg(s_ki)
-    add_single_line_title(s_ki, "Key Idea: Explicit 3D S1.5 Middleware")
+    add_single_line_title(s_ki, "Key Idea: Policy-Grounded 3D Spatial Intelligence")
     RA.add_bullets(
         s_ki, 0.65, 1.15, 12.00, 1.55,
         [
-            ("Online 2 cm 3D Map", "Fuse multi-view RGB-D and depth-filtered boxes into target voxels, obstacles, and surface normal."),
-            ("Zero-Render Pose Opt", "Score candidate poses on GPU in 20.5 ms (49 Hz) and drive the real 20 Hz wheeled base."),
+            ("Policy-Grounded 3D Map", "Fuse S2 boxes, RGB-D voxels, and frozen S1 action rays into a 2 cm 3D affordance map."),
+            ("Zero-Train Active Mobilization", "Verify cross-view S1 consistency and optimize collision-free base pose on GPU in ~20 ms."),
         ],
         pt=17.5, space_after=10
     )
@@ -322,27 +303,31 @@ def build_clean_ppt():
     s_ov = prs.slides[9]
     RA.clear_slide(s_ov)
     RA.set_white_bg(s_ov)
-    add_single_line_title(s_ov, "System Overview: Shared 3D Map S1.5")
-    RA.add_picture_fit(s_ov, FIG_ARCH, 0.28, 1.25, 12.77, 5.75)
+    add_single_line_title(s_ov, "System Overview: S1.5 Shared Spatial Intelligence")
+    RA.add_picture_fit(s_ov, FIG_ARCH, 0.24, 1.22, 12.85, 5.82)
 
-    # 6) Tighten ONLY the single lowest bottom takeaway on Results 1 & 2 (keep (a)/(b) sub-captions!)
-    for idx_r, txt_r in [
-        (10, "S1.5 lifts frozen π0.5 (37.8% → 97.8%) and GAM (22.2% → 93.3%); large-error SR 0% → 100%."),
-        (11, "Across 5 unseen kitchens (348 rollouts), S1.5 lifts pooled SR from 2.3% to 19.5%."),
-    ]:
-        sl_r = prs.slides[idx_r]
-        tbs = [sh for sh in sl_r.shapes if sh.has_text_frame and sh.top > Inches(5.8)]
-        if tbs:
-            tb = max(tbs, key=lambda s: s.top)
-            tb.text_frame.clear()
-            p = tb.text_frame.paragraphs[0]
-            p.alignment = PP_ALIGN.CENTER
-            r = p.add_run()
-            r.text = txt_r
-            r.font.name = FONT
-            r.font.size = Pt(15.5)
-            r.font.bold = True
-            r.font.color.rgb = DARK
+    # 6) Replace old Results 1 & 2 (idx 10 & 11) with clean 100% OpenPI π0.5 Results!
+    s_r1 = prs.slides[10]
+    RA.clear_slide(s_r1)
+    RA.set_white_bg(s_r1)
+    add_single_line_title(s_r1, "Results: 3B VLA (π0.5) End-to-End Performance")
+    RA.add_picture_fit(s_r1, FIG_PI05_E2E, 0.35, 1.22, 12.63, 4.82)
+    add_takeaway(
+        s_r1,
+        "With zero weight updates, S1.5 lifts frozen π0.5 from 37.8% to 97.8% (large-shift SR: 0% → 100%; err: 42.4 → 2.1 cm).",
+        y=6.28, pt=14.4, color=DARK
+    )
+
+    s_r2 = prs.slides[11]
+    RA.clear_slide(s_r2)
+    RA.set_white_bg(s_r2)
+    add_single_line_title(s_r2, "Results: Zero-Training Shift Detection on π0.5")
+    RA.add_picture_fit(s_r2, FIG_PI05_SHIFT, 0.35, 1.22, 12.63, 4.82)
+    add_takeaway(
+        s_r2,
+        "On frozen π0.5 (30 real rollouts), Flow Chunk Var (0.861) & 3D Target Coverage (0.912) predict real task success with zero training.",
+        y=6.28, pt=14.0, color=NAVY
+    )
 
     # 7) Delete BOTH old demo slides (idx 14 & idx 13) so ZERO stale <p:timing> or old media1.mp4 remains!
     if len(prs.slides) >= 15:
@@ -350,10 +335,10 @@ def build_clean_ppt():
     if len(prs.slides) >= 14:
         RA.delete_slide(prs, 13)
 
-    # Add a brand-new, 100% clean blank slide for our upgraded Demo video (becomes Slide 17)
+    # Add a brand-new, 100% clean blank slide for our upgraded 2-Stage π0.5 Demo video (becomes Slide 17)
     s_demo = prs.slides.add_slide(blank)
     RA.set_white_bg(s_demo)
-    add_single_line_title(s_demo, "Demo: S2+S1 vs. RUA vs. Coupled S1.5")
+    add_single_line_title(s_demo, "Demo: Standard S2+π0.5 vs. S1.5+π0.5 (0-Train)", pt=28)
     s_demo.shapes.add_movie(
         DEMO_MP4,
         Inches(0.66), Inches(1.12), Inches(12.00), Inches(6.08),
@@ -419,87 +404,47 @@ def build_clean_ppt():
     )
     RA.move_slide(prs, len(prs.slides) - 1, 3)
 
-    # 9) Add Result Slide 3: Bidirectional Coupling Proof (moved to Slide 14, idx 13)
+    # 9) Add Result Slide 3: 100% Zero-Training Design 3 E2E on π0.5 (moved to idx 13 -> becomes Slide 15 after inserting Slide 12)
     s_r3 = prs.slides.add_slide(blank)
     RA.set_white_bg(s_r3)
-    add_single_line_title(s_r3, "Results: Bidirectional Coupling Proof")
-    RA.add_picture_fit(s_r3, FIG_COUP, 0.35, 1.22, 12.63, 4.82)
+    add_single_line_title(s_r3, "Results: 100% Zero-Training Design 3 on π0.5")
+    RA.add_picture_fit(s_r3, FIG_PI05_ZT, 0.35, 1.22, 12.63, 4.82)
     add_takeaway(
         s_r3,
-        "Base alignment (25.0%) + 0.37 ms 3D guidance reaches 32.1% (L8: 0% → 75%); 3D audit cuts S2 error by 60%.",
-        y=6.28, pt=14.8, color=DARK
+        "With 0 trained probe & 0 oracle pose, Zero-Train D3 lifts π0.5 to 96.7% (29/30; Large: 10% → 100%; err: 28.9 → 6.4 cm).",
+        y=6.28, pt=13.8, color=DARK
     )
+    RA.move_slide(prs, len(prs.slides) - 1, 13)
 
-    # 10) Add Result Slide 4: Why 4D 3D Probe? Zero-Training Shift Study (Exp 17)
-    s_e17 = prs.slides.add_slide(blank)
-    RA.set_white_bg(s_e17)
-    add_single_line_title(s_e17, "Why 4D 3D Probe? Zero-Training Shift Study")
-    RA.add_picture_fit(s_e17, FIG_EXP17, 0.42, 1.32, 6.75, 4.55)
-    RA.add_bullets(
-        s_e17, 7.35, 1.55, 5.55, 4.30,
-        [
-            ("BC Overconfidence", "Frozen S1 GMM variance (0.53) & entropy (0.38) stay flat even 45 cm off-basin."),
-            ("Map–Policy Align (Future)", "Zero-training 3D–action cosine (0.61, ~16.5 ms) shows initial signal without training."),
-            ("Validated 4D 3D Probe", "Lightweight 4-feature geometry probe hits 0.81 cross-kitchen AUROC (0 S1 retrain)."),
-        ],
-        pt=17.5, space_after=24
-    )
-    add_takeaway(
-        s_e17,
-        "Naive S1 GMM uncertainty fails under shift; our 4D 3D probe (0.81) is empirically justified, with Map–Policy alignment as future work.",
-        y=6.28, pt=14.2, color=NAVY
-    )
-
-    # 11) Add Result Slide 5: RUA vs. Edge S1.5, Zero-S2 & Recovery
-    s_r4 = prs.slides.add_slide(blank)
-    RA.set_white_bg(s_r4)
-    add_single_line_title(s_r4, "Results: RUA vs. Edge S1.5, Zero-S2 & Recovery")
-    RA.add_picture_fit(s_r4, FIG_RUA, 0.35, 1.22, 12.63, 4.82)
-    add_takeaway(
-        s_r4,
-        "S1-free RUA stalls at 0–7.1%; local Edge S1.5 hits 28.6% and recovers 61 cm wheel slip in 20.8 ms.",
-        y=6.28, pt=14.8, color=DARK
-    )
-
-    RA.move_slide(prs, len(prs.slides) - 3, 13)
-    RA.move_slide(prs, len(prs.slides) - 2, 14)
-    RA.move_slide(prs, len(prs.slides) - 1, 15)
-
-    # 10.5) Add Dedicated Concise Slide: Four-Layer Zero-Retrain Runtime Coupling (inserted right after Overview -> Slide 12, idx 11!)
+    # 10) Add Dedicated Concise Slide: Three-Module Zero-Training Spatial Coupling (Slide 12, idx 11!)
     s_cpl = prs.slides.add_slide(blank)
     RA.set_white_bg(s_cpl)
-    add_single_line_title(s_cpl, "Four-Layer Zero-Retrain Runtime Coupling")
+    add_single_line_title(s_cpl, "Three-Module Zero-Training Spatial Coupling")
 
-    t_shape = s_cpl.shapes.add_table(5, 4, Inches(0.45), Inches(1.22), Inches(12.43), Inches(4.85))
+    t_shape = s_cpl.shapes.add_table(4, 4, Inches(0.45), Inches(1.30), Inches(12.43), Inches(4.65))
     t_c = t_shape.table
-    for ci, cw in enumerate([2.45, 3.65, 3.65, 2.68]):
+    for ci, cw in enumerate([2.85, 3.55, 3.35, 2.68]):
         t_c.columns[ci].width = Inches(cw)
 
-    c_headers = ["Coupling Layer", "Runtime Mechanism (0 Retrain)", "Why Needed", "Measured Gain"]
+    c_headers = ["Design Module", "Zero-Training Mechanism", "Question Answered", "Verified Gain (π0.5)"]
     c_rows = [
         [
-            "① Perception\n(S1.5 ↔ S2)",
-            "S2 2D Box → 3D Object Slot;\nS1.5 → S2 reverse 3D Audit",
-            "Fixes close-FOV 2D box bleed;\npersists across view/occlusion",
-            "Close-FOV 3D Err\n-60% (60 → 24 cm)",
+            "1. Policy-Grounded\n3D Spatial Memory\n(S2 ↔ Map ↔ S1)",
+            "Fuse S2 boxes, RGB-D voxels &\nπ0.5 action chunks → 3D slot;\n3D Sanity Audit for S2",
+            "What & where to\nmanipulate?",
+            "3D Target Coverage\n0.912 Success AUC",
         ],
         [
-            "② Planning\n(S1 → S1.5)",
-            "Inject S1 Cam frustum & 4D\ngeometry probe → optimal p*",
-            "Pure 3D ignores S1 basin (0%);\nGMM var fails (0.53 AUROC)",
-            "0% → 25.0% SR\n20.5 ms (0.81 AUC)",
+            "2. Cross-View & Flow\nPolicy Consistency\n(S1 ↔ Map)",
+            "Flow-Matching chunk variance\n+ world-frame 3D trajectory\nconvergence (0 training)",
+            "Is frozen π0.5 ready\nto execute?",
+            "Flow Var: 0.861 AUC\n3D Cov: 0.925 Basin",
         ],
         [
-            "③ Control\n(S1.5 → S1)",
-            "0.37 ms/step distance-gated\n3D approach residual + shield",
-            "Guides arm outside <9 cm;\nreturns full compliance inside",
-            "25.0% → 32.1% SR\n(L8: 0% → 75%)",
-        ],
-        [
-            "④ Drift / Map\n(S0 → S1.5)",
-            "S0 odometry slip monitor →\nreplan on persistent 3D map",
-            "Zero-VLM online recovery from\nmid-execution wheel slip",
-            "61 cm Slip: 0%→28.6%\nin 20.8 ms (0 VLM)",
+            "3. Policy-Responsive\nBase Mobilization\n(Map ↔ S0 ↔ S1)",
+            "Collision-free 3D standoff +\nπ0.5 zero-train policy-response\nbase selection",
+            "How should the\nbase move?",
+            "0-Train: 43%→96.7%\n(Large: 10%→100%)\nErr: 28.9→6.4 cm",
         ],
     ]
     for ci, h in enumerate(c_headers):
@@ -512,7 +457,7 @@ def build_clean_ppt():
         r = p.add_run()
         r.text = h
         r.font.name = FONT
-        r.font.size = Pt(14.0)
+        r.font.size = Pt(14.5)
         r.font.bold = True
         r.font.color.rgb = WHITE
 
@@ -524,40 +469,40 @@ def build_clean_ppt():
             cell.fill.fore_color.rgb = MINT_BG if ci == 3 else bg_c
             cell.vertical_anchor = MSO_ANCHOR.MIDDLE
             p = cell.text_frame.paragraphs[0]
-            p.alignment = PP_ALIGN.LEFT if ci < 3 else PP_ALIGN.CENTER
+            p.alignment = PP_ALIGN.LEFT if ci < 2 else PP_ALIGN.CENTER
             r = p.add_run()
             r.text = val
             r.font.name = FONT
-            r.font.size = Pt(12.8)
+            r.font.size = Pt(13.2)
             r.font.bold = (ci in (0, 3))
             r.font.color.rgb = TEAL if ci == 3 else (NAVY if ci == 0 else DARK)
 
     add_takeaway(
         s_cpl,
-        "Zero weight updates: persistent 3D memory couples perception, planning, 20 Hz control, and slip recovery.",
-        y=6.28, pt=15.0, color=NAVY
+        "Insight: Frozen 3B VLA (π0.5) encodes implicit 3D spatial knowledge revealed via flow variance & 3D grounding.",
+        y=6.25, pt=14.6, color=NAVY
     )
     RA.move_slide(prs, len(prs.slides) - 1, 11)
 
-    # 12) Concise Core Contributions (now Slide 18, idx 17 after inserting Slide 12 & Slide 16)
-    s_nov = prs.slides[17]
+    # 11) Concise Core Contributions (now Slide 16, idx 15!)
+    s_nov = prs.slides[15]
     RA.clear_slide(s_nov)
     RA.set_white_bg(s_nov)
     add_single_line_title(s_nov, "Core Contributions")
     RA.add_bullets(
         s_nov, 0.65, 1.65, 12.00, 4.90,
         [
-            ("1. Cross-Paradigm Gap Proof", "Coarse arrival breaks both S1 policies (0%) and S1-free RUA (0–7.1%); S1.5 lifts π0.5 to 97.8%."),
-            ("2. Shared 3D Map Coupling", "① S2 audit (-60% err), ② 20.5 ms S1 base opt (0.81 AUC), ③ 0.37 ms arm guide, ④ 20.8 ms slip recovery."),
-            ("3. 100% On-Device Autonomy", "Runs locally with Qwen2.5-VL-3B (<2 GB), survives S2 blackout (21.4%), and supports Zero-S2 mode."),
+            ("1. Physical Embodiment Gap", "42 cm coarse arrival drops frozen π0.5 to 0% SR; zero-retrain S1.5 lifts π0.5 from 37.8% to 97.8%."),
+            ("2. Zero-Train VLA Coupling", "π0.5 Flow Var (0.861) & 3D Cov (0.912) drive 100% zero-train E2E mobilization to 96.7% SR (err: 28.9 → 6.4 cm)."),
+            ("3. Lightweight On-Device Layer", "Explicit 2 cm 3D spatial intelligence (<2 GB VRAM, ~20 ms GPU opt) — zero 3DGS, zero policy retraining."),
         ],
-        pt=21.0, space_after=28
+        pt=20.5, space_after=28
     )
 
-    # 13) Write ALL 19 updated natural speaker scripts into PPT Notes pane + Markdown!
+    # 12) Write ALL 17 updated natural speaker scripts into PPT Notes pane + Markdown!
     assert len(prs.slides) == len(SPEAKER_NOTES), f"Expected {len(SPEAKER_NOTES)} slides, got {len(prs.slides)}"
     md_lines = [
-        "# Presentation Speaking Script — `12_27` Polished Edition (Slides 1–19)\n",
+        "# Presentation Speaking Script — `12_27` Polished Edition (Slides 1–17)\n",
         "**风格**：自然口语化中英夹杂（主要是中文，专有名词用英文），已同步写入 PPT 每一页的 Speaker Notes 备注栏。\n\n---\n"
     ]
     # Grab official notes placeholders (sldImg + body) from Slide 1 as clean template for newly added slides

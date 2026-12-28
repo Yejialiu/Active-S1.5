@@ -1,0 +1,75 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /data/yjliu/dllm/.conda_libero_py38/lib/python3.8/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+/data/yjliu/dllm/.conda_libero_py38/lib/python3.8/site-packages/numba/np/arraymath.py:3845: DeprecationWarning: `np.MachAr` is deprecated (NumPy 1.22).
+  @overload(np.MachAr)
+[Exp19A pi0.5 T1 err= 0.0cm] succ=1 | C_view=0.576 | TgtProg=0.025 | Cos=0.390 | sv_var=1.83e-05
+[Exp19A pi0.5 T1 err= 8.2cm] succ=1 | C_view=0.520 | TgtProg=-0.002 | Cos=0.018 | sv_var=5.63e-05
+[Exp19A pi0.5 T1 err=19.7cm] succ=0 | C_view=0.640 | TgtProg=-0.002 | Cos=-0.033 | sv_var=8.99e-05
+[Exp19A pi0.5 T1 err=29.7cm] succ=0 | C_view=0.750 | TgtProg=0.025 | Cos=0.262 | sv_var=1.81e-04
+[Exp19A pi0.5 T1 err=39.8cm] succ=0 | C_view=0.628 | TgtProg=-0.003 | Cos=-0.072 | sv_var=1.98e-04
+[Exp19A pi0.5 T1 err=47.1cm] succ=0 | C_view=0.870 | TgtProg=0.044 | Cos=0.320 | sv_var=1.32e-04
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Exp19A pi0.5 T3 err= 0.0cm] succ=1 | C_view=0.414 | TgtProg=0.055 | Cos=0.677 | sv_var=3.75e-05
+[Exp19A pi0.5 T3 err= 8.2cm] succ=1 | C_view=0.654 | TgtProg=0.078 | Cos=0.627 | sv_var=6.59e-05
+[Exp19A pi0.5 T3 err=19.7cm] succ=0 | C_view=0.519 | TgtProg=0.103 | Cos=0.635 | sv_var=4.06e-04
+[Exp19A pi0.5 T3 err=29.7cm] succ=0 | C_view=0.322 | TgtProg=0.260 | Cos=0.872 | sv_var=2.78e-04
+[Exp19A pi0.5 T3 err=39.8cm] succ=0 | C_view=0.789 | TgtProg=0.154 | Cos=0.633 | sv_var=2.09e-04
+[Exp19A pi0.5 T3 err=47.1cm] succ=0 | C_view=0.557 | TgtProg=0.223 | Cos=0.881 | sv_var=8.29e-05
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Exp19A pi0.5 T5 err= 0.0cm] succ=1 | C_view=0.414 | TgtProg=0.089 | Cos=0.813 | sv_var=1.76e-04
+[Exp19A pi0.5 T5 err= 8.2cm] succ=1 | C_view=0.553 | TgtProg=0.087 | Cos=0.541 | sv_var=1.53e-04
+[Exp19A pi0.5 T5 err=19.7cm] succ=0 | C_view=0.889 | TgtProg=0.068 | Cos=0.513 | sv_var=5.55e-05
+[Exp19A pi0.5 T5 err=29.7cm] succ=0 | C_view=0.334 | TgtProg=0.157 | Cos=0.880 | sv_var=2.16e-04
+[Exp19A pi0.5 T5 err=39.8cm] succ=0 | C_view=0.858 | TgtProg=0.050 | Cos=0.443 | sv_var=1.13e-03
+[Exp19A pi0.5 T5 err=47.1cm] succ=0 | C_view=0.866 | TgtProg=0.093 | Cos=0.609 | sv_var=3.43e-04
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Exp19A pi0.5 T7 err= 0.0cm] succ=1 | C_view=0.072 | TgtProg=0.115 | Cos=0.931 | sv_var=6.89e-05
+[Exp19A pi0.5 T7 err= 8.2cm] succ=1 | C_view=0.386 | TgtProg=0.044 | Cos=0.426 | sv_var=3.42e-05
+[Exp19A pi0.5 T7 err=19.7cm] succ=1 | C_view=0.001 | TgtProg=0.044 | Cos=0.498 | sv_var=9.18e-05
+[Exp19A pi0.5 T7 err=29.7cm] succ=0 | C_view=0.174 | TgtProg=0.153 | Cos=0.963 | sv_var=1.60e-04
+[Exp19A pi0.5 T7 err=39.8cm] succ=0 | C_view=0.549 | TgtProg=0.050 | Cos=0.470 | sv_var=4.51e-04
+[Exp19A pi0.5 T7 err=47.1cm] succ=0 | C_view=0.306 | TgtProg=0.025 | Cos=0.542 | sv_var=3.22e-04
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /data/yjliu/dllm/external/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Exp19A pi0.5 T9 err= 0.0cm] succ=1 | C_view=0.128 | TgtProg=0.010 | Cos=0.494 | sv_var=2.90e-04
+[Exp19A pi0.5 T9 err= 8.2cm] succ=1 | C_view=0.458 | TgtProg=-0.004 | Cos=-0.311 | sv_var=7.61e-05
+[Exp19A pi0.5 T9 err=19.7cm] succ=1 | C_view=0.398 | TgtProg=-0.002 | Cos=-0.113 | sv_var=1.12e-04
+[Exp19A pi0.5 T9 err=29.7cm] succ=0 | C_view=0.286 | TgtProg=-0.002 | Cos=-0.017 | sv_var=4.01e-04
+[Exp19A pi0.5 T9 err=39.8cm] succ=0 | C_view=0.751 | TgtProg=0.048 | Cos=0.422 | sv_var=1.87e-04
+[Exp19A pi0.5 T9 err=47.1cm] succ=0 | C_view=0.683 | TgtProg=0.033 | Cos=0.369 | sv_var=3.32e-04
+
+=== EXP 19A (OpenPI pi0.5, LIBERO-Spatial) ZERO-TRAINING AUROC ===
+{
+  "policy": "pi05_libero",
+  "n_episodes": 30,
+  "n_success": 12,
+  "elapsed_sec": 442.8,
+  "auc_in_basin": {
+    "single_view_chunk_var": 0.85,
+    "map_policy_cos": 0.53,
+    "cross_view_contact_equiv": 0.34,
+    "policy_response_stability": 0.37,
+    "target_3d_coverage_prog": 0.425,
+    "target_3d_min_dist": 0.925,
+    "affordance_reachability_0train": 0.765
+  },
+  "auc_task_success": {
+    "single_view_chunk_var": 0.8611,
+    "map_policy_cos": 0.4676,
+    "cross_view_contact_equiv": 0.2593,
+    "policy_response_stability": 0.2963,
+    "target_3d_coverage_prog": 0.3704,
+    "target_3d_min_dist": 0.912,
+    "affordance_reachability_0train": 0.662
+  }
+}
